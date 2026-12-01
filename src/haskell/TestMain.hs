@@ -71,12 +71,21 @@ pruebasA =
   where r = integrarCaida wRef betaRef alturaRef gravedad hPaso
 
 -- ------------------------------------------------ Test B: investigacion
+-- | La referencia debe tener solucion; si no, 'pruebasB' lo reporta como FALLO.
+resolucionRef :: Either String Simulacion
+resolucionRef = resolverCaida (Entrada 80 50 1500 BuscarBeta)
+
 simulacionRef :: Simulacion
-simulacionRef = resolverCaida (Entrada 80 50 1500 BuscarBeta)
+simulacionRef = either (error . ("la referencia no tiene solucion: " ++)) id resolucionRef
+
+-- | Resuelve la caida de 80 kg + 50 kg desde 1500 m con el modo dado.
+resolverRef :: Modo -> Either String Simulacion
+resolverRef = resolverCaida . Entrada 80 50 1500
 
 pruebasB :: [Prueba]
 pruebasB =
-  [ check "la busqueda cumple la tolerancia" (simEncontrado sim)
+  [ check "la busqueda de referencia tiene solucion" (esValido resolucionRef)
+  , check "la busqueda cumple la tolerancia" (simAjuste sim == BetaEncontrado)
   , check "aterriza" (aterrizo r)
   , aprox "W" (simW sim) 1275.3 1e-9
   , check "beta razonable (500..650)" (simBeta sim >= 500 && simBeta sim <= 650)
@@ -87,15 +96,25 @@ pruebasB =
   , aprox "la tabla termina en v_suelo" (filaV ultima) (vSuelo r) 1e-12
   , aprox "la tabla termina en x_suelo" (filaX ultima) (xSuelo r) 1e-12
   , aprox "modo 1 usa el beta dado" (simBeta sim1) 569.53 1e-12
-  , check "modo 1 cuenta como encontrado" (simEncontrado sim1)
-  , check "sin bracket no se declara encontrado" (not (encontrado sinBracket))
+  , check "modo 1: el beta se marca como dado" (simAjuste sim1 == BetaDada)
+  , check "sin bracket no se inventa un beta"
+      (buscarBeta 1275.3 1500 gravedad hPaso 1000 tolV == SinBracket)
+  , check "tolerancia negativa: se agotan las iteraciones (aproximado)"
+      (esAproximada (buscarBeta 1275.3 1500 gravedad hPaso vMeta (-1)))
+  , check "tolerancia normal: encontrado"
+      (esEncontrada (buscarBeta 1275.3 1500 gravedad hPaso vMeta tolV))
+  , check "resolverCaida sin solucion es un error (salto de 0.2 m)"
+      (isPrefixOf "Sin solucion" (mensaje (resolverCaida (Entrada 80 50 0.2 BuscarBeta))))
   ]
   where
     sim = simulacionRef
     r = simResultado sim
     ultima = last (filas r)
-    sim1 = resolverCaida (Entrada 80 50 1500 (Simular 569.53))
-    sinBracket = buscarBeta 1275.3 1500 gravedad hPaso 1000 tolV
+    sim1 = either (error "modo 1 estable") id (resolverRef (Simular 569.53))
+    esAproximada (BetaAproximada b) = b > betaLo && b < betaHi 1275.3 gravedad hPaso
+    esAproximada _ = False
+    esEncontrada (BetaEncontrada _) = True
+    esEncontrada _ = False
 
 -- ------------------------------------------------------ Test C: beta_hi
 pruebasC :: [Prueba]
@@ -109,6 +128,14 @@ pruebasC =
   , aprox "|h*lambda| = z_estable" lambdaH zEstable 1e-9
   , check "|h*lambda| < 2.785" (lambdaH < 2.785)
   , check "beta = 5000 fijo es inestable (v_suelo < 0)" (vSuelo inestable < 0)
+  , check "una caida con v < 0 no es un aterrizaje" (not (aterrizo inestable))
+  , check "modo 1 rechaza beta = 5000 (> beta_hi)" (not (esValido (resolverRef (Simular 5000))))
+  , check "el mensaje dice el limite"
+      ("2600.00" `isInfixOf` mensaje (resolverRef (Simular 5000)))
+  , check "modo 1 rechaza justo por encima de beta_hi"
+      (not (esValido (resolverRef (Simular 2600.01))))
+  , check "modo 1 acepta beta = beta_hi" (esValido (resolverRef (Simular bHi)))
+  , check "modo 1 acepta el beta de referencia" (esValido (resolverRef (Simular 569.53)))
   ]
   where
     bHi = betaHi wRef gravedad hPaso
@@ -128,12 +155,12 @@ pruebasE =
   , check "parsearNumero complejo" (not (esValido (parsearNumero "1+2i")))
   , check "parsearNumero infinito" (not (esValido (parsearNumero "1e999")))
   , check "parsearNumero 1." (not (esValido (parsearNumero "1.")))
-  , check "modo 1" (validarModo "1" == Right 1)
-  , check "modo 2" (validarModo "2" == Right 2)
-  , check "modo 0" (not (esValido (validarModo "0")))
-  , check "modo 3" (not (esValido (validarModo "3")))
-  , check "modo 1.5" (not (esValido (validarModo "1.5")))
-  , check "modo x" (not (esValido (validarModo "x")))
+  , check "parsearNumero .5" (not (esValido (parsearNumero ".5")))
+  , check "parsearNumero 0x10 (readMaybe lo aceptaria)" (not (esValido (parsearNumero "0x10")))
+  , check "parsearNumero '- 5' (readMaybe lo aceptaria)" (not (esValido (parsearNumero "- 5")))
+  , check "parsearNumero (5) (readMaybe lo aceptaria)" (not (esValido (parsearNumero "(5)")))
+  , check "parsearNumero NaN" (not (esValido (parsearNumero "NaN")))
+  , check "parsearNumero Infinity" (not (esValido (parsearNumero "Infinity")))
   , check "masa paracaidista 80" (validarMasaParacaidista "80" == Right 80)
   , check "masa paracaidista 0" (not (esValido (validarMasaParacaidista "0")))
   , check "masa paracaidista -5" (not (esValido (validarMasaParacaidista "-5")))
@@ -149,7 +176,16 @@ pruebasE =
   , check "beta 0" (not (esValido (validarBeta "0")))
   , check "beta -1" (not (esValido (validarBeta "-1")))
   , check "mensaje altura" (mensaje (validarAltura "0") == "Valor invalido: altura")
-  , check "mensaje modo" (mensaje (validarModo "9") == "Valor invalido: modo")
+  , check "sin argumentos se busca beta" (parsearArgumentos [] == Right BuscarBeta)
+  , check "--beta 500 simula" (parsearArgumentos ["--beta", "500"] == Right (Simular 500))
+  , check "--beta abc" (mensaje (parsearArgumentos ["--beta", "abc"]) == "Valor invalido: beta")
+  , check "--beta 0" (mensaje (parsearArgumentos ["--beta", "0"]) == "Valor invalido: beta")
+  , check "--beta sin valor" (not (esValido (parsearArgumentos ["--beta"])))
+  , check "--beta con argumento de sobra" (not (esValido (parsearArgumentos ["--beta", "5", "x"])))
+  , check "argumento desconocido" (not (esValido (parsearArgumentos ["-x"])))
+  , check "beta sin --beta" (not (esValido (parsearArgumentos ["500"])))
+  , check "mensaje de argumentos"
+      (mensaje (parsearArgumentos ["-x"]) == "Argumentos invalidos: use sin argumentos o --beta <valor>")
   , check "mensaje masa paracaidista"
       (mensaje (validarMasaParacaidista "0") == "Valor invalido: masa del paracaidista")
   , check "mensaje masa impedimenta"
@@ -157,7 +193,29 @@ pruebasE =
   , check "mensaje beta" (mensaje (validarBeta "0") == "Valor invalido: beta")
   ]
 
--- ------------------------------------------------ Test F: paridad con P1
+-- ------------------------------------------------------- integracion
+pruebasIntegracion :: [Prueba]
+pruebasIntegracion =
+  [ check "filas = 2 + floor((pasos - 1) / imprimirCada)"
+      (length fs == 2 + (pasos r - 1) `quot` imprimirCada)
+  , check "las filas intermedias estan separadas por imprimirCada * h segundos"
+      (and [ abs (filaT f - fromIntegral (k * imprimirCada) * hPaso) < 1e-6
+           | (k, f) <- zip [1 ..] intermedias ])
+  , aprox "x_suelo = H" (xSuelo r) 1500 1e-6
+  , check "el ultimo paso se recorta: t_suelo < pasos * h" (tSuelo r < fromIntegral (pasos r) * hPaso)
+  , check "t_suelo > (pasos - 1) * h" (tSuelo r > fromIntegral (pasos r - 1) * hPaso)
+  , check "una altura inalcanzable no aterriza" (not (aterrizo sinSuelo))
+  , check "se detiene en maxPasos" (pasos sinSuelo == maxPasos)
+  , check "el ultimo estado es real: sigue cayendo" (vSuelo sinSuelo > 0)
+  ]
+  where
+    r = integrarCaida wRef 569.53 1500 gravedad hPaso
+    fs = filas r
+    intermedias = take (length fs - 2) (drop 1 fs)
+    sinSuelo = integrarCaida wRef 569.53 1e9 gravedad hPaso
+
+-- ------------------------------------------------ Test F: valores del P1
+-- Compara contra numeros documentados del P1; no ejecuta el codigo del P1.
 pruebasF :: [Prueba]
 pruebasF =
   [ aprox "W" (simW sim) 1275.3 1e-9
@@ -176,12 +234,19 @@ pruebasPresentacion :: [Prueba]
 pruebasPresentacion =
   [ check "la tabla empieza con una linea en blanco" (take 1 lineasTabla == [""])
   , check "encabezado"
-      (lineasTabla !! 1 == "      t(s)       v(m/s)         x(m)       v_anal       x_anal")
+      (linea 1 == "      t(s)       v(m/s)         x(m)       v_anal       x_anal")
   , check "fila inicial en cero"
-      (lineasTabla !! 2 == "      0.00     0.000000     0.000000     0.000000     0.000000")
-  , check "la ultima fila lleva [suelo]" ("   [suelo]" `isSuffixOf` (lineasTabla !! 3))
+      (linea 2 == "      0.00     0.000000     0.000000     0.000000     0.000000")
+  , check "la ultima fila lleva [suelo]" ("   [suelo]" `isSuffixOf` linea 3)
   , check "anchos %10.2f %12.6f %12.6f"
-      ("    670.10     2.239000  1500.000000" `isPrefixOf` (lineasTabla !! 3))
+      ("    670.10     2.239000  1500.000000" `isPrefixOf` linea 3)
+  , check "numeros negativos: anchos y signo pegado"
+      ("      0.84 -6572.416867   171.098103 " `isPrefixOf` lineaNegativa)
+  , check "empates exactos: como printf de C, gana el par (80.125 -> 80.12, 0.125 -> 0.12)"
+      ("masas: 80.12 + 0.12 kg" `isInfixOf`
+         formatearSalida (Entrada 80.125 0.125 1500 BuscarBeta) wRef betaRef r hPaso vMeta)
+  , check "sin aterrizaje la fila negativa no lleva [suelo]"
+      (not ("[suelo]" `isInfixOf` lineaNegativa))
   , check "la tabla termina en salto de linea" ("\n" `isSuffixOf` tabla)
   , check "sin aterrizaje no hay [suelo]"
       (not ("[suelo]" `isInfixOf` formatearTabla wRef betaRef gravedad sinSuelo))
@@ -199,6 +264,14 @@ pruebasPresentacion =
     sinSuelo = ResultadoCaida False 20000 1 10 200000 [Fila 0 0 0]
     tabla = formatearTabla wRef betaRef gravedad r
     lineasTabla = lines tabla  -- la tabla empieza con "\n": la primera linea es ""
+    -- linea n de la tabla, o "<falta la linea n>" (un fallo, no una excepcion)
+    linea n = case drop n lineasTabla of
+      (l : _) -> l
+      [] -> "<falta la linea " ++ show n ++ ">"
+    negativa = ResultadoCaida False 0.84 (-6572.416867) 171.098103 9 [Fila 0.84 (-6572.416867) 171.098103]
+    lineaNegativa = case drop 2 (lines (formatearTabla wRef betaRef gravedad negativa)) of
+      (l : _) -> l
+      [] -> "<falta la fila>"
     eBuscar = Entrada 80 50 1500 BuscarBeta
     resumen1 = formatearSalida (Entrada 80 50 1500 (Simular 569.53)) wRef betaRef r hPaso vMeta
     resumenEsperado = concat
@@ -220,7 +293,8 @@ todas =
   , ("Test B: investigacion (modo 2, 80/50/1500)", pruebasB)
   , ("Test C: estabilidad de beta_hi", pruebasC)
   , ("Test E: validacion de entrada", pruebasE)
-  , ("Test F: paridad con el Proyecto 1", pruebasF)
+  , ("Integracion: muestreo, recorte y tope de pasos", pruebasIntegracion)
+  , ("Test F: valores documentados del Proyecto 1", pruebasF)
   , ("Presentacion", pruebasPresentacion)
   ]
 

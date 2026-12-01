@@ -1,11 +1,12 @@
 #lang racket/base
-;; Test F: paridad con el Proyecto 1 (referencia documentada en docs/revision-grupo.md
-;; y docs/algoritmo.md: beta ~ 569.53, v_suelo ~ 2.2392, t_suelo ~ 670.11, 6702 pasos).
+;; Test F: coincidencia con los valores del Proyecto 1 documentados en docs/revision-grupo.md
+;; y docs/algoritmo.md (beta ~ 569.53, v_suelo ~ 2.2392, t_suelo ~ 670.11, 6702 pasos).
+;; Compara contra numeros documentados; no ejecuta el codigo del Proyecto 1.
 (require rackunit
          "../../src/scheme/tipos.rkt"
          "../../src/scheme/nucleo.rkt")
 
-(define sim (resolver-caida (entrada 80.0 50.0 1500.0 'buscar)))
+(define sim (valido-valor (resolver-caida (entrada 80.0 50.0 1500.0 'buscar))))
 (define r (simulacion-resultado sim))
 
 (check-= (simulacion-w sim) 1275.3 1e-9)

@@ -1,4 +1,4 @@
--- | Borde impuro de entrada: pide y valida los datos, una linea por dato.
+-- | Borde impuro de entrada: pide y valida los tres datos, una linea por dato.
 -- Cada campo se valida con una funcion pura de "Validation".
 module Input (leerEntrada) where
 
@@ -17,14 +17,10 @@ pedir prompt valida seguir = do
   linea <- if fin then pure "" else getLine
   either (pure . Left) seguir (valida linea)
 
--- | Pide modo, masas, altura y (solo modo 1) beta.
-leerEntrada :: IO (Either String Entrada)
-leerEntrada =
-  pedir "Modo (1=simular con beta, 2=buscar beta): " validarModo $ \m ->
+-- | Pide masas y altura; el modo ya viene validado de los argumentos.
+leerEntrada :: Modo -> IO (Either String Entrada)
+leerEntrada m =
   pedir "Masa paracaidista (kg): " validarMasaParacaidista $ \masaP ->
   pedir "Masa impedimenta (kg): " validarMasaImpedimenta $ \masaI ->
   pedir "Altura de salto (m): " validarAltura $ \alt ->
-    if m == 1
-      then pedir "Beta (N*s/m): " validarBeta $ \beta ->
-             pure (Right (Entrada masaP masaI alt (Simular beta)))
-      else pure (Right (Entrada masaP masaI alt BuscarBeta))
+    pure (Right (Entrada masaP masaI alt m))

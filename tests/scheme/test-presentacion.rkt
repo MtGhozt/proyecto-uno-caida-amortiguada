@@ -31,6 +31,25 @@
 (define sin-suelo (resultado-caida #f 20000.0 1.0 10.0 200000 (list (fila 0.0 0.0 0.0))))
 (check-false (string-contains? (formatear-tabla w beta gravedad sin-suelo) "[suelo]"))
 
+;; numeros negativos: el signo va pegado al numero (sin espacio) y se respeta el ancho
+(define negativa (resultado-caida #f 0.84 -6572.416867 171.098103 9
+                                  (list (fila 0.84 -6572.416867 171.098103))))
+;; lineas: "", encabezado, la unica fila
+(define fila-negativa (caddr (string-split (formatear-tabla w beta gravedad negativa) "\n" #:trim? #f)))
+(check-true (string-contains? fila-negativa " -6572.416867 ")
+            "el signo menos queda pegado al numero")
+(check-false (string-contains? fila-negativa "- 6")
+             "sin espacio entre el signo y los digitos")
+(check-false (string-contains? fila-negativa "[suelo]") "sin aterrizaje no hay marca")
+(check-true (string-prefix? fila-negativa "      0.84 -6572.416867   171.098103 ")
+            "anchos %10.2f %12.6f %12.6f con un valor negativo")
+
+;; empates exactos de redondeo: como printf de C, gana el par (80.125 -> 80.12, 0.125 -> 0.12)
+(define e-empate (entrada 80.125 0.125 1500.0 'buscar))
+(define resumen-empate (formatear-salida e-empate w beta r h-paso v-meta))
+(check-true (string-contains? resumen-empate "masas: 80.12 + 0.12 kg")
+            "el redondeo de empates exactos coincide con printf de C")
+
 ;; --- resumen ------------------------------------------------------------------
 (define e-buscar (entrada 80.0 50.0 1500.0 'buscar))
 (define resumen (formatear-salida e-buscar w beta r h-paso v-meta))

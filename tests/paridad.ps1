@@ -1,30 +1,28 @@
 # Test D: paridad Haskell <-> Racket (Proyecto 2).
 # Compila el programa Haskell (en una carpeta temporal), ejecuta los dos programas con la
-# misma entrada y compara los valores clave: beta, t_suelo, x_suelo, v_suelo, pasos y la
-# ultima fila de la tabla. La tolerancia es 1.5 unidades del ultimo decimal impreso
-# (1.5e-6 con 6 decimales, 1.5e-4 con 4, 1.5e-2 con 2); los enteros deben ser iguales.
+# misma entrada y compara la salida COMPLETA (texto) y el codigo de salida. Solo se
+# normalizan los fines de linea (Haskell escribe CRLF en Windows y Racket LF) y el nombre
+# del lenguaje de la primera linea. Incluye un empate exacto de redondeo (80.125 kg con
+# %.2f): ambos deben dar 80.12, como printf de C.
 # Uso (desde la raiz del repo):
 #   powershell -ExecutionPolicy Bypass -File tests/paridad.ps1
 # Solo ASCII: Windows PowerShell 5.1 lee los .ps1 sin BOM como ANSI.
 
 $ErrorActionPreference = 'Stop'
-# tolerancia por valor, segun los decimales con que lo imprimen los programas
-$tolerancias = @{
-    beta = 1.5e-6; t_suelo = 1.5e-4; x_suelo = 1.5e-6; v_suelo = 1.5e-6; pasos = 0.0; filas = 0.0
-    ult_t = 1.5e-2; ult_v = 1.5e-6; ult_x = 1.5e-6; ult_va = 1.5e-6; ult_xa = 1.5e-6
-}
 $raiz = Split-Path -Parent $PSScriptRoot
-$culturaInvariante = [System.Globalization.CultureInfo]::InvariantCulture
 
-# --- herramientas: usar el PATH y, si faltan, las rutas conocidas -------------------------
-$rutasConocidas = @(
+# --- herramientas: deben estar en el PATH (ver docs/harness/TESTING.md). Solo si faltan se
+# prueban las rutas de instalacion de Matias, por comodidad.
+$rutasDeRespaldo = @(
     'C:\Users\Matias\ghc\ghc-9.8.2-x86_64-unknown-mingw32\bin',
     'C:\Users\Matias\Racket'
 )
-foreach ($ruta in $rutasConocidas) {
-    if (Test-Path $ruta) { $env:Path = "$ruta;$env:Path" }
-}
 foreach ($herramienta in 'ghc', 'racket', 'raco') {
+    if (-not (Get-Command $herramienta -ErrorAction SilentlyContinue)) {
+        foreach ($ruta in $rutasDeRespaldo) {
+            if (Test-Path $ruta) { $env:Path = "$ruta;$env:Path" }
+        }
+    }
     if (-not (Get-Command $herramienta -ErrorAction SilentlyContinue)) {
         Write-Error "No se encontro '$herramienta' en el PATH (ver docs/harness/TESTING.md)"
     }
@@ -72,68 +70,63 @@ function Invoke-Programa {
     }
 }
 
-function Get-Numero {
-    param([string]$Texto, [string]$Patron)
-    $m = [regex]::Match($Texto, $Patron, 'Multiline')
-    if (-not $m.Success) { return $null }
-    [double]::Parse($m.Groups[1].Value, $culturaInvariante)
+# Fines de linea a LF y el nombre del lenguaje de la primera linea a "(X)".
+function ConvertTo-Normalizado {
+    param([string]$Texto)
+    ($Texto -replace "`r`n", "`n") -replace '^(Proyecto dos: caida amortiguada) \((Haskell|Racket)\)', '$1 (X)'
 }
 
-function Get-Claves {
-    param([string]$Salida)
-    $filas = [regex]::Matches($Salida, '^\s*(\d+\.\d+)\s+(-?\d+\.\d+)\s+(-?\d+\.\d+)\s+(-?\d+\.\d+)\s+(-?\d+\.\d+)', 'Multiline')
-    $ultima = $filas[$filas.Count - 1]
-    [ordered]@{
-        beta    = Get-Numero $Salida '^beta (?:usado|encontrado): (-?\d+\.\d+)'
-        t_suelo = Get-Numero $Salida '^t_suelo: (-?\d+\.\d+)'
-        x_suelo = Get-Numero $Salida '^x_suelo: (-?\d+\.\d+)'
-        v_suelo = Get-Numero $Salida '^v_suelo: (-?\d+\.\d+)'
-        pasos   = Get-Numero $Salida '^pasos RK4: (\d+)'
-        filas   = [double]$filas.Count
-        ult_t   = [double]::Parse($ultima.Groups[1].Value, $culturaInvariante)
-        ult_v   = [double]::Parse($ultima.Groups[2].Value, $culturaInvariante)
-        ult_x   = [double]::Parse($ultima.Groups[3].Value, $culturaInvariante)
-        ult_va  = [double]::Parse($ultima.Groups[4].Value, $culturaInvariante)
-        ult_xa  = [double]::Parse($ultima.Groups[5].Value, $culturaInvariante)
+# Primera linea que difiere, para el mensaje de error.
+function Get-PrimeraDiferencia {
+    param([string]$A, [string]$B)
+    $la = $A -split "`n"
+    $lb = $B -split "`n"
+    $n = [math]::Max($la.Count, $lb.Count)
+    for ($i = 0; $i -lt $n; $i++) {
+        $x = if ($i -lt $la.Count) { $la[$i] } else { '<falta>' }
+        $y = if ($i -lt $lb.Count) { $lb[$i] } else { '<falta>' }
+        if ($x -ne $y) { return "linea $($i + 1): Haskell=[$x] Racket=[$y]" }
     }
+    'sin diferencia de lineas'
 }
 
-# --- casos: (nombre, entrada) -----------------------------------------------------------
+# --- casos ------------------------------------------------------------------------------
+# Validos: ambos salen con codigo 0 y la salida completa es igual.
 $casos = @(
-    @{ Nombre = 'modo 2, 80/50/1500 (referencia)'; Entrada = "2`n80`n50`n1500`n" },
-    @{ Nombre = 'modo 1, 80/50/1500, beta 569.53'; Entrada = "1`n80`n50`n1500`n569.53`n" },
-    @{ Nombre = 'modo 1, 70/10/1000, beta 400';    Entrada = "1`n70`n10`n1000`n400`n" },
-    @{ Nombre = 'modo 2, 60/0/500';                Entrada = "2`n60`n0`n500`n" },
-    @{ Nombre = 'modo 2, 100/20/3000';             Entrada = "2`n100`n20`n3000`n" }
+    @{ Nombre = 'buscar beta, 80/50/1500 (referencia)'; Argumentos = @();                   Entrada = "80`n50`n1500`n" },
+    @{ Nombre = 'simular, 80/50/1500, --beta 569.53';   Argumentos = @('--beta', '569.53'); Entrada = "80`n50`n1500`n" },
+    @{ Nombre = 'simular, 70/10/1000, --beta 400';      Argumentos = @('--beta', '400');    Entrada = "70`n10`n1000`n" },
+    @{ Nombre = 'buscar beta, 60/0/500';                Argumentos = @();                   Entrada = "60`n0`n500`n" },
+    @{ Nombre = 'buscar beta, 100/20/3000';             Argumentos = @();                   Entrada = "100`n20`n3000`n" },
+    @{ Nombre = 'simular con beta cerca de beta_hi (2599)';    Argumentos = @('--beta', '2599');   Entrada = "80`n50`n1500`n" },
+    @{ Nombre = 'empate exacto de redondeo, 80.125/0.125/1500'; Argumentos = @();                  Entrada = "80.125`n0.125`n1500`n" }
 )
+# Invalidos: ambos salen con codigo 1, el mismo texto en stdout y el mismo mensaje en stderr.
 $invalidos = @(
-    @{ Nombre = 'altura 0';        Entrada = "2`n80`n50`n0`n";    Mensaje = 'Valor invalido: altura' },
-    @{ Nombre = 'modo 3';          Entrada = "3`n80`n50`n1500`n"; Mensaje = 'Valor invalido: modo' },
-    @{ Nombre = 'masa negativa';   Entrada = "2`n-80`n50`n1500`n"; Mensaje = 'Valor invalido: masa del paracaidista' },
-    @{ Nombre = 'beta no numerica'; Entrada = "1`n80`n50`n1500`nabc`n"; Mensaje = 'Valor invalido: beta' }
+    @{ Nombre = 'altura 0';         Argumentos = @();                   Entrada = "80`n50`n0`n";      Mensaje = 'Valor invalido: altura' },
+    @{ Nombre = 'masa negativa';    Argumentos = @();                   Entrada = "-80`n50`n1500`n";  Mensaje = 'Valor invalido: masa del paracaidista' },
+    @{ Nombre = 'impedimenta negativa'; Argumentos = @();               Entrada = "80`n-1`n1500`n";   Mensaje = 'Valor invalido: masa de la impedimenta' },
+    @{ Nombre = 'beta no numerica'; Argumentos = @('--beta', 'abc');   Entrada = "80`n50`n1500`n";   Mensaje = 'Valor invalido: beta' },
+    @{ Nombre = 'beta inestable (5000)'; Argumentos = @('--beta', '5000'); Entrada = "80`n50`n1500`n"; Mensaje = 'Valor invalido: beta debe ser <= beta_hi = 2600.00 N*s/m (limite de estabilidad de RK4)' },
+    @{ Nombre = 'sin bracket (salto de 0.2 m)'; Argumentos = @();       Entrada = "80`n50`n0.2`n";    Mensaje = 'Sin solucion: ningun beta en [1.00, 2600.00] alcanza la velocidad meta' },
+    @{ Nombre = 'argumento desconocido'; Argumentos = @('-x');          Entrada = "80`n50`n1500`n";   Mensaje = 'Argumentos invalidos: use sin argumentos o --beta <valor>' }
 )
 
 $fallos = 0
 
 foreach ($caso in $casos) {
-    $hs = Invoke-Programa $exeHaskell @() $caso.Entrada
-    $rkt = Invoke-Programa 'racket' @($mainRkt) $caso.Entrada
+    $hs = Invoke-Programa $exeHaskell $caso.Argumentos $caso.Entrada
+    $rkt = Invoke-Programa 'racket' (@($mainRkt) + $caso.Argumentos) $caso.Entrada
     $problemas = @()
     if ($hs.Codigo -ne 0) { $problemas += "Haskell salio con codigo $($hs.Codigo): $($hs.Errores)" }
     if ($rkt.Codigo -ne 0) { $problemas += "Racket salio con codigo $($rkt.Codigo): $($rkt.Errores)" }
+    $a = ConvertTo-Normalizado $hs.Salida
+    $b = ConvertTo-Normalizado $rkt.Salida
+    if ($a -cne $b) { $problemas += "salida distinta, " + (Get-PrimeraDiferencia $a $b) }
+    if ($a.Length -lt 100) { $problemas += 'la salida es demasiado corta: no se comparo nada' }
     if ($problemas.Count -eq 0) {
-        $a = Get-Claves $hs.Salida
-        $b = Get-Claves $rkt.Salida
-        foreach ($clave in $a.Keys) {
-            $difiere = ($null -eq $a[$clave]) -or ($null -eq $b[$clave]) -or
-                       ([math]::Abs($a[$clave] - $b[$clave]) -gt $tolerancias[$clave])
-            if ($difiere) { $problemas += "$clave : Haskell=$($a[$clave]) Racket=$($b[$clave])" }
-        }
-        if ($problemas.Count -eq 0) {
-            Write-Host ("OK    {0}  beta={1} v_suelo={2} t_suelo={3} pasos={4}" -f $caso.Nombre, $a.beta, $a.v_suelo, $a.t_suelo, $a.pasos)
-        }
-    }
-    if ($problemas.Count -gt 0) {
+        Write-Host ("OK    {0}  ({1} lineas identicas)" -f $caso.Nombre, ($a -split "`n").Count)
+    } else {
         $fallos++
         Write-Host "FALLO $($caso.Nombre)"
         $problemas | ForEach-Object { Write-Host "      $_" }
@@ -141,20 +134,23 @@ foreach ($caso in $casos) {
 }
 
 foreach ($caso in $invalidos) {
-    $hs = Invoke-Programa $exeHaskell @() $caso.Entrada
-    $rkt = Invoke-Programa 'racket' @($mainRkt) $caso.Entrada
+    $hs = Invoke-Programa $exeHaskell $caso.Argumentos $caso.Entrada
+    $rkt = Invoke-Programa 'racket' (@($mainRkt) + $caso.Argumentos) $caso.Entrada
+    $a = ConvertTo-Normalizado $hs.Salida
+    $b = ConvertTo-Normalizado $rkt.Salida
     $ok = ($hs.Codigo -eq 1) -and ($rkt.Codigo -eq 1) -and
-          ($hs.Errores -eq $caso.Mensaje) -and ($rkt.Errores -eq $caso.Mensaje)
+          ($hs.Errores -ceq $caso.Mensaje) -and ($rkt.Errores -ceq $caso.Mensaje) -and
+          ($a -ceq $b)
     if ($ok) {
-        Write-Host ("OK    entrada invalida ({0}): ambos salen con codigo 1 y '{1}'" -f $caso.Nombre, $caso.Mensaje)
+        Write-Host ("OK    entrada invalida ({0}): codigo 1, stdout igual y '{1}'" -f $caso.Nombre, $caso.Mensaje)
     } else {
         $fallos++
-        Write-Host ("FALLO entrada invalida ({0}): Haskell=[{1}] {2} Racket=[{3}] {4}" -f $caso.Nombre, $hs.Codigo, $hs.Errores, $rkt.Codigo, $rkt.Errores)
+        Write-Host ("FALLO entrada invalida ({0}): Haskell=[{1}] {2} Racket=[{3}] {4} stdout igual={5}" -f $caso.Nombre, $hs.Codigo, $hs.Errores, $rkt.Codigo, $rkt.Errores, ($a -ceq $b))
     }
 }
 
 if ($fallos -eq 0) {
-    Write-Host "`nTest D: paridad Haskell <-> Racket correcta ($($casos.Count + $invalidos.Count) casos)."
+    Write-Host "`nTest D: paridad Haskell <-> Racket correcta ($($casos.Count + $invalidos.Count) casos, texto completo)."
     exit 0
 }
 Write-Host "`nTest D: $fallos caso(s) con diferencias."

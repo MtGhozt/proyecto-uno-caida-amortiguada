@@ -1,36 +1,40 @@
 #lang racket/base
-;; Borde impuro de entrada: pide y valida los datos, una linea por dato.
+;; Borde impuro de entrada: pide y valida los tres datos, una linea por dato.
 ;; Cada campo se valida con una funcion pura de validacion.rkt.
 (require "tipos.rkt"
          "validacion.rkt")
 
 (provide leer-entrada)
 
-;; Muestra el prompt, lee una linea (EOF cuenta como texto vacio) y, si es
-;; valida, sigue con `seguir`; si no, devuelve el (invalido mensaje).
-(define (pedir prompt validar seguir)
-  (display prompt)
+;; Cada dato: el texto con que se pide y la funcion pura que lo valida.
+(define campos
+  (list (cons "Masa paracaidista (kg): " validar-masa-paracaidista)
+        (cons "Masa impedimenta (kg): " validar-masa-impedimenta)
+        (cons "Altura de salto (m): " validar-altura)))
+
+;; Muestra el prompt y lee una linea (EOF cuenta como texto vacio).
+;; -> (valido valor) o (invalido mensaje)
+(define (pedir campo)
+  (display (car campo))
   (flush-output)
   (define linea (read-line (current-input-port) 'any))
-  (define resultado (validar (if (eof-object? linea) "" linea)))
-  (if (valido? resultado)
-      (seguir (valido-valor resultado))
-      resultado))
+  ((cdr campo) (if (eof-object? linea) "" linea)))
 
+;; Pide los campos en orden y se detiene en el primer error.
+;; -> (valido lista-de-valores) o (invalido mensaje)
+(define (pedir-todos campos)
+  (let siguiente ([pendientes campos] [leidos '()])
+    (if (null? pendientes)
+        (valido (reverse leidos))
+        (let ([resultado (pedir (car pendientes))])
+          (if (valido? resultado)
+              (siguiente (cdr pendientes) (cons (valido-valor resultado) leidos))
+              resultado)))))
+
+;; modo: 'buscar o (simular beta), ya validado por parsear-argumentos.
 ;; -> (valido entrada) o (invalido mensaje)
-(define (leer-entrada)
-  (pedir "Modo (1=simular con beta, 2=buscar beta): " validar-modo
-         (lambda (modo)
-           (pedir "Masa paracaidista (kg): " validar-masa-paracaidista
-                  (lambda (masa-p)
-                    (pedir "Masa impedimenta (kg): " validar-masa-impedimenta
-                           (lambda (masa-i)
-                             (pedir "Altura de salto (m): " validar-altura
-                                    (lambda (altura)
-                                      (if (= modo 1)
-                                          (pedir "Beta (N*s/m): " validar-beta
-                                                 (lambda (beta)
-                                                   (valido (entrada masa-p masa-i altura
-                                                                    (simular beta)))))
-                                          (valido (entrada masa-p masa-i altura
-                                                           'buscar)))))))))))) 
+(define (leer-entrada modo)
+  (define datos (pedir-todos campos))
+  (if (valido? datos)
+      (valido (apply entrada (append (valido-valor datos) (list modo))))
+      datos))

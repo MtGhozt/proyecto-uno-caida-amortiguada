@@ -2,14 +2,16 @@
 -- @Right valor@ o @Left mensaje@; nunca lanza excepciones ni hace IO.
 module Validation
   ( parsearNumero
-  , validarModo
   , validarMasaParacaidista
   , validarMasaImpedimenta
   , validarAltura
   , validarBeta
+  , parsearArgumentos
   ) where
 
 import Data.Char (isDigit, isSpace)
+
+import Types (Modo (..))
 
 mensajeInvalido :: String -> String
 mensajeInvalido campo = "Valor invalido: " ++ campo
@@ -20,7 +22,9 @@ recortar = dropWhileEnd' isSpace . dropWhile isSpace
     dropWhileEnd' p = reverse . dropWhile p . reverse
 
 -- | Decimal con digitos antes (y despues) del punto y exponente opcional:
--- @-?[0-9]+(\.[0-9]+)?([eE][+-]?[0-9]+)?@.
+-- @-?[0-9]+(\.[0-9]+)?([eE][+-]?[0-9]+)?@. Es la misma forma que acepta la
+-- version de Racket. 'readMaybe' solo no basta: acepta @0x10@, @- 5@, @(5)@,
+-- @NaN@ e @Infinity@, que no son datos validos.
 formaNumerica :: String -> Bool
 formaNumerica s = not (null entera) && fraccionOk && exponenteOk
   where
@@ -60,12 +64,6 @@ validarCampo campo cumple texto = case parsearNumero texto of
   Right n | cumple n -> Right n
   _ -> Left (mensajeInvalido campo)
 
--- | Solo 1 o 2.
-validarModo :: String -> Either String Int
-validarModo texto = case validarCampo "modo" (\n -> n == 1 || n == 2) texto of
-  Right n -> Right (round n)
-  Left mensaje -> Left mensaje
-
 -- | Numero > 0.
 validarMasaParacaidista :: String -> Either String Double
 validarMasaParacaidista = validarCampo "masa del paracaidista" (> 0)
@@ -78,6 +76,16 @@ validarMasaImpedimenta = validarCampo "masa de la impedimenta" (>= 0)
 validarAltura :: String -> Either String Double
 validarAltura = validarCampo "altura" (> 0)
 
--- | Numero > 0 (solo modo 1).
+-- | Numero > 0 (solo con @--beta@).
 validarBeta :: String -> Either String Double
 validarBeta = validarCampo "beta" (> 0)
+
+mensajeArgumentos :: String
+mensajeArgumentos = "Argumentos invalidos: use sin argumentos o --beta <valor>"
+
+-- | Argumentos de la linea de comandos a modo. Sin argumentos se busca beta;
+-- con @--beta X@ se simula con ese beta.
+parsearArgumentos :: [String] -> Either String Modo
+parsearArgumentos [] = Right BuscarBeta
+parsearArgumentos ["--beta", texto] = Simular <$> validarBeta texto
+parsearArgumentos _ = Left mensajeArgumentos

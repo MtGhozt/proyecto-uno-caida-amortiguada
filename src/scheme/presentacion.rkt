@@ -13,9 +13,12 @@
 (define aviso-sin-tolerancia
   "Aviso: no se alcanzo TOL_V; se usa la mejor aproximacion")
 
-;; numero con `decimales` decimales, alineado a la derecha en `ancho` columnas
+;; numero con `decimales` (>= 1) decimales, alineado a la derecha en `ancho` columnas.
+;; real->decimal-string redondea el valor binario exacto y, en un empate exacto, al par:
+;; igual que printf de C y de Haskell (~r redondeaba 80.125 a 80.13). El relleno va DESPUES
+;; de formatear: ~r con #:min-width separaba el signo menos de los digitos.
 (define (num x decimales ancho)
-  (~r x #:precision (list '= decimales) #:min-width (max 1 ancho) #:pad-string " "))
+  (~a (real->decimal-string x decimales) #:min-width ancho #:align 'right))
 
 (define (texto s ancho)
   (~a s #:min-width ancho #:align 'right))

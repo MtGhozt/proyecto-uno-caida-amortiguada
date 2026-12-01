@@ -26,6 +26,22 @@
 (check-true (< lambda-h 2.785))
 
 ;; el valor fijo anterior (5000) es inestable: la velocidad se vuelve negativa
+;; y eso NO cuenta como aterrizaje
 (define inestable (integrar-caida w 5000.0 1500.0 gravedad h-paso))
 (check-true (< (resultado-caida-v-suelo inestable) 0.0)
             "documenta por que beta_hi = 5000 fijo es incorrecto")
+(check-false (resultado-caida-aterrizo inestable)
+             "una caida con v < 0 no es un aterrizaje")
+
+;; modo 1 con beta fuera de la zona estable: error, no un aterrizaje falso
+(define (resolver-con-beta b)
+  (resolver-caida (entrada 80.0 50.0 1500.0 (simular b))))
+
+(define rechazo (resolver-con-beta 5000.0))
+(check-pred invalido? rechazo "beta = 5000 > beta_hi se rechaza")
+(check-true (regexp-match? #rx"2600[.]00" (invalido-mensaje rechazo))
+            "el mensaje dice cual es el limite")
+(check-pred invalido? (resolver-con-beta 2600.01) "justo por encima de beta_hi")
+(check-pred valido? (resolver-con-beta (beta-hi w gravedad h-paso))
+            "beta = beta_hi se acepta")
+(check-pred valido? (resolver-con-beta 569.53) "el beta de referencia se acepta")

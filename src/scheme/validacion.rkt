@@ -4,8 +4,9 @@
 (require racket/string
          "tipos.rkt")
 
-(provide parsear-numero validar-modo validar-masa-paracaidista
-         validar-masa-impedimenta validar-altura validar-beta)
+(provide parsear-numero validar-masa-paracaidista
+         validar-masa-impedimenta validar-altura validar-beta
+         parsear-argumentos)
 
 ;; Decimal con digitos antes (y despues) del punto y exponente opcional.
 (define rx-numero #px"^-?[0-9]+(\\.[0-9]+)?([eE][+-]?[0-9]+)?$")
@@ -28,12 +29,6 @@
       r
       (invalido (mensaje-invalido campo))))
 
-(define (validar-modo texto)
-  (define r (validar-campo "modo" (lambda (n) (or (= n 1.0) (= n 2.0))) texto))
-  (if (valido? r)
-      (valido (inexact->exact (valido-valor r)))
-      r))
-
 (define (validar-masa-paracaidista texto)
   (validar-campo "masa del paracaidista" positive? texto))
 
@@ -45,3 +40,18 @@
 
 (define (validar-beta texto)
   (validar-campo "beta" positive? texto))
+
+;; Argumentos de la linea de comandos -> (valido modo) o (invalido mensaje).
+;; Sin argumentos se busca beta ('buscar); con "--beta X" se simula con ese beta.
+(define mensaje-argumentos
+  "Argumentos invalidos: use sin argumentos o --beta <valor>")
+
+(define (parsear-argumentos args)
+  (cond
+    [(null? args) (valido 'buscar)]
+    [(and (equal? (car args) "--beta") (= (length args) 2))
+     (define beta (validar-beta (cadr args)))
+     (if (valido? beta)
+         (valido (simular (valido-valor beta)))
+         beta)]
+    [else (invalido mensaje-argumentos)]))

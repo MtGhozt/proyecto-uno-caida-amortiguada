@@ -30,6 +30,8 @@
 
 ;; Integra hasta x >= altura; el ultimo paso se recorta a h*frac.
 ;; La tabla se construye siempre: fila inicial, cada imprimir-cada pasos y el aterrizaje.
+;; Solo es aterrizaje si el estado final tiene v >= 0: con un beta fuera de la zona
+;; estable de RK4 la velocidad diverge y el recorte daria un "suelo" falso.
 (define (integrar-caida w beta altura g h)
   (let avanzar ([t 0.0] [v 0.0] [x 0.0] [i 0] [acum (list (fila 0.0 0.0 0.0))])
     (if (>= i max-pasos)
@@ -40,7 +42,7 @@
                      [paso (* h frac)])
                 (let-values ([(v-fin x-fin) (paso-rk4 paso v x g beta w)])
                   (let ([t-fin (+ t paso)] [i-fin (+ i 1)])
-                    (resultado-caida #t t-fin v-fin x-fin i-fin
+                    (resultado-caida (>= v-fin 0.0) t-fin v-fin x-fin i-fin
                                      (reverse (cons (fila t-fin v-fin x-fin) acum))))))
               (let* ([t-sig (+ t h)] [i-sig (+ i 1)]
                      [acum-sig (if (zero? (remainder i-sig imprimir-cada))
@@ -53,7 +55,7 @@
   (/ (* z-estable w) (* g h)))
 
 ;; Biseccion pura de beta tal que |v_suelo(beta) - v_meta| <= tol_v.
-;; Mas beta => menor v_suelo.
+;; Mas beta => menor v_suelo. Devuelve beta-encontrada, beta-aproximada o sin-bracket.
 (define (buscar-beta w altura g h v-meta* tol-v*)
   (define (v-suelo beta)
     (resultado-caida-v-suelo (integrar-caida w beta altura g h)))
@@ -65,11 +67,11 @@
         (define beta (/ (+ lo hi) 2.0))
         (define v (v-suelo beta))
         (cond
-          [(<= (abs (- v v-meta*)) tol-v*) (busqueda-beta beta #t)]
-          [(>= (+ iter 1) max-iter-beta) (busqueda-beta beta #f)]
+          [(<= (abs (- v v-meta*)) tol-v*) (beta-encontrada beta)]
+          [(>= (+ iter 1) max-iter-beta) (beta-aproximada beta)]
           [(> v v-meta*) (biseccion beta hi (+ iter 1))]
           [else (biseccion lo beta (+ iter 1))]))
-      (busqueda-beta (/ (+ beta-lo hi0) 2.0) #f)))
+      (sin-bracket)))
 
 ;; v(t) = (W/beta) (1 - exp(-beta g t / W))
 (define (v-analitica t w beta g)
@@ -82,16 +84,37 @@
   (* (/ w beta)
      (- (+ t (* tau (exp (/ (* (- beta) g t) w)))) tau)))
 
+(define (dos-decimales x)
+  (real->decimal-string x 2))
+
+(define (mensaje-beta-inestable hi)
+  (string-append "Valor invalido: beta debe ser <= beta_hi = " (dos-decimales hi)
+                 " N*s/m (limite de estabilidad de RK4)"))
+
+(define (mensaje-sin-bracket hi)
+  (string-append "Sin solucion: ningun beta en [" (dos-decimales beta-lo) ", "
+                 (dos-decimales hi) "] alcanza la velocidad meta"))
+
 ;; Compone W, beta (dado o buscado) y la integracion final para la tabla.
+;; -> (valido simulacion) o (invalido mensaje): un beta dado por encima de beta_hi
+;; o una busqueda sin bracket no tienen resultado valido.
 (define (resolver-caida e)
   (define w (peso-total (entrada-masa-paracaidista e)
                         (entrada-masa-impedimenta e)
                         gravedad))
   (define altura (entrada-altura e))
-  (define-values (beta encontrado)
-    (let ([modo (entrada-modo e)])
-      (if (simular? modo)
-          (values (simular-beta modo) #t)
-          (let ([b (buscar-beta w altura gravedad h-paso v-meta tol-v)])
-            (values (busqueda-beta-beta b) (busqueda-beta-encontrado b))))))
-  (simulacion w beta encontrado (integrar-caida w beta altura gravedad h-paso)))
+  (define hi (beta-hi w gravedad h-paso))
+  (define (con-beta beta ajuste)
+    (valido (simulacion w beta ajuste (integrar-caida w beta altura gravedad h-paso))))
+  (define modo (entrada-modo e))
+  (cond
+    [(simular? modo)
+     (if (> (simular-beta modo) hi)
+         (invalido (mensaje-beta-inestable hi))
+         (con-beta (simular-beta modo) 'dado))]
+    [else
+     (define busqueda (buscar-beta w altura gravedad h-paso v-meta tol-v))
+     (cond
+       [(beta-encontrada? busqueda) (con-beta (beta-encontrada-beta busqueda) 'encontrado)]
+       [(beta-aproximada? busqueda) (con-beta (beta-aproximada-beta busqueda) 'aproximado)]
+       [else (invalido (mensaje-sin-bracket hi))])]))
