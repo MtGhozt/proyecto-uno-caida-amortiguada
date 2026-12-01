@@ -27,6 +27,15 @@ Causa raíz: se trabajó con la especificación antes de tener el enunciado.
 Fix: Python fuera de alcance; Racket como dialecto de Scheme (`docs/prompt-proyecto-2.md`).
 Guard: leer el PDF en `docs/` antes de fijar lenguajes.
 
+## P1/P2 — La secuencia de prompts se resumió en vez de guardarse textual
+Síntoma: `docs/prompt-proyecto-2.md` solo tenía el prompt 1 completo; los demás eran resúmenes, y
+el P1 no tenía ningún registro.
+Causa raíz: el enunciado exige «la secuencia de prompts suministrados» y nadie la fue guardando.
+Fix: recuperar los prompts textuales de los registros de los chats y escribir `docs/prompt-proyecto-2.md`
+y `docs/prompts-proyecto-1.md`.
+Guard: regla en `AGENTS.md` (agregar los prompts nuevos al terminar cada tarea). Los chats que no
+estén en el registro local no se pueden recuperar.
+
 ## P2 — `StandardInput` de .NET rompía la paridad (todos los casos "Valor invalido: modo")
 Síntoma: `tests/paridad.ps1` fallaba en los 9 casos con "Valor invalido: modo" en ambos programas,
 aunque a mano con la misma entrada daban la respuesta correcta.

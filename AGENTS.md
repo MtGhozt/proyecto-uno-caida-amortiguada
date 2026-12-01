@@ -26,7 +26,7 @@ Harness ligero tomado de Ankar (MtGhozt/Ankar): leer, probar primero, gate, lecc
 | `tests/paridad.ps1` | Test D: Haskell contra Racket con la misma entrada |
 | `docs/contrato-funcional.md` | Tipos, firmas y reglas del P2 |
 | `docs/funcion-matematica.md` | La función que describen los programas, en notación de libro |
-| `docs/nota-tecnica-ia.md`, `docs/prompt-proyecto-2.md` | Documentación obligatoria del P2 |
+| `docs/nota-tecnica-ia.md`, `docs/prompt-proyecto-2.md`, `docs/prompts-proyecto-1.md` | Documentación obligatoria: nota técnica y prompts textuales (P1 y P2) |
 | `docs/harness/` | Este harness |
 
 ## Reglas duras
@@ -74,6 +74,8 @@ Todo verde, y el último comando sin salida (P1 intacto).
 
 ## Después de cada tarea
 
+- Agregar los prompts nuevos del usuario, textuales, a `docs/prompt-proyecto-2.md` (o a
+  `docs/prompts-proyecto-1.md` si es del P1). El enunciado exige la secuencia completa.
 - Agregar a `docs/harness/LESSONS.md` toda equivocación que costó tiempo (síntoma, causa raíz,
   fix, guard).
 - Actualizar `docs/contrato-funcional.md` si cambia una firma, y `docs/harness/TESTING.md` si

@@ -137,7 +137,8 @@ Se desarrolló con TDD (tests primero) siguiendo [`AGENTS.md`](AGENTS.md) y `doc
 - [`docs/contrato-funcional.md`](docs/contrato-funcional.md): tipos, firmas y reglas.
 - [`docs/funcion-matematica.md`](docs/funcion-matematica.md): la función matemática, en notación de libro.
 - [`docs/nota-tecnica-ia.md`](docs/nota-tecnica-ia.md): asistente de IA usado (completar tokens y costo).
-- [`docs/prompt-proyecto-2.md`](docs/prompt-proyecto-2.md): secuencia de prompts.
+- [`docs/prompt-proyecto-2.md`](docs/prompt-proyecto-2.md): secuencia de prompts del Proyecto 2.
+- [`docs/prompts-proyecto-1.md`](docs/prompts-proyecto-1.md): secuencia de prompts del Proyecto 1.
 - [`docs/harness/`](docs/harness/): gate, tolerancias y lecciones aprendidas.
 
 > **Nota:** la columna analítica `x_anal` del Proyecto 1 usa una fórmula de `x(t)` a la que le falta el
