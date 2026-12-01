@@ -14,6 +14,8 @@ de prompts suministrados, ya sea para programar o para corregir el resultado de 
 - **Alcance:** solo el chat del 9 al 10 de noviembre que se conserva. El chat donde se creó el plan
   inicial del P1 y cualquier otro chat que no esté en el registro local no se pudieron recuperar. Si
   alguien del grupo conserva más prompts (con este u otro asistente), debe agregarlos aquí.
+- **Pendiente del grupo:** los prompts con los que se armó el scaffold inicial (commit `e5b23e2`) y
+  los de DiegoBS07 (commits `d9a45ff` y `679ea5c`) no están en el registro local. Los aporta el grupo.
 - Los prompts del 17 de noviembre, donde se pidió el prompt grande del Proyecto 2, están en
   [`prompt-proyecto-2.md`](prompt-proyecto-2.md) (prompts 1 y 2).
 
