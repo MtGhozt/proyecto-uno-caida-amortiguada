@@ -85,7 +85,9 @@ t_s = n^\ast h + \varphi h, \quad
 (v_s, x_s) = \Phi_{\varphi h}\!\left(s_{n^\ast}\right),
 \]
 
-y el número de pasos es \(n^\ast + 1\). Si \(n^\ast\) supera \(N_{\max} = 200\,000\) no hay aterrizaje.
+y el número de pasos es \(n^\ast + 1\). Hay aterrizaje solo si \(v_s \ge 0\) y \(n^\ast < N_{\max} = 200\,000\).
+Con \(\beta\) fuera de la región de estabilidad de RK4 la velocidad diverge, \(v_s < 0\), y no hay
+aterrizaje (p. ej. \(\beta = 5000\) con \(W = 1275.3\) da \(v_s \approx -6572\ \mathrm{m/s}\)).
 La salida tabulada es \((t_n, v_n, x_n)\) para \(n=0\), para cada \(n\) múltiplo de 50 y para el
 aterrizaje.
 
@@ -96,13 +98,13 @@ de \(S(\beta)\)). \(V\) es decreciente: más resistencia, menor velocidad al sue
 
 \[
 v_{\mathrm{meta}} = \frac{8\ \mathrm{km/h}}{3.6} = \frac{20}{9}\ \mathrm{m/s}, \qquad
-\tau = 0.05\ \mathrm{m/s},
+\varepsilon = 0.05\ \mathrm{m/s},
 \]
 
 se busca \(\beta^\ast\) tal que
 
 \[
-\bigl|\,V(\beta^\ast) - v_{\mathrm{meta}}\,\bigr| \le \tau .
+\bigl|\,V(\beta^\ast) - v_{\mathrm{meta}}\,\bigr| \le \varepsilon .
 \]
 
 ### Intervalo de búsqueda
@@ -129,22 +131,35 @@ se define \([a_0, b_0] = [\beta_{lo}, \beta_{hi}]\) y, para \(k = 0, 1, \ldots, 
 \end{cases}
 \]
 
-y se detiene en el primer \(k\) con \(|V(\beta_k) - v_{\mathrm{meta}}| \le \tau\); entonces
+y se detiene en el primer \(k\) con \(|V(\beta_k) - v_{\mathrm{meta}}| \le \varepsilon\); entonces
 \(\beta^\ast = \beta_k\). Para \(m_p = 80\), \(m_i = 50\), \(H = 1500\) resulta
 \(W = 1275.3\ \mathrm{N}\), \(\beta_{hi} = 2600\) y \(\beta^\ast \approx 569.53\ \mathrm{N\cdot s/m}\),
 con \(v_s \approx 2.2392\ \mathrm{m/s}\) y \(t_s \approx 670.11\ \mathrm{s}\). La velocidad límite teórica
-\(W/\beta = v_{\mathrm{meta}}\) daría \(\beta \approx 573.9\); la diferencia es la tolerancia \(\tau\).
+\(W/\beta = v_{\mathrm{meta}}\) daría \(\beta \approx 573.9\); la diferencia es la tolerancia \(\varepsilon\).
 
 ## 6. Resumen como una sola función
 
 El programa calcula, para \((m_p, m_i, H)\), la función
 
 \[
+\mathcal{P} : (0,\infty) \times [0,\infty) \times (0,\infty) \rightharpoonup
+(0,\infty) \times \mathbb{R}_{\ge 0}^3 \times \mathbb{N}\times (\mathbb{R}^3)^{\ast},
+\qquad
 \mathcal{P}(m_p, m_i, H) = \bigl(\beta^\ast,\; S(\beta^\ast)\bigr),
 \]
 
-que compone \(W\), \(\beta_{hi}\), la bisección sobre \(V\) y una última integración \(S(\beta^\ast)\)
-para la tabla. En modo 1 (con \(\beta\) dado) calcula directamente \(S(\beta)\).
+cuyo codominio reúne \(\beta^\ast\), el aterrizaje \((t_s, v_s, x_s)\), el número de pasos y la
+tabla de filas \((t, v, x)\). Compone \(W\), \(\beta_{hi}\), la bisección sobre \(V\) y una última
+integración \(S(\beta^\ast)\) para la tabla.
+
+\(\mathcal{P}\) es una función **parcial** (la flecha \(\rightharpoonup\)): no está definida cuando
+\(V(\beta_{lo}) - v_{\mathrm{meta}}\) y \(V(\beta_{hi}) - v_{\mathrm{meta}}\) tienen el mismo signo
+(no hay \(\beta\) en \([\beta_{lo}, \beta_{hi}]\) que alcance la meta; por ejemplo \(H = 0.2\ \mathrm{m}\)).
+El programa lo informa como error en lugar de devolver un valor.
+
+Si se da \(\beta\) (opción `--beta`), el programa calcula directamente \(S(\beta)\). Esa función solo
+se acepta para \(0 < \beta \le \beta_{hi}\), que está dentro de la región de estabilidad de RK4
+(\(|h\lambda| \le 2 < 2.785\)); por encima de \(\beta_{hi}\) el programa rechaza el valor.
 
 ## Referencias
 

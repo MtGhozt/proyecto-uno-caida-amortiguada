@@ -90,11 +90,11 @@ describen los programas: [`docs/funcion-matematica.md`](docs/funcion-matematica.
 
 ### Ejecutar
 
-Ambos programas leen una línea por dato: `modo`, `masa paracaidista`, `masa impedimenta`, `altura` y,
-solo en modo 1, `beta`. Mismo caso de referencia que el P1 (investigación: modo 2, 80 kg + 50 kg, 1500 m):
+Ambos programas piden los **tres datos del enunciado**, una línea por dato: `peso del paracaidista`,
+`peso de la impedimenta` y `altura`, y **buscan beta** con la bisección. Caso de la pregunta de
+investigación (80 kg + 50 kg, 1500 m):
 
 ```
-2
 80
 50
 1500
@@ -110,33 +110,41 @@ ghc -O2 -o caida Main.hs
 ./caida
 ```
 
-Con la entrada anterior (idéntica en los dos lenguajes y en el Proyecto 1): W = 1275.3 N,
-beta_hi = 2600, beta ≈ 569.53 N·s/m, v_suelo ≈ 2.2392 m/s ≈ 8.061 km/h, t_suelo ≈ 670.11 s, 6702 pasos.
+Opcional: `--beta X` simula con un beta dado en lugar de buscarlo (`racket src/scheme/main.rkt --beta 569.53`).
+Se rechaza un `X` mayor que `beta_hi = 2W/(g·h)` (2600 para este caso), porque RK4 diverge y daría un
+aterrizaje falso.
+
+Con la entrada anterior: W = 1275.3 N, beta_hi = 2600, beta ≈ 569.53 N·s/m, v_suelo ≈ 2.2392 m/s ≈
+8.061 km/h, t_suelo ≈ 670.11 s, 6702 pasos. Estos números coinciden con los documentados del P1
+(`docs/revision-grupo.md`); **no se verificó ejecutando el código del P1** en esta máquina.
 
 ### Tests
 
 ```powershell
-raco test tests/scheme                                          # A, B, C, E, F y presentación
-cd src/haskell; ghc -O2 -o test-caida TestMain.hs; ./test-caida  # los mismos, en Haskell
+raco test tests/scheme                                          # A, B, C, E, F, integración, entrada y presentación
+cd src/haskell; ghc -O2 -Wall -o test-caida TestMain.hs; ./test-caida  # los mismos, en Haskell
 powershell -ExecutionPolicy Bypass -File tests/paridad.ps1       # Test D: Haskell contra Racket
 ```
 
 | Test | Qué comprueba |
 |---|---|
 | A | RK4 contra la solución analítica en cada fila de la tabla |
-| B | Modo 2, 80/50/1500: `abs(v_suelo - 20/9) <= 0.05`, beta en 500..650, `t_suelo` ≈ 670 s |
-| C | `beta_hi` ≈ 2600 para W = 1275.3 y la integración con `beta_hi` no diverge |
-| D | Haskell y Racket dan los mismos beta, v_suelo, t_suelo y pasos (9 casos, incluidas entradas inválidas) |
-| E | Validación de entrada (modo, masas, altura, beta, texto no numérico) |
-| F | Paridad con la referencia documentada del Proyecto 1 (`docs/revision-grupo.md`) |
+| B | Buscar beta, 80/50/1500: `abs(v_suelo - 20/9) <= 0.05`, beta en 500..650, `t_suelo` ≈ 670 s; sin bracket y sin convergencia |
+| C | `beta_hi` ≈ 2600 para W = 1275.3, la integración con `beta_hi` no diverge y un beta mayor se rechaza |
+| D | Haskell y Racket dan el **texto completo idéntico** y el mismo código de salida (14 casos, incluidas entradas inválidas) |
+| E | Validación de entrada (masas, altura, beta, texto no numérico, argumentos) |
+| F | Coincidencia con los valores documentados del Proyecto 1 (`docs/revision-grupo.md`); no ejecuta el P1 |
 
-Se desarrolló con TDD (tests primero) siguiendo [`AGENTS.md`](AGENTS.md) y `docs/harness/`.
+El flujo de trabajo es el de [`AGENTS.md`](AGENTS.md) y `docs/harness/` (test primero, ver que falla,
+cambio mínimo, gate). La versión inicial y las correcciones de Racket se hicieron así; las
+correcciones de Haskell de la revisión crítica se escribieron junto con sus tests. El historial de
+git no muestra el orden: el trabajo se subió en pocos commits.
 
 ### Documentación del Proyecto 2
 
 - [`docs/contrato-funcional.md`](docs/contrato-funcional.md): tipos, firmas y reglas.
 - [`docs/funcion-matematica.md`](docs/funcion-matematica.md): la función matemática, en notación de libro.
-- [`docs/nota-tecnica-ia.md`](docs/nota-tecnica-ia.md): asistente de IA usado (completar tokens y costo).
+- [`docs/nota-tecnica-ia.md`](docs/nota-tecnica-ia.md): asistente de IA usado, tokens y costo en colones.
 - [`docs/prompt-proyecto-2.md`](docs/prompt-proyecto-2.md): secuencia de prompts del Proyecto 2.
 - [`docs/prompts-proyecto-1.md`](docs/prompts-proyecto-1.md): secuencia de prompts del Proyecto 1.
 - [`docs/harness/`](docs/harness/): gate, tolerancias y lecciones aprendidas.

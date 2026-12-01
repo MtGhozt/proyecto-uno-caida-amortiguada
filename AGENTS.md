@@ -41,7 +41,9 @@ Harness ligero tomado de Ankar (MtGhozt/Ankar): leer, probar primero, gate, lecc
 - Datos inmutables, sin variables globales mutables, sin OOP como arquitectura.
 - Solo acoplamiento de datos entre funciones; una responsabilidad por función; sin números
   mágicos (constantes con nombre).
-- Haskell y Racket deben dar los mismos resultados clave (Test D).
+- Haskell y Racket deben dar exactamente la misma salida de texto (Test D).
+- Solo los tres datos del enunciado (peso, impedimenta, altura); `--beta X` es opcional y se
+  rechaza si `X > beta_hi`. Un aterrizaje exige `v >= 0`.
 - Archivos UTF-8 sin BOM y LF. No escribirlos con `Set-Content`, `Out-File` ni `>` de PowerShell
   (escriben UTF-16 o BOM); usar las herramientas del editor.
 - Nunca afirmar que algo funciona si no se ejecutó; lo no verificado se reporta como
@@ -55,7 +57,7 @@ Con Racket y GHC en el PATH (ver `docs/harness/TESTING.md`):
 
 ```powershell
 raco test tests/scheme
-cd src/haskell; ghc -O2 -o test-caida TestMain.hs; ./test-caida; cd ../..
+cd src/haskell; ghc -O2 -Wall -o test-caida TestMain.hs; ./test-caida; cd ../..
 powershell -ExecutionPolicy Bypass -File tests/paridad.ps1
 git diff --stat -- src/c src/pascal src/fortran docs/algoritmo.md docs/modelo-matematico.md
 ```

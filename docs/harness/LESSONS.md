@@ -9,6 +9,43 @@ Causa raíz: con m = 130 kg, h·beta·g/W = 3.85, fuera de la zona estable de RK
 Fix: `beta_hi = Z_ESTABLE * W / (g * h)` con `Z_ESTABLE = 2` (2600 para W = 1275.3).
 Guard: Test C (beta_hi ≈ 2600 y la integración con beta_hi aterriza con v_suelo > 0).
 
+## P2 — El modo 1 aceptaba un beta inestable y reportaba un aterrizaje falso
+Síntoma: con `beta = 5000` el programa imprimía `v_suelo: -6572.416867 m/s`, `x_suelo = 171 m`
+(H = 1500) y salía con código 0. Lo encontró la revisión crítica.
+Causa raíz: el Test C documentaba la inestabilidad como esperada, pero nada impedía que el usuario
+diera ese beta: la validación solo pedía `beta > 0`, y `integrarCaida` daba por aterrizado todo
+cruce de `x >= H`, aunque el estado recortado viniera de una trayectoria divergente.
+Fix: `resolverCaida` rechaza `beta > beta_hi` (`Left`), y un aterrizaje exige `v >= 0`.
+Guard: tests en `test-beta-hi.rkt` y `TestMain.hs`, y casos inválidos de `tests/paridad.ps1`.
+Regla: un test que *documenta* un comportamiento malo no lo arregla; hay que cerrar el camino.
+
+## P2 — Una "búsqueda sin bracket" devolvía un beta que nunca se evaluó
+Síntoma: con altura 0.2 m el programa decía `beta encontrado: 1300.5` con `v_suelo = 0.93 m/s`.
+Causa raíz: sin bracket se devolvía el punto medio de `[betaLo, betaHi]`, que no se evaluó.
+Fix: `BusquedaBeta` es un tipo suma (`BetaEncontrada`, `BetaAproximada`, `SinBracket`); sin
+bracket es un error (`Sin solucion: ...`).
+Guard: `buscarBeta ... == SinBracket` y el caso inválido "salto de 0.2 m" de la paridad.
+
+## P2 — Racket redondeaba los empates exactos distinto que C y Haskell
+Síntoma: con masa 80.125, Haskell imprimía `80.12` y Racket `80.13`.
+Causa raíz: `~r` redondea el empate hacia arriba; `printf` de C y de Haskell dejan el par.
+Fix: `real->decimal-string` (redondea el valor binario exacto, empate al par).
+Guard: `test-presentacion.rkt`, `TestMain.hs` y el caso `80.125/0.125/1500` de la paridad.
+Además, `~r #:min-width` separaba el signo menos (`- 6572.4`): se rellena después de formatear.
+
+## P2 — Una paridad que compara solo algunos números no ve el texto
+Síntoma: la paridad pasaba con 9 casos mientras ambos programas imprimían el aterrizaje falso.
+Causa raíz: comparaba beta, t_suelo, pasos y la última fila, con tolerancias; los casos válidos
+nunca cubrían beta inestable.
+Fix: comparar el **texto completo** y el código de salida (normalizando CRLF y el nombre del
+lenguaje), con casos inválidos que también comparan stdout.
+
+## P2 — Cuatro ediciones y una compilación en la misma tanda
+Síntoma: GHC avisó que `pruebasIntegracion` no se usaba, aunque la edición ya estaba hecha.
+Causa raíz: la compilación se lanzó en paralelo con la última edición (ya pasó una vez).
+Fix: recompilar en una llamada posterior. Edits al mismo archivo en paralelo también se abortan.
+Guard: ediciones primero, compilar y probar después; un archivo por tanda de ediciones.
+
 ## P1/P2 — La `x(t)` analítica del repo no cumple dx/dt = v
 Síntoma: en el primer test A, `x` de RK4 era 0.0427 en t = 0.1 y la "analítica" daba 0.1429.
 Causa raíz: `docs/modelo-matematico.md` (y `x_analitica` en C, Pascal y Fortran) escribe

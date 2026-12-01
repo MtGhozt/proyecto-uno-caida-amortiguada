@@ -16,8 +16,12 @@ que describen los programas está en `funcion-matematica.md`.
   `valido`/`invalido` (Racket), nunca lanza excepciones.
 - **Borde impuro**: `leerEntrada`, `mostrarTabla`, `mostrarSalida` y `main`. Los textos se
   construyen con funciones puras (`formatearTabla`, `formatearSalida`) y el borde solo los imprime.
-- El bucle de integración es **recursión de cola** (`go` en Haskell, `let` con nombre en Racket),
-  con acumulador local de filas que se entrega ya terminado; no es una traducción de C.
+- El bucle de integración es **recursión de cola** (`avanzar` en Haskell, `let` con nombre en
+  Racket) con un acumulador local de filas. Es la misma lógica numérica del `while` del P1
+  expresada sin variables mutables; lo funcional del diseño está en la pureza, la inmutabilidad y
+  los errores como valores, no en haber cambiado el algoritmo. Una versión con `iterate` y
+  `takeWhile` es posible; no se usó para mantener el mismo recorte del último paso y el mismo
+  muestreo de filas que el P1.
 
 ## Constantes congeladas (iguales a `algoritmo.md`)
 
@@ -40,14 +44,22 @@ que describen los programas está en `funcion-matematica.md`.
 
 | Tipo | Campos |
 |---|---|
-| `Modo` | `Simular beta` (modo 1, con `beta > 0`) o `BuscarBeta` (modo 2). Haskell: `data Modo`. Racket: `(simular beta)` o el símbolo `'buscar`. |
+| `Modo` | `Simular beta` (con `0 < beta <= beta_hi`) o `BuscarBeta`. Haskell: `data Modo`. Racket: `(simular beta)` o el símbolo `'buscar`. |
 | `Entrada` | `masaParacaidista`, `masaImpedimenta`, `altura`, `modo` |
 | `Fila` | `t`, `v`, `x` |
 | `ResultadoCaida` | `aterrizo`, `tSuelo`, `vSuelo`, `xSuelo`, `pasos`, `filas` (lista) |
-| `BusquedaBeta` | `beta`, `encontrado` |
-| `Simulacion` | `w`, `beta`, `encontrado`, `resultado` |
+| `BusquedaBeta` | tipo suma: `BetaEncontrada beta`, `BetaAproximada beta` o `SinBracket`. Racket: structs `beta-encontrada`, `beta-aproximada`, `sin-bracket`. |
+| `Ajuste` | `BetaDada`, `BetaEncontrado` o `BetaAproximado`. Racket: los símbolos `'dado`, `'encontrado`, `'aproximado`. |
+| `Simulacion` | `w`, `beta`, `ajuste`, `resultado` |
 
-Como `Modo` lleva `beta` solo en modo 1, no existe el estado ilegal "beta en modo 2".
+Decisiones de tipos:
+
+- `Modo` lleva `beta` solo cuando se simula: no existe el estado ilegal "beta en modo buscar".
+- `BusquedaBeta` es un tipo suma, así que no existe "beta no encontrado con un beta que nunca se
+  evaluó": sin bracket no hay beta.
+- `ResultadoCaida` conserva el `Bool` `aterrizo`. En los dos casos `tSuelo`, `vSuelo` y `xSuelo`
+  son el último estado calculado y tienen sentido; `aterrizo` es `True` solo si se llegó a
+  `x = H` con `v >= 0`. Una caída que diverge (beta inestable) o que agota `maxPasos` no aterriza.
 
 ## Funciones del núcleo (puras)
 
@@ -61,7 +73,7 @@ Como `Modo` lleva `beta` solo en modo 1, no existe el estado ilegal "beta en mod
 | `buscarBeta` | `buscar-beta` | `Double -> Double -> Double -> Double -> Double -> Double -> BusquedaBeta` (`w altura g h vMeta tolV`) | Bisección pura de beta |
 | `vAnalitica` | `v-analitica` | `Double -> Double -> Double -> Double -> Double` (`t w beta g`) | v(t) cerrada |
 | `xAnalitica` | `x-analitica` | igual | x(t) cerrada |
-| `resolverCaida` | `resolver-caida` | `Entrada -> Simulacion` | Compone W, beta (dado o buscado) e integración final |
+| `resolverCaida` | `resolver-caida` | `Entrada -> Either String Simulacion` | Compone W, beta (dado o buscado) e integración final; error si `beta > beta_hi` o no hay bracket |
 
 Reglas numéricas (idénticas a P1, salvo la fórmula analítica de `x`):
 
@@ -75,43 +87,58 @@ Reglas numéricas (idénticas a P1, salvo la fórmula analítica de `x`):
 - `integrarCaida`: fila inicial `(0, 0, 0)`; mientras no aterrice y `i < maxPasos`: paso completo;
   si `xSig >= altura`, `frac = (altura − x)/(xSig − x)` y se **rehace** el paso con `h·frac` desde
   el mismo `(v, x)`, sumando `h·frac` al tiempo; se registra fila si aterrizó o `i mod imprimirCada == 0`
-  (con `i` ya incrementado). `pasos` cuenta también el paso recortado.
+  (con `i` ya incrementado). `pasos` cuenta también el paso recortado. El resultado solo cuenta
+  como aterrizaje si el estado recortado tiene `v >= 0`: con un beta fuera de la zona estable de
+  RK4 la velocidad diverge y el recorte daría un suelo falso (beta = 5000 daba `v = −6572 m/s`).
 - `buscarBeta`: `lo = betaLo`, `hi = betaHi`; se evalúa `vSuelo` en `lo` y `hi`; solo si
   `(vLo − vMeta)(vHi − vMeta) <= 0` se bisecta (máx. `maxIterBeta`); se acepta si
-  `|vSuelo − vMeta| <= tolV`; si `vSuelo > vMeta` sube `lo`, si no baja `hi`. Si no hay
-  bracket o no converge, `encontrado = False` y `beta` es el último punto medio evaluado.
-- `resolverCaida`: modo 2 busca beta y luego **vuelve a integrar** con esa beta para la tabla.
+  `|vSuelo − vMeta| <= tolV`; si `vSuelo > vMeta` sube `lo`, si no baja `hi`. Resultado:
+  `BetaEncontrada beta` si cumple la tolerancia; `BetaAproximada beta` si se agotan las
+  iteraciones (`beta` es el último punto medio evaluado); `SinBracket` si no hay bracket.
+- `resolverCaida`: con `Simular beta` rechaza `beta > beta_hi` (`Left`); con `BuscarBeta` busca
+  beta, **vuelve a integrar** con esa beta para la tabla y devuelve `Left` si no hay bracket.
+  Mensajes: `Valor invalido: beta debe ser <= beta_hi = 2600.00 N*s/m (limite de estabilidad de RK4)`
+  y `Sin solucion: ningun beta en [1.00, 2600.00] alcanza la velocidad meta`.
 
 ## Validación (pura)
 
 | Haskell | Racket | Regla |
 |---|---|---|
 | `parsearNumero` | `parsear-numero` | texto a real finito; si no, error |
-| `validarModo` | `validar-modo` | solo `1` o `2` |
 | `validarMasaParacaidista` | `validar-masa-paracaidista` | número > 0 |
 | `validarMasaImpedimenta` | `validar-masa-impedimenta` | número ≥ 0 |
 | `validarAltura` | `validar-altura` | número > 0 |
-| `validarBeta` | `validar-beta` | número > 0 (solo modo 1) |
+| `validarBeta` | `validar-beta` | número > 0 (solo con `--beta`) |
+| `parsearArgumentos` | `parsear-argumentos` | `[]` → buscar beta; `["--beta", x]` → simular con `x`; otra cosa → error |
 
-Mensaje de error: `Valor invalido: <campo>` (campo: `modo`, `masa del paracaidista`,
-`masa de la impedimenta`, `altura`, `beta`), igual que P1.
+`parsearNumero` acepta solo `-?[0-9]+(\.[0-9]+)?([eE][+-]?[0-9]+)?` y que sea finito. En Haskell es
+un parser a mano porque `readMaybe` aceptaría también `0x10`, `- 5`, `(5)`, `NaN` e `Infinity`.
+
+Mensaje de error: `Valor invalido: <campo>` (campo: `masa del paracaidista`,
+`masa de la impedimenta`, `altura`, `beta`), igual que P1; y
+`Argumentos invalidos: use sin argumentos o --beta <valor>`.
 
 ## Borde impuro
 
 | Haskell | Racket | Responsabilidad |
 |---|---|---|
-| `leerEntrada :: IO (Either String Entrada)` | `leer-entrada` | Pedir y validar campo por campo (una línea por dato) |
+| `leerEntrada :: Modo -> IO (Either String Entrada)` | `leer-entrada` | Pedir y validar campo por campo (una línea por dato) |
 | `formatearTabla`, `formatearSalida` | `formatear-tabla`, `formatear-salida` | **Puras**: construyen el texto |
 | `mostrarTabla`, `mostrarSalida` | `mostrar-tabla`, `mostrar-salida` | Imprimir ese texto |
-| `main` | `main` | Orquestar; código de salida 0 o 1 |
+| `main` | `main` | Orquestar; devuelve el código de salida 0 o 1 |
 
-Orden de entrada (una línea por dato): `modo`, `masa paracaidista`, `masa impedimenta`, `altura`,
-y `beta` solo si el modo es 1. Caso de referencia: `2`, `80`, `50`, `1500`.
+El enunciado pide tres datos: **peso del paracaidista, peso de la impedimenta y altura**. Se piden
+en ese orden, una línea por dato. Caso de referencia: `80`, `50`, `1500`. Sin argumentos el
+programa **busca beta**. El argumento opcional `--beta X` simula con ese beta (modo extra heredado
+del contrato del P1 y útil para comprobar un beta concreto).
 
 Formato de salida idéntico a `src/c/main.c`: tabla con `%10.2f %12.6f %12.6f %12.6f %12.6f` y marca
 `   [suelo]` en la última fila; resumen con `=== Resultado ===`, masas, `W`, `H`, beta,
 `t_suelo`, `x_suelo`, `v_suelo` (m/s y km/h) y `pasos RK4`. Si no aterriza: mensaje en stderr,
-código 1, sin tabla.
+código 1, sin tabla. Si la búsqueda agota las iteraciones se avisa (`BetaAproximada`) y se imprime
+igual. El redondeo de empates exactos sigue a `printf` de C (80.125 con `%.2f` da 80.12). La
+correspondencia con el formato de `src/c/main.c` es por construcción y no se verificó ejecutando
+el P1 en esta máquina.
 
 ## Mapa de módulos
 
@@ -126,7 +153,18 @@ código 1, sin tabla.
 | `Main.hs` | `main.rkt` | orquestación |
 | `TestMain.hs` | `tests/scheme/*.rkt` | tests |
 
-## Resultado de referencia (modo 2, 80 kg + 50 kg, 1500 m)
+## Límites conocidos del diseño
+
+- Las firmas del núcleo son listas posicionales de `Double` (`pasoRk4` y `buscarBeta` reciben 6).
+  Es fácil intercambiar `w` y `beta` sin que el compilador lo note; lo cubren los tests. Un
+  `newtype` por magnitud o un registro de parámetros lo evitaría.
+- `g` y `h` entran como argumentos, pero `maxPasos`, `imprimirCada`, `betaLo` y `maxIterBeta` se
+  leen como constantes globales de `Constants`.
+- `Presentation` importa `Core` solo para calcular las columnas analíticas de la tabla.
+- `fVelocidad` pone el estado `v` primero, así que `pasoRk4` usa una función local en lugar de
+  aplicación parcial.
+
+## Resultado de referencia (buscar beta, 80 kg + 50 kg, 1500 m)
 
 W = 1275.3 N; beta_hi = 2600.0; beta ≈ 569.53 N·s/m; v_suelo ≈ 2.2392 m/s ≈ 8.061 km/h;
 t_suelo ≈ 670.11 s; 6702 pasos RK4 (`revision-grupo.md`).

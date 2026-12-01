@@ -13,7 +13,11 @@ de prompts suministrados, ya sea para programar o para corregir el resultado de 
 - Las respuestas del asistente no se incluyen, solo un renglón de **Resultado** por prompt.
 - Cubre este chat y el chat anterior del repo, donde se pidió el prompt grande. Los prompts del
   Proyecto 1 están en [`prompts-proyecto-1.md`](prompts-proyecto-1.md).
-- Pendiente: el chat de revisión crítica (prompt 14) debe agregar aquí sus propios prompts.
+- Los planes que se ejecutaron con «Implement the plan» (prompt 8 aquí y prompt 8 del P1) están
+  copiados textuales en [`planes/`](planes/); el plan del P2 está en su estado final, con las
+  tareas marcadas como completadas.
+- Pendiente: los prompts posteriores al 17 (el mensaje con la revisión crítica, las decisiones del
+  formulario y los siguientes) se agregan al cerrar la sesión, cuando el editor guarda el registro.
 
 ## Índice
 
@@ -34,6 +38,8 @@ de prompts suministrados, ya sea para programar o para corregir el resultado de 
 | 13 | 30 nov, 23:05 | documentar | Tipo de cambio y plan para el costo en colones |
 | 14 | 30 nov, 23:11 | operar | Commit, push, reporte al grupo, skills y revisión crítica |
 | 15 | 30 nov, 23:15 | documentar | Recuperar todos los prompts y guardarlos |
+| 16 | 30 nov, 23:21 | operar | Confirmación («si») para subir el commit |
+| 17 | 30 nov, 23:21 | revisar | Revisión crítica de solo lectura, en otro chat |
 
 ## Prompt 1 — 17 nov 2026, 11:10 — generar prompt
 
@@ -317,6 +323,8 @@ Implement the plan as specified, it is attached for your reference. Do NOT edit 
 To-do's from the plan have already been created. Do not create them again. Mark them as in_progress as you work, starting with the first one. Don't stop until you have completed all the to-dos.
 ~~~
 
+El plan que se ejecutó, textual: [`planes/p2-plan-proyecto-2-funcional.md`](planes/p2-plan-proyecto-2-funcional.md).
+
 Resultado: implementación completa con TDD en Haskell y Racket. Los tests A, B, C, E y F y la
 paridad (Test D) pasaron; el Proyecto 1 quedó intacto.
 
@@ -379,6 +387,64 @@ En el proyecto, ah, también hay como, joder, no, espérate. Es que creo que tod
 
 Resultado: el enunciado sí lo exige (secuencia de prompts, para P1 y P2). Se recuperaron los
 prompts de los chats guardados y se escribieron este archivo y `prompts-proyecto-1.md`.
+
+## Prompt 16 — 30 nov 2026, 23:21 — operar
+
+~~~text
+si
+~~~
+
+Resultado: el commit `c175465` (secuencia de prompts) se subió a `origin/main`.
+
+## Prompt 17 — 30 nov 2026, 23:21 — revisar (chat de revisión crítica)
+
+Se envió en un chat aparte, con el asistente en modo de solo lectura. Es el prompt de la revisión
+crítica pedida en el prompt 14.
+
+~~~text
+Haz una revisión crítica y de solo lectura del Proyecto 2 de este repo (NO edites ni commitees
+nada). Lee primero AGENTS.md, docs/harness/LESSONS.md y docs/contrato-funcional.md.
+
+Contrato contra el cual evaluar: docs/Proyectos_Proyecto_2026-2-1.pdf (sección PROYECTO 2):
+Haskell y Scheme, tres parámetros (peso del paracaidista, de la impedimenta, altura), nota técnica
+de IA, secuencia de prompts y la función matemática "como en un libro de texto". Revisión: lunes 7
+de diciembre. La documentación vale el 25 %.
+
+Evalúa:
+1. Cumplimiento del enunciado: qué falta o sobra. ¿Racket es aceptable como Scheme?
+2. Paradigma funcional real: núcleo puro, inmutabilidad, E/S solo en el borde, sin banderas de
+   control, sin "C disfrazado".
+3. Calidad de código (src/haskell, src/scheme): clean code, funciones pequeñas con una sola
+   responsabilidad, nombres, números mágicos, duplicación entre módulos, acoplamiento y cohesión.
+4. Tests (tests/, TestMain.hs): ¿prueban lo importante, hay huecos, hay tests frágiles o redundantes?
+5. Documentación: contrato, función matemática, nota técnica, README. ¿Coincide con el código?
+6. Cosas que debes comprobar ejecutando, con el gate de AGENTS.md. No afirmes nada que no hayas
+   corrido.
+7. Secuencia de prompts (docs/prompt-proyecto-2.md y docs/prompts-proyecto-1.md): ¿cumple lo que
+   pide el enunciado (prompts textuales, para programar y para corregir, P1 y P2)? ¿Falta algo,
+   hay prompts resumidos en vez de textuales, o hay incoherencias con el historial de git?
+8. Nota técnica de IA (docs/nota-tecnica-ia.md): ¿cumple lo exigido (nombre del asistente,
+   suscripción, desglose de tokens, costo en colones, justificación si hay más de un asistente)?
+   ¿Las cifras son coherentes y la metodología está bien explicada?
+
+Importante para el punto 7: tu propio chat también genera prompts que deben quedar registrados.
+Al terminar, agrega al final de docs/prompt-proyecto-2.md los prompts que recibiste (si el autor
+lo autoriza; por defecto solo propón el texto y no edites).
+
+Puntos ya conocidos que debes confirmar o refutar: tests/paridad.ps1 tiene rutas de Matias como
+respaldo; la x(t) analítica del P1 no cumple dx/dt = v; el modo 1/2 es una extensión mía que no está
+en el enunciado; el formato de salida de Haskell y Racket puede diferir en el último decimal; el
+P1 no tiene nota técnica propia.
+
+Entrega: hallazgos ordenados por gravedad (crítico, importante, menor), cada uno con archivo y línea,
+y una lista corta de lo que está bien. Sé específico y no suavices.
+~~~
+
+Resultado: el gate pasó completo y la revisión encontró un bug crítico (el modo con beta dado
+aceptaba un beta inestable y reportaba un aterrizaje falso) y varios huecos: la interfaz pedía más
+de tres datos, riesgo de Racket como Scheme, diferencias entre el contrato y el código, planes no
+incluidos en los prompts, huecos en tests y en la nota técnica. Las correcciones están en el
+commit `68b2e35` y en `docs/harness/LESSONS.md`.
 
 ## Enmiendas del enunciado oficial al prompt 3
 
