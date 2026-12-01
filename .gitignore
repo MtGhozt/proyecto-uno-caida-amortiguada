@@ -14,6 +14,13 @@ main
 # Pascal / Free Pascal
 *.compiled
 
+# Haskell (GHC) y Racket (Proyecto 2)
+*.hi
+*.dyn_hi
+*.dyn_o
+test-caida
+compiled/
+
 # IDE / editor
 .vscode/
 .idea/
