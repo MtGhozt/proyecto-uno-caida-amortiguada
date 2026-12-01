@@ -89,6 +89,19 @@ archivo antes de la segunda edición.
 Fix: volver a compilar (limpio).
 Guard: compilar y probar en una llamada posterior a las ediciones.
 
+## P1 — `gcc` del PATH no compila C, y a MSYS2 le faltaban archivos en disco
+Síntoma: `gcc -std=c11` moría con "cannot execute 'cc1'", y `gfortran` con "cannot find -lgcc" y
+"cannot find -ladvapi32".
+Causa raíz: el `gcc` del PATH es el de Free Pascal (2.95), sin `cc1`. El `gcc` real es
+`C:\msys64\mingw64\bin\gcc.exe`, pero la instalación de MSYS2 tenía los paquetes
+`mingw-w64-x86_64-gcc` y `mingw-w64-x86_64-crt-git` marcados como instalados mientras sus archivos
+(`gcc.exe`, `libgcc.a`, `libadvapi32.a`) no estaban en disco. Las librerías de Windows sí estaban
+completas en el entorno `ucrt64`.
+Fix: `pacman -S --noconfirm mingw-w64-x86_64-gcc mingw-w64-x86_64-gcc-fortran mingw-w64-x86_64-crt-git`
+(reinstala y repone los archivos). Compilar C con `C:\msys64\mingw64\bin\gcc.exe`, no con el `gcc`
+del PATH.
+Guard: verificar `gcc --version` (tiene que decir MSYS2, no 2.95) antes de compilar el Proyecto 1.
+
 ## P2 — El instalador de Racket en winget no coincide con su hash
 Síntoma: `winget install Racket.Racket` falla con "Installer hash does not match".
 Causa raíz: el manifiesto de winget quedó desactualizado respecto del instalador publicado.

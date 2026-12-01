@@ -43,6 +43,7 @@ de prompts suministrados, ya sea para programar o para corregir el resultado de 
 | 18 | 30 nov, 23:36 | corregir | Informe de la revisión crítica, pegado completo |
 | 19 | 30 nov, después de 23:36 | decidir | Respuestas del formulario (interfaz y orden) |
 | 20 | 1 dic, 00:13 | documentar | Costo del plan, CSV nuevo, borrar el .docx, subir todo |
+| 21 | 1 dic, 00:32 | verificar | Ejecutar el Proyecto 1, tipo de cambio y separar el uso de este chat |
 
 ## Prompt 1 — 17 nov 2026, 11:10 — generar prompt
 
@@ -626,6 +627,16 @@ Ok, el precio de mi plan en Colones, joder, ¿la fuente a qué te refieres? Ok, 
 
 Resultado: nota técnica con el CSV nuevo (ventana hasta las 06:10:57 UTC), plan a US$30 (≈ ₡15 000),
 se borró el `.docx` obsoleto y se subió todo a `origin/main`.
+
+## Prompt 21 — 1 dic 2026, 00:32 — verificar (ejecutar el Proyecto 1 y cerrar el costo)
+
+~~~text
+Ok, hay que probar la ejecución del proyecto uno. Instala lo que tengas que instalar. Según yo ya lo habíamos hecho, ya en esta máquina lo habíamos hecho, no pasa nada. Em, deja el 13000 esa madre, qué bajo que está. Es que no me acuerdo, o sea, lo pagué hace poquito, así que sí, déjalo así. Em... Sí, mete todo eso, mete todo eso. Y no, solo hay que, di lo que pa, lo que... Agarra ciertos que tiene pinta como que tú los usaste, porque tengo como tres proyectos trabajando, entonces, honestamente no tengo ni puta idea de cuál eres tú. Em... Y ya, eso.
+~~~
+
+Resultado: los tres programas del Proyecto 1 compilaron y corrieron (el caso del enunciado da
+beta 569.531250, t_suelo 670.1074 s, v_suelo 2.239210 m/s en C, Fortran, Pascal, Haskell y Racket).
+La nota técnica quedó con el plan a US$30 (₡13 321.50) y el costo atribuido solo a este chat.
 
 ## Enmiendas del enunciado oficial al prompt 3
 
