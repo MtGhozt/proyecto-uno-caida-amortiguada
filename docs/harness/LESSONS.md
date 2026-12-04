@@ -82,6 +82,15 @@ el script eran correctos: 50,10,56,48,...)
 Fix: `Start-Process -RedirectStandardInput <archivo>` con el archivo escrito en bytes ASCII.
 Guard: `tests/paridad.ps1`; nunca usar `StandardInput.Write` para alimentar los programas.
 
+## P2 — El Test D falla entero si la ruta del repo tiene espacios
+Síntoma: los 14 casos fallan con `open-input-file: cannot open module file ... C:\...\Lenguajes`
+en Racket; Haskell sí corre.
+Causa raíz: `Start-Process -ArgumentList` une el arreglo con espacios sin comillas, así que la ruta
+de `main.rkt` llega partida. En la máquina de Matias la ruta no tiene espacios.
+Fix: `Invoke-Programa` pone comillas a cada argumento con espacios antes de pasarlo a
+`-ArgumentList`. Con eso los 14 casos pasan desde una carpeta con espacios.
+Guard: el Test D corre en verde desde `...\Lenguajes de Programacion\...`.
+
 ## P2 — Una advertencia que parecía vieja era una carrera entre herramientas
 Síntoma: GHC avisaba un `head` que ya había corregido.
 Causa raíz: dos ediciones y la compilación se lanzaron en la misma tanda; la compilación leyó el

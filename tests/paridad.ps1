@@ -61,7 +61,13 @@ function Invoke-Programa {
         Wait = $true
         PassThru = $true
     }
-    if ($Argumentos.Count -gt 0) { $parametros.ArgumentList = $Argumentos }
+    # Start-Process une los argumentos con espacios y sin comillas: una ruta con espacios
+    # (p. ej. la de main.rkt) llegaria partida. Se citan los que tienen espacios.
+    if ($Argumentos.Count -gt 0) {
+        $parametros.ArgumentList = @($Argumentos | ForEach-Object {
+            if ($_ -match '\s') { '"' + $_ + '"' } else { $_ }
+        })
+    }
     $proceso = Start-Process @parametros
     [pscustomobject]@{
         Salida = [System.IO.File]::ReadAllText($archivoSalida)
