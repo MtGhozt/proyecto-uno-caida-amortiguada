@@ -44,6 +44,9 @@ de prompts suministrados, ya sea para programar o para corregir el resultado de 
 | 19 | 30 nov, después de 23:36 | decidir | Respuestas del formulario (interfaz y orden) |
 | 20 | 1 dic, 00:13 | documentar | Costo del plan, CSV nuevo, borrar el .docx, subir todo |
 | 21 | 1 dic, 00:32 | verificar | Ejecutar el Proyecto 1, tipo de cambio y separar el uso de este chat |
+| 22 | 4 dic | verificar | Verificación a fondo de P1 y P2 contra el enunciado, sin commits (Claude Code) |
+| 23 | 4 dic | operar | Instalar los compiladores y correr el gate (Claude Code) |
+| 24 | 4 dic | corregir | Comillas en `tests/paridad.ps1` para rutas con espacios (Claude Code) |
 
 ## Prompt 1 — 17 nov 2026, 11:10 — generar prompt
 
@@ -637,6 +640,47 @@ Ok, hay que probar la ejecución del proyecto uno. Instala lo que tengas que ins
 Resultado: los tres programas del Proyecto 1 compilaron y corrieron (el caso del enunciado da
 beta 569.531250, t_suelo 670.1074 s, v_suelo 2.239210 m/s en C, Fortran, Pascal, Haskell y Racket).
 La nota técnica quedó con el plan a US$30 (₡13 321.50) y el costo atribuido solo a este chat.
+
+## Prompt 22 — 4 dic 2026 — verificar (otro asistente: Claude Code)
+
+Se envió a Claude Code (aplicación de escritorio), no a Cursor, desde la cuenta de DiegoBS07.
+
+~~~text
+A partir del enunciado del proyecto en `\Proyecto01\EnunciadoProyecto.md` (y los criterios de revisión en `Programacion\Proyecto01\CriteriosDeRevision\EnunciadoProyectos.md`), realiza una verificación a fondo del estado actual del proyecto ubicado en `\proyecto-uno-caida-amortiguada`.
+
+Revisa y reporta:
+1. Qué falta por finalizar o completar.
+2. Si el diseño y la implementación del código cumplen con lo solicitado y con los criterios de revisión.
+3. Si los documentos de documentación solicitados están completos, correctos y alineados con el enunciado.
+
+Restricción: **No hagas commits**. Yo me encargaré de hacerlos para verificar las implementaciones o cambios realizados.
+~~~
+
+Resultado: revisión estática de P1 y P2 contra el enunciado, más un port independiente del
+algoritmo en Node para comprobar los números. No se ejecutó el gate: en esa máquina no hay gcc,
+gfortran, fpc, Racket ni GHC. Sin commits.
+
+## Prompt 23 — 4 dic 2026 — operar (Claude Code)
+
+~~~text
+Sí, instálalos
+~~~
+
+Resultado: se instalaron Racket 9.3 y GHC 9.8.2 (verificados con el SHA256 publicado), MSYS2 con
+gcc/gfortran 16.2.0 y Free Pascal 3.2.2. Gate: Racket 536 tests, Haskell 392/392, P1 intacto; el
+Test D falló en los 14 casos porque el script no pone comillas a rutas con espacios (ver LESSONS);
+con esa corrección en una copia, los 14 pasan. Los tres programas del P1 compilan y dan el mismo
+texto en el caso del enunciado. Sin commits.
+
+## Prompt 24 — 4 dic 2026 — corregir (Claude Code)
+
+~~~text
+Sí, arréglalo
+~~~
+
+Resultado: `tests/paridad.ps1` pone comillas a los argumentos con espacios. Gate completo en verde
+en una carpeta con espacios: Racket 536 tests, Haskell 392/392, Test D 14/14, P1 intacto. Sin
+commits.
 
 ## Enmiendas del enunciado oficial al prompt 3
 
