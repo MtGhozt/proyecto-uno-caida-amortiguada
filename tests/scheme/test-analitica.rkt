@@ -1,9 +1,9 @@
 #lang racket/base
 ;; Test A: RK4 contra la solucion analitica, mas pruebas unitarias del nucleo.
 (require rackunit
-         "../../src/scheme/constantes.rkt"
-         "../../src/scheme/tipos.rkt"
-         "../../src/scheme/nucleo.rkt")
+         "../../proyecto2/scheme/constantes.rkt"
+         "../../proyecto2/scheme/tipos.rkt"
+         "../../proyecto2/scheme/nucleo.rkt")
 
 (define w-ref (peso-total 80.0 50.0 gravedad))   ; 1275.3 N
 (define beta-ref 569.53)                         ; beta de referencia (P1)

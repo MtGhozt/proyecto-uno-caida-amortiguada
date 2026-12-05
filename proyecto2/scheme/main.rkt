@@ -1,8 +1,8 @@
 #lang racket/base
 ;; Proyecto 2 (Racket): caida amortiguada. `main` solo orquesta la E/S;
 ;; la fisica vive en nucleo.rkt (puro).
-;; Ejecutar:  racket src/scheme/main.rkt              (busca beta; datos 80, 50, 1500)
-;;            racket src/scheme/main.rkt --beta 569.53  (simula con ese beta)
+;; Ejecutar:  racket proyecto2/scheme/main.rkt              (busca beta; datos 80, 50, 1500)
+;;            racket proyecto2/scheme/main.rkt --beta 569.53  (simula con ese beta)
 (require "constantes.rkt"
          "tipos.rkt"
          "nucleo.rkt"

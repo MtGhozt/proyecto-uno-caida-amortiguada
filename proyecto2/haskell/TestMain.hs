@@ -8,6 +8,7 @@ import System.Exit (exitFailure, exitSuccess)
 
 import Constants
 import Core
+import Formato
 import Presentation
 import Types
 import Validation
@@ -245,7 +246,20 @@ pruebasPresentacion =
   , check "empates exactos: como printf de C, gana el par (80.125 -> 80.12, 0.125 -> 0.12)"
       ("masas: 80.12 + 0.12 kg" `isInfixOf`
          formatearSalida (Entrada 80.125 0.125 1500 BuscarBeta) wRef betaRef r hPaso vMeta)
-  , check "sin aterrizaje la fila negativa no lleva [suelo]"
+  , check "valor binario exacto: 80.675 -> 80.67 (como Racket y el P1)"
+      ("masas: 80.67 + 50.00 kg" `isInfixOf` lineaMasas 80.675 50)
+  , check "valor binario exacto: 1.015 -> 1.01 (como Racket y el P1)"
+      ("masas: 1.01 + 50.00 kg" `isInfixOf` lineaMasas 1.015 50)
+  , check "el cero negativo se escribe sin signo: -0 -> 0.00"
+      ("masas: 80.00 + 0.00 kg" `isInfixOf` lineaMasas 80 (-0.0))
+  ] ++
+  [ check ("formatearReal " ++ show x ++ " " ++ show d ++ " = " ++ esperado) (formatearReal x d == esperado)
+  | (x, d, esperado) <-
+      [ (80.675, 2, "80.67"), (1.015, 2, "1.01"), (80.125, 2, "80.12"), (0.125, 2, "0.12")
+      , (-0.0, 2, "0.00"), (0.5, 2, "0.50"), (2.5, 0, "2"), (3.5, 0, "4")
+      , (0.9999996, 6, "1.000000"), (-6572.416867, 6, "-6572.416867")
+      , (-0.001, 2, "-0.00"), (1275.3, 4, "1275.3000") ] ] ++
+  [ check "sin aterrizaje la fila negativa no lleva [suelo]"
       (not ("[suelo]" `isInfixOf` lineaNegativa))
   , check "la tabla termina en salto de linea" ("\n" `isSuffixOf` tabla)
   , check "sin aterrizaje no hay [suelo]"
@@ -272,6 +286,7 @@ pruebasPresentacion =
     lineaNegativa = case drop 2 (lines (formatearTabla wRef betaRef gravedad negativa)) of
       (l : _) -> l
       [] -> "<falta la fila>"
+    lineaMasas mp mi = formatearSalida (Entrada mp mi 1500 BuscarBeta) wRef betaRef r hPaso vMeta
     eBuscar = Entrada 80 50 1500 BuscarBeta
     resumen1 = formatearSalida (Entrada 80 50 1500 (Simular 569.53)) wRef betaRef r hPaso vMeta
     resumenEsperado = concat

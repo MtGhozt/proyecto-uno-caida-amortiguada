@@ -106,15 +106,15 @@ investigación (80 kg + 50 kg, 1500 m):
 
 ```powershell
 # Scheme (Racket), desde la raiz del repo
-racket src/scheme/main.rkt
+racket proyecto2/scheme/main.rkt
 
 # Haskell
-cd src/haskell
+cd proyecto2/haskell
 ghc -O2 -o caida Main.hs
 ./caida
 ```
 
-Opcional: `--beta X` simula con un beta dado en lugar de buscarlo (`racket src/scheme/main.rkt --beta 569.53`).
+Opcional: `--beta X` simula con un beta dado en lugar de buscarlo (`racket proyecto2/scheme/main.rkt --beta 569.53`).
 Se rechaza un `X` mayor que `beta_hi = 2W/(g·h)` (2600 para este caso), porque RK4 diverge y daría un
 aterrizaje falso.
 
@@ -126,7 +126,7 @@ Con la entrada anterior: W = 1275.3 N, beta_hi = 2600, beta ≈ 569.53 N·s/m, v
 
 ```powershell
 raco test tests/scheme                                          # A, B, C, E, F, integración, entrada y presentación
-cd src/haskell; ghc -O2 -Wall -o test-caida TestMain.hs; ./test-caida  # los mismos, en Haskell
+cd proyecto2/haskell; ghc -O2 -Wall -o test-caida TestMain.hs; ./test-caida; cd ../..  # los mismos, en Haskell
 powershell -ExecutionPolicy Bypass -File tests/paridad.ps1       # Test D: Haskell contra Racket
 ```
 
@@ -135,7 +135,7 @@ powershell -ExecutionPolicy Bypass -File tests/paridad.ps1       # Test D: Haske
 | A | RK4 contra la solución analítica en cada fila de la tabla |
 | B | Buscar beta, 80/50/1500: `abs(v_suelo - 20/9) <= 0.05`, beta en 500..650, `t_suelo` ≈ 670 s; sin bracket y sin convergencia |
 | C | `beta_hi` ≈ 2600 para W = 1275.3, la integración con `beta_hi` no diverge y un beta mayor se rechaza |
-| D | Haskell y Racket dan el **texto completo idéntico** y el mismo código de salida (14 casos, incluidas entradas inválidas) |
+| D | Haskell y Racket dan el **texto completo idéntico** y el mismo código de salida (18 casos, incluidas entradas inválidas y el redondeo de 80.125, 80.675, 1.015, `-0` y `-0.0`) |
 | E | Validación de entrada (masas, altura, beta, texto no numérico, argumentos) |
 | F | Coincidencia con los valores documentados del Proyecto 1 (`docs/revision-grupo.md`); no ejecuta el P1 |
 

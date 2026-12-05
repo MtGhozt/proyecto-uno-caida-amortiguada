@@ -1,7 +1,8 @@
 #lang racket/base
 ;; Nucleo puro: fisica, RK4, integracion y biseccion. Sin E/S ni mutacion.
 (require "constantes.rkt"
-         "tipos.rkt")
+         "tipos.rkt"
+         "formato.rkt")
 
 (provide peso-total f-velocidad paso-rk4 integrar-caida beta-hi buscar-beta
          v-analitica x-analitica resolver-caida)
@@ -85,7 +86,7 @@
      (- (+ t (* tau (exp (/ (* (- beta) g t) w)))) tau)))
 
 (define (dos-decimales x)
-  (real->decimal-string x 2))
+  (formatear-real x 2))
 
 (define (mensaje-beta-inestable hi)
   (string-append "Valor invalido: beta debe ser <= beta_hi = " (dos-decimales hi)

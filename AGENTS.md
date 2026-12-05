@@ -2,9 +2,10 @@
 
 Repositorio de los Proyectos programados 1 y 2 (IC4700 Lenguajes de Programación, Grupo 2).
 
-- **Proyecto 1** (imperativo, programación estructurada): `src/c`, `src/pascal`, `src/fortran`.
-- **Proyecto 2** (funcional): `src/haskell` y `src/scheme` (Racket). Enunciado oficial:
-  `docs/Proyectos_Proyecto_2026-2-1.pdf`.
+- **Proyecto 1** (imperativo, programación estructurada): `proyecto1/c`, `proyecto1/pascal`,
+  `proyecto1/fortran`.
+- **Proyecto 2** (funcional): `proyecto2/haskell` y `proyecto2/scheme` (Racket). Enunciado oficial:
+  `docs/instrucciones/Proyectos_Proyecto_2026-2-1.pdf`.
 
 Harness ligero tomado de Ankar (MtGhozt/Ankar): leer, probar primero, gate, lecciones.
 
@@ -19,20 +20,21 @@ Harness ligero tomado de Ankar (MtGhozt/Ankar): leer, probar primero, gate, lecc
 
 | Ruta | Contenido |
 |---|---|
-| `src/c`, `src/pascal`, `src/fortran` | Proyecto 1. No se tocan. |
-| `src/scheme/` | P2 en Racket: `constantes.rkt`, `tipos.rkt`, `nucleo.rkt` (puro), `validacion.rkt` (puro), `presentacion.rkt`, `entrada.rkt`, `main.rkt` |
-| `src/haskell/` | P2 en Haskell: `Constants`, `Types`, `Core` (puro), `Validation` (puro), `Presentation`, `Input`, `Main`, `TestMain` |
+| `proyecto1/c`, `proyecto1/pascal`, `proyecto1/fortran` | Proyecto 1. No se tocan. |
+| `proyecto2/scheme/` | P2 en Racket: `constantes.rkt`, `tipos.rkt`, `nucleo.rkt` (puro), `validacion.rkt` (puro), `formato.rkt` (puro), `presentacion.rkt`, `entrada.rkt`, `main.rkt` |
+| `proyecto2/haskell/` | P2 en Haskell: `Constants`, `Types`, `Core` (puro), `Validation` (puro), `Formato` (puro), `Presentation`, `Input`, `Main`, `TestMain` |
 | `tests/scheme/` | Tests rackunit A, B, C, E, F y presentación |
 | `tests/paridad.ps1` | Test D: Haskell contra Racket con la misma entrada |
+| `tests/proyecto1.ps1` | Prueba del P1: C, Pascal y Fortran con la misma entrada |
 | `docs/contrato-funcional.md` | Tipos, firmas y reglas del P2 |
 | `docs/funcion-matematica.md` | La función que describen los programas, en notación de libro |
-| `docs/nota-tecnica-ia.md`, `docs/prompt-proyecto-2.md`, `docs/prompts-proyecto-1.md` | Documentación obligatoria: nota técnica y prompts textuales (P1 y P2) |
+| `docs/nota-tecnica/`, `docs/prompt-proyecto-2.md`, `docs/prompts-proyecto-1.md` | Documentación obligatoria: notas técnicas y prompts textuales (P1 y P2) |
 | `docs/harness/` | Este harness |
 
 ## Reglas duras
 
-- **No tocar el Proyecto 1**: `src/c`, `src/pascal`, `src/fortran`, `docs/algoritmo.md`,
-  `docs/modelo-matematico.md`, `docs/enunciado.md`, `docs/nassi-schneiderman/`. Solo se
+- **No tocar el Proyecto 1** desde el trabajo del P2: `proyecto1/`, `docs/algoritmo.md`,
+  `docs/modelo-matematico.md`, `docs/instrucciones/enunciado.md`, `docs/diagramas/`. Solo se
   actualizan `README.md` y `.gitignore`.
 - La física no cambia: mismas constantes que `docs/algoritmo.md`; `beta_hi = 2*W/(g*h)`,
   nunca un valor fijo (5000 diverge, ver LESSONS).
@@ -57,9 +59,9 @@ Con Racket y GHC en el PATH (ver `docs/harness/TESTING.md`):
 
 ```powershell
 raco test tests/scheme
-cd src/haskell; ghc -O2 -Wall -o test-caida TestMain.hs; ./test-caida; cd ../..
+cd proyecto2/haskell; ghc -O2 -Wall -o test-caida TestMain.hs; ./test-caida; cd ../..
 powershell -ExecutionPolicy Bypass -File tests/paridad.ps1
-git diff --stat -- src/c src/pascal src/fortran docs/algoritmo.md docs/modelo-matematico.md
+git diff --stat -- proyecto1 docs/algoritmo.md docs/modelo-matematico.md
 ```
 
 Todo verde, y el último comando sin salida (P1 intacto).

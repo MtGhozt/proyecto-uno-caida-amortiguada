@@ -1,11 +1,12 @@
 #lang racket/base
 ;; Presentacion: el texto se construye con funciones puras (formatear-*) y
-;; solo mostrar-* imprime. Formato identico a src/c/main.c.
+;; solo mostrar-* imprime. Formato identico a proyecto1/c/main.c.
 (require racket/format
          racket/string
          "constantes.rkt"
          "tipos.rkt"
-         "nucleo.rkt")
+         "nucleo.rkt"
+         "formato.rkt")
 
 (provide formatear-tabla formatear-salida aviso-sin-tolerancia
          mostrar-tabla mostrar-salida)
@@ -14,11 +15,11 @@
   "Aviso: no se alcanzo TOL_V; se usa la mejor aproximacion")
 
 ;; numero con `decimales` (>= 1) decimales, alineado a la derecha en `ancho` columnas.
-;; real->decimal-string redondea el valor binario exacto y, en un empate exacto, al par:
-;; igual que printf de C y de Haskell (~r redondeaba 80.125 a 80.13). El relleno va DESPUES
-;; de formatear: ~r con #:min-width separaba el signo menos de los digitos.
+;; formatear-real aplica la politica de redondeo comun con Haskell y el P1 (valor binario exacto,
+;; empate al par, cero negativo sin signo). El relleno va DESPUES de formatear: ~r con #:min-width
+;; separaba el signo menos de los digitos.
 (define (num x decimales ancho)
-  (~a (real->decimal-string x decimales) #:min-width ancho #:align 'right))
+  (~a (formatear-real x decimales) #:min-width ancho #:align 'right))
 
 (define (texto s ancho)
   (~a s #:min-width ancho #:align 'right))

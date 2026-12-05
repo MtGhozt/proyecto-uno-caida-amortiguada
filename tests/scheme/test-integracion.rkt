@@ -1,9 +1,9 @@
 #lang racket/base
 ;; Integracion: muestreo de la tabla, tope de pasos y recorte del ultimo paso.
 (require rackunit
-         "../../src/scheme/constantes.rkt"
-         "../../src/scheme/tipos.rkt"
-         "../../src/scheme/nucleo.rkt")
+         "../../proyecto2/scheme/constantes.rkt"
+         "../../proyecto2/scheme/tipos.rkt"
+         "../../proyecto2/scheme/nucleo.rkt")
 
 (define w (peso-total 80.0 50.0 gravedad))
 (define r (integrar-caida w 569.53 1500.0 gravedad h-paso))

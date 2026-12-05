@@ -1,6 +1,6 @@
 # Contrato funcional (Proyecto 2: Haskell y Scheme/Racket)
 
-Contrato compartido por `src/haskell/` y `src/scheme/` (Racket). Resuelve el **mismo problema**
+Contrato compartido por `proyecto2/haskell/` y `proyecto2/scheme/` (Racket). Resuelve el **mismo problema**
 que el Proyecto 1 (ver `modelo-matematico.md` y `algoritmo.md`), pero con el paradigma
 **funcional**: núcleo puro e inmutable, y la E/S confinada a un borde delgado.
 Enunciado oficial: `Proyectos_Proyecto_2026-2-1.pdf` (Haskell y Scheme). La función matemática
@@ -122,6 +122,7 @@ Mensaje de error: `Valor invalido: <campo>` (campo: `masa del paracaidista`,
 | Haskell | Racket | Responsabilidad |
 |---|---|---|
 | `leerEntrada :: Modo -> IO (Either String Entrada)` | `leer-entrada` | Pedir y validar campo por campo (una línea por dato) |
+| `formatearReal :: Double -> Int -> String` (`x decimales`) | `formatear-real` | **Pura**: un número con la política de redondeo común (abajo) |
 | `formatearTabla`, `formatearSalida` | `formatear-tabla`, `formatear-salida` | **Puras**: construyen el texto |
 | `mostrarTabla`, `mostrarSalida` | `mostrar-tabla`, `mostrar-salida` | Imprimir ese texto |
 | `main` | `main` | Orquestar; devuelve el código de salida 0 o 1 |
@@ -131,22 +132,32 @@ en ese orden, una línea por dato. Caso de referencia: `80`, `50`, `1500`. Sin a
 programa **busca beta**. El argumento opcional `--beta X` simula con ese beta (modo extra heredado
 del contrato del P1 y útil para comprobar un beta concreto).
 
-Formato de salida idéntico a `src/c/main.c`: tabla con `%10.2f %12.6f %12.6f %12.6f %12.6f` y marca
-`   [suelo]` en la última fila; resumen con `=== Resultado ===`, masas, `W`, `H`, beta,
-`t_suelo`, `x_suelo`, `v_suelo` (m/s y km/h) y `pasos RK4`. Si no aterriza: mensaje en stderr,
-código 1, sin tabla. Si la búsqueda agota las iteraciones se avisa (`BetaAproximada`) y se imprime
-igual. El redondeo de empates exactos sigue a `printf` de C (80.125 con `%.2f` da 80.12). La
-correspondencia con el formato de `src/c/main.c` es por construcción y no se verificó ejecutando
-el P1 en esta máquina.
+Formato de salida idéntico a `proyecto1/c/main.c`: tabla con columnas de 10 y 12 caracteres
+(t con 2 decimales, el resto con 6) y marca `   [suelo]` en la última fila; resumen con
+`=== Resultado ===`, masas, `W`, `H`, beta, `t_suelo`, `x_suelo`, `v_suelo` (m/s y km/h) y
+`pasos RK4`. Si no aterriza: mensaje en stderr, código 1, sin tabla. Si la búsqueda agota las
+iteraciones se avisa (`BetaAproximada`) y se imprime igual.
+
+**Política de redondeo (común con el P1):** cada número se escribe con `formatearReal` /
+`formatear-real` (módulos `Formato.hs` y `formato.rkt`), que redondea el **valor binario exacto**
+al más cercano, lleva los empates exactos al dígito **par**, siempre escribe el cero antes del punto
+y escribe el **cero negativo sin signo**. Así 80.675 da `80.67` (se guarda como 80.67499…), 1.015
+da `1.01`, 80.125 da `80.12` y `-0` o `-0.0` dan `0.00`; un negativo que redondea a cero conserva el
+signo (`-0.001` da `-0.00`), como `printf` de C. Ambas implementaciones convierten el `Double` a un
+racional exacto (`toRational` / `inexact->exact`) y redondean con `round`, que en los dos lenguajes
+lleva los empates al par. No se usan `printf` de Haskell (redondea los dígitos decimales más cortos:
+80.675 daba `80.68`) ni `real->decimal-string` de Racket (escribe `-0.00`). En 100 063 valores
+coinciden entre sí y con `printf` de C.
 
 ## Mapa de módulos
 
-| Haskell (`src/haskell/`) | Racket (`src/scheme/`) | Contenido |
+| Haskell (`proyecto2/haskell/`) | Racket (`proyecto2/scheme/`) | Contenido |
 |---|---|---|
 | `Constants.hs` | `constantes.rkt` | constantes |
 | `Types.hs` | `tipos.rkt` | tipos |
 | `Core.hs` | `nucleo.rkt` | núcleo puro |
 | `Validation.hs` | `validacion.rkt` | validación pura |
+| `Formato.hs` | `formato.rkt` | política de redondeo común (`formatearReal`) |
 | `Presentation.hs` | `presentacion.rkt` | formato y E/S de salida |
 | `Input.hs` | `entrada.rkt` | `leerEntrada` |
 | `Main.hs` | `main.rkt` | orquestación |

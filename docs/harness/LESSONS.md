@@ -33,6 +33,19 @@ Fix: `real->decimal-string` (redondea el valor binario exacto, empate al par).
 Guard: `test-presentacion.rkt`, `TestMain.hs` y el caso `80.125/0.125/1500` de la paridad.
 Además, `~r #:min-width` separaba el signo menos (`- 6572.4`): se rellena después de formatear.
 
+## P2 — Un empate exacto en la paridad no prueba la política de redondeo
+Síntoma: con 80.675 Haskell imprimía `80.68` y Racket `80.67`; con 1.015, `1.02` frente a `1.01`;
+con `-0`, `-0.00` frente a `0.00`. Con `-0.0` los dos imprimían `-0.00`. El Test D pasaba 14/14.
+Causa raíz: `printf "%.2f"` de Haskell redondea los dígitos decimales más cortos del `Double`
+(80.675 parece un empate) y no su valor binario exacto (80.67499…); el caso 80.125 es un empate
+exacto en binario, así que no distinguía las dos reglas. `real->decimal-string` de Racket escribe
+`-0.00`, y Racket lee `-0` como el entero 0 pero `-0.0` como el flotante -0.0.
+Fix: `formatearReal` (`Formato.hs`) y `formatear-real` (`formato.rkt`): valor exacto como racional
+(`toRational` / `inexact->exact`), `round` con empate al par, cero negativo sin signo.
+Guard: los 4 casos en `tests/paridad.ps1` con el texto esperado (`Contiene`), no solo la igualdad
+entre lenguajes (con `-0.0` los dos estaban mal e iguales); pruebas directas de la función en
+`TestMain.hs` y `test-presentacion.rkt`; comparación contra `printf` de C en 100 063 valores.
+
 ## P2 — Una paridad que compara solo algunos números no ve el texto
 Síntoma: la paridad pasaba con 9 casos mientras ambos programas imprimían el aterrizaje falso.
 Causa raíz: comparaba beta, t_suelo, pasos y la última fila, con tolerancias; los casos válidos

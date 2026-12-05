@@ -1,6 +1,7 @@
 -- | Presentacion: el texto se construye con funciones puras ('formatearTabla',
 -- 'formatearSalida') y solo 'mostrarTabla' / 'mostrarSalida' imprimen.
--- Formato identico a src/c/main.c.
+-- Formato identico a proyecto1/c/main.c. Los numeros se escriben con 'formatearReal'
+-- (politica de redondeo comun); 'printf' solo alinea texto ("%10s") y enteros ("%d").
 module Presentation
   ( formatearTabla
   , formatearSalida
@@ -13,6 +14,7 @@ import Text.Printf (printf)
 
 import Constants (kmhPorMs)
 import Core (vAnalitica, xAnalitica)
+import Formato (formatearReal)
 import Types
 
 avisoSinTolerancia :: String
@@ -25,8 +27,9 @@ encabezado = printf "%10s %12s %12s %12s %12s\n" "t(s)" "v(m/s)" "x(m)" "v_anal"
 -- Argumentos: w beta g fila marca.
 formatearFila :: Double -> Double -> Double -> Fila -> String -> String
 formatearFila w beta g (Fila t v x) marca =
-  printf "%10.2f %12.6f %12.6f %12.6f %12.6f%s\n"
-    t v x (vAnalitica t w beta g) (xAnalitica t w beta g) marca
+  printf "%10s %12s %12s %12s %12s%s\n"
+    (formatearReal t 2) (formatearReal v 6) (formatearReal x 6)
+    (formatearReal (vAnalitica t w beta g) 6) (formatearReal (xAnalitica t w beta g) 6) marca
 
 -- | Tabla numerica junto a la solucion analitica; marca [suelo] en la ultima fila.
 -- Argumentos: w beta g resultado.
@@ -42,18 +45,20 @@ formatearTabla w beta g r =
 formatearSalida :: Entrada -> Double -> Double -> ResultadoCaida -> Double -> Double -> String
 formatearSalida e w beta r h vObjetivo =
   "\n=== Resultado ===\n"
-    ++ printf "masas: %.2f + %.2f kg | W = %.4f N | H = %.2f m\n"
-         (masaParacaidista e) (masaImpedimenta e) w (altura e)
+    ++ "masas: " ++ formatearReal (masaParacaidista e) 2 ++ " + " ++ formatearReal (masaImpedimenta e) 2
+    ++ " kg | W = " ++ formatearReal w 4 ++ " N | H = " ++ formatearReal (altura e) 2 ++ " m\n"
     ++ lineaBeta (modo e)
-    ++ printf "t_suelo: %.4f s\n" (tSuelo r)
-    ++ printf "x_suelo: %.6f m\n" (xSuelo r)
-    ++ printf "v_suelo: %.6f m/s (%.3f km/h)\n" (vSuelo r) (vSuelo r * kmhPorMs)
-    ++ printf "pasos RK4: %d (h = %.2f s)\n" (pasos r) h
+    ++ "t_suelo: " ++ formatearReal (tSuelo r) 4 ++ " s\n"
+    ++ "x_suelo: " ++ formatearReal (xSuelo r) 6 ++ " m\n"
+    ++ "v_suelo: " ++ formatearReal (vSuelo r) 6 ++ " m/s ("
+    ++ formatearReal (vSuelo r * kmhPorMs) 3 ++ " km/h)\n"
+    ++ printf "pasos RK4: %d (h = %s s)\n" (pasos r) (formatearReal h 2)
   where
-    lineaBeta (Simular _) = printf "beta usado: %.6f N*s/m\n" beta
+    lineaBeta (Simular _) = "beta usado: " ++ formatearReal beta 6 ++ " N*s/m\n"
     lineaBeta BuscarBeta =
-      printf "beta encontrado: %.6f N*s/m\n" beta
-        ++ printf "v_meta: %.6f m/s (%.3f km/h)\n" vObjetivo (vObjetivo * kmhPorMs)
+      "beta encontrado: " ++ formatearReal beta 6 ++ " N*s/m\n"
+        ++ "v_meta: " ++ formatearReal vObjetivo 6 ++ " m/s ("
+        ++ formatearReal (vObjetivo * kmhPorMs) 3 ++ " km/h)\n"
 
 -- | Borde impuro: imprime la tabla.
 mostrarTabla :: Double -> Double -> Double -> ResultadoCaida -> IO ()

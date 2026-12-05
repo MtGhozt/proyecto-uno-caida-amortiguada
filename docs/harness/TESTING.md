@@ -17,13 +17,13 @@ Matias si `ghc`, `racket` o `raco` no están en el `PATH`. Se usa Windows PowerS
 
 ```powershell
 raco test tests/scheme
-cd src/haskell; ghc -O2 -Wall -o test-caida TestMain.hs; ./test-caida; cd ../..
+cd proyecto2/haskell; ghc -O2 -Wall -o test-caida TestMain.hs; ./test-caida; cd ../..
 powershell -ExecutionPolicy Bypass -File tests/paridad.ps1
-git diff --stat -- src/c src/pascal src/fortran docs/algoritmo.md docs/modelo-matematico.md
+git diff --stat -- proyecto1 docs/algoritmo.md docs/modelo-matematico.md
 ```
 
 Todo verde (sin advertencias de `-Wall`) y el último comando sin salida (P1 intacto).
-Estado actual: Racket 536 comprobaciones, Haskell 392, paridad 14 casos.
+Estado actual: Racket 551 comprobaciones, Haskell 407, paridad 18 casos.
 
 ### Proyecto 1
 
@@ -44,16 +44,19 @@ idéntico en los tres. El único aviso esperado es el de gfortran sobre el tama�
 | A | RK4 contra la solución analítica en las filas de la tabla; `dx/dt = v` | `tests/scheme/test-analitica.rkt`, `TestMain.hs` |
 | B | Buscar beta, 80/50/1500: beta en 500..650, `abs(v_suelo - 20/9) <= 0.05`, `abs(x_suelo - 1500)` mínimo, t_suelo ≈ 670; sin bracket, tolerancia imposible y sin solución | `test-investigacion.rkt`, `TestMain.hs` |
 | C | `beta_hi ≈ 2600`, la integración con `beta_hi` no diverge, `beta = 5000` no aterriza y se rechaza en modo simular | `test-beta-hi.rkt`, `TestMain.hs` |
-| D | Haskell y Racket: **texto completo** de la salida y código de salida iguales en 14 casos (válidos, inválidos, empate de redondeo) | `tests/paridad.ps1` |
+| D | Haskell y Racket: **texto completo** de la salida y código de salida iguales en 18 casos (válidos, inválidos y redondeo: 80.125, 80.675, 1.015, `-0` y `-0.0`); en los de redondeo, además, el texto esperado (`Contiene`) | `tests/paridad.ps1` |
 | E | Validación: masas, altura, beta, texto no numérico (`1e999`, `0x10`, `1.`, `.5`, `NaN`), argumentos de línea de comandos | `test-validacion.rkt`, `TestMain.hs` |
 | F | Valores documentados del P1 (`docs/revision-grupo.md`): beta ≈ 569.53, v_suelo ≈ 2.2392, t_suelo ≈ 670.11, 6702 pasos. Compara contra números documentados; no ejecuta el P1 | `test-paridad-p1.rkt`, `TestMain.hs` |
 | Integración | Filas = 2 + ⌊(pasos − 1)/50⌋, separación de 5 s, recorte del último paso, tope de `maxPasos` | `test-integracion.rkt`, `TestMain.hs` |
 | Entrada | Borde de entrada con puertos de cadena: tres datos, CRLF, EOF, primer error | `test-entrada.rkt` (solo Racket) |
-| Presentación | Formato exacto de tabla y resumen, números negativos, empates de redondeo | `test-presentacion.rkt`, `TestMain.hs` |
+| Presentación | Formato exacto de tabla y resumen, números negativos y `formatearReal` directo: valor binario exacto (80.675, 1.015), empates al par (80.125, 2.5, 3.5), cero negativo sin signo | `test-presentacion.rkt`, `TestMain.hs` |
 | P1 | C, Pascal y Fortran: mismo texto, stderr y código de salida; `v_anal`/`x_anal` contra RK4 en cada fila; beta > beta_hi y búsqueda sin bracket son errores; orden de entrada; ceros iniciales; redondeo de 80.125 y 80.675; entradas inválidas | `tests/proyecto1.ps1` |
 
 El Test B y el F se solapan en la referencia 80/50/1500: B comprueba criterios del enunciado y F
-valores concretos del P1. 276 de las 392 pruebas de Haskell son la comparación por fila del Test A.
+valores concretos del P1. 276 de las 407 pruebas de Haskell son la comparación por fila del Test A.
+
+Patrón: en un caso de paridad que prueba una política (redondeo), comprobar también el texto
+esperado y no solo que los dos lenguajes coincidan: con `-0.0` ambos imprimían `-0.00`, iguales y mal.
 
 ## Tolerancias acordadas
 

@@ -13,9 +13,8 @@ module Core
   , resolverCaida
   ) where
 
-import Text.Printf (printf)
-
 import Constants
+import Formato (formatearReal)
 import Types
 
 -- | W = (mp + mi) * g [N].
@@ -110,7 +109,7 @@ xAnalitica t w beta g = (w / beta) * ((t + tau * exp (negate beta * g * t / w)) 
     tau = w / (beta * g)
 
 dosDecimales :: Double -> String
-dosDecimales = printf "%.2f"
+dosDecimales x = formatearReal x 2
 
 mensajeBetaInestable :: Double -> String
 mensajeBetaInestable hi =

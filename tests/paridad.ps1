@@ -30,8 +30,8 @@ foreach ($herramienta in 'ghc', 'racket', 'raco') {
 $tmp = Join-Path $env:TEMP 'caida-paridad'
 New-Item -ItemType Directory -Force $tmp | Out-Null
 $exeHaskell = Join-Path $tmp 'caida.exe'
-$dirHaskell = Join-Path $raiz 'src\haskell'
-$mainRkt = Join-Path $raiz 'src\scheme\main.rkt'
+$dirHaskell = Join-Path $raiz 'proyecto2\haskell'
+$mainRkt = Join-Path $raiz 'proyecto2\scheme\main.rkt'
 
 Write-Host 'Compilando Haskell...'
 & ghc -O2 "-i$dirHaskell" -outputdir $tmp -o $exeHaskell (Join-Path $dirHaskell 'Main.hs') | Out-Null
@@ -103,7 +103,13 @@ $casos = @(
     @{ Nombre = 'buscar beta, 60/0/500';                Argumentos = @();                   Entrada = "60`n0`n500`n" },
     @{ Nombre = 'buscar beta, 100/20/3000';             Argumentos = @();                   Entrada = "100`n20`n3000`n" },
     @{ Nombre = 'simular con beta cerca de beta_hi (2599)';    Argumentos = @('--beta', '2599');   Entrada = "80`n50`n1500`n" },
-    @{ Nombre = 'empate exacto de redondeo, 80.125/0.125/1500'; Argumentos = @();                  Entrada = "80.125`n0.125`n1500`n" }
+    @{ Nombre = 'empate exacto de redondeo, 80.125/0.125/1500'; Argumentos = @();                  Entrada = "80.125`n0.125`n1500`n"; Contiene = 'masas: 80.12 + 0.12 kg' },
+    # Valor binario exacto: 80.675 se guarda como 80.67499..., 1.015 como 1.01499...; -0 sin signo.
+    @{ Nombre = 'valor binario exacto, 80.675/50/1500';  Argumentos = @(); Entrada = "80.675`n50`n1500`n"; Contiene = 'masas: 80.67 + 50.00 kg' },
+    @{ Nombre = 'valor binario exacto, 1.015/50/1500';   Argumentos = @(); Entrada = "1.015`n50`n1500`n";  Contiene = 'masas: 1.01 + 50.00 kg' },
+    @{ Nombre = 'cero negativo sin signo, 80/-0/1500';   Argumentos = @(); Entrada = "80`n-0`n1500`n";     Contiene = 'masas: 80.00 + 0.00 kg' },
+    # Racket lee "-0" como el entero 0, pero "-0.0" como el flotante -0.0.
+    @{ Nombre = 'cero negativo sin signo, 80/-0.0/1500'; Argumentos = @(); Entrada = "80`n-0.0`n1500`n";   Contiene = 'masas: 80.00 + 0.00 kg' }
 )
 # Invalidos: ambos salen con codigo 1, el mismo texto en stdout y el mismo mensaje en stderr.
 $invalidos = @(
@@ -128,6 +134,11 @@ foreach ($caso in $casos) {
     $b = ConvertTo-Normalizado $rkt.Salida
     if ($a -cne $b) { $problemas += "salida distinta, " + (Get-PrimeraDiferencia $a $b) }
     if ($a.Length -lt 100) { $problemas += 'la salida es demasiado corta: no se comparo nada' }
+    # Ademas de ser iguales, deben seguir la politica de redondeo comun (texto esperado).
+    if ($caso.Contiene) {
+        if (-not $a.Contains($caso.Contiene)) { $problemas += "Haskell no contiene [$($caso.Contiene)]" }
+        if (-not $b.Contains($caso.Contiene)) { $problemas += "Racket no contiene [$($caso.Contiene)]" }
+    }
     if ($problemas.Count -eq 0) {
         Write-Host ("OK    {0}  ({1} lineas identicas)" -f $caso.Nombre, ($a -split "`n").Count)
     } else {

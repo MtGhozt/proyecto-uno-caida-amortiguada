@@ -1,10 +1,11 @@
 #lang racket/base
-;; Formato de salida (funciones puras), identico al de src/c/main.c.
+;; Formato de salida (funciones puras), identico al de proyecto1/c/main.c.
 (require rackunit
          racket/string
-         "../../src/scheme/constantes.rkt"
-         "../../src/scheme/tipos.rkt"
-         "../../src/scheme/presentacion.rkt")
+         "../../proyecto2/scheme/constantes.rkt"
+         "../../proyecto2/scheme/tipos.rkt"
+         "../../proyecto2/scheme/presentacion.rkt"
+         "../../proyecto2/scheme/formato.rkt")
 
 (define w 1275.3)
 (define beta 569.53)
@@ -49,6 +50,31 @@
 (define resumen-empate (formatear-salida e-empate w beta r h-paso v-meta))
 (check-true (string-contains? resumen-empate "masas: 80.12 + 0.12 kg")
             "el redondeo de empates exactos coincide con printf de C")
+
+;; politica comun con Haskell y el P1: se redondea el valor binario exacto (80.675 se guarda como
+;; 80.67499..., 1.015 como 1.01499...) y el cero negativo se escribe sin signo
+(define (linea-masas mp mi)
+  (formatear-salida (entrada mp mi 1500.0 'buscar) w beta r h-paso v-meta))
+(check-true (string-contains? (linea-masas 80.675 50.0) "masas: 80.67 + 50.00 kg")
+            "80.675 se redondea por su valor binario exacto: 80.67")
+(check-true (string-contains? (linea-masas 1.015 50.0) "masas: 1.01 + 50.00 kg")
+            "1.015 se redondea por su valor binario exacto: 1.01")
+(check-true (string-contains? (linea-masas 80.0 -0.0) "masas: 80.00 + 0.00 kg")
+            "el cero negativo se escribe sin signo")
+
+;; formatear-real directo (los mismos casos que TestMain.hs)
+(check-equal? (formatear-real 80.675 2) "80.67")
+(check-equal? (formatear-real 1.015 2) "1.01")
+(check-equal? (formatear-real 80.125 2) "80.12")
+(check-equal? (formatear-real 0.125 2) "0.12")
+(check-equal? (formatear-real -0.0 2) "0.00")
+(check-equal? (formatear-real 0.5 2) "0.50")
+(check-equal? (formatear-real 2.5 0) "2")
+(check-equal? (formatear-real 3.5 0) "4")
+(check-equal? (formatear-real 0.9999996 6) "1.000000")
+(check-equal? (formatear-real -6572.416867 6) "-6572.416867")
+(check-equal? (formatear-real -0.001 2) "-0.00" "un negativo que redondea a cero conserva el signo (como printf)")
+(check-equal? (formatear-real 1275.3 4) "1275.3000")
 
 ;; --- resumen ------------------------------------------------------------------
 (define e-buscar (entrada 80.0 50.0 1500.0 'buscar))

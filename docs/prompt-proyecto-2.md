@@ -47,6 +47,7 @@ de prompts suministrados, ya sea para programar o para corregir el resultado de 
 | 22 | 4 dic | verificar | Verificación a fondo de P1 y P2 contra el enunciado, sin commits (Claude Code) |
 | 23 | 4 dic | operar | Instalar los compiladores y correr el gate (Claude Code) |
 | 24 | 4 dic | corregir | Comillas en `tests/paridad.ps1` para rutas con espacios (Claude Code) |
+| 25 | 5 dic | corregir | Política de redondeo común en Haskell y Racket y bloque Markdown del prompt 18 (Claude Code) |
 
 ## Prompt 1 — 17 nov 2026, 11:10 — generar prompt
 
@@ -455,7 +456,7 @@ commit `68b2e35` y en `docs/harness/LESSONS.md`.
 
 ## Prompt 18 — 30 nov 2026, 23:36 — corregir (informe de la revisión crítica)
 
-~~~text
+~~~~text
 Hice la revisión sin editar ni commitear nada. El gate de AGENTS.md pasa completo, pero encontré un bug crítico y varios huecos importantes, sobre todo en el modo 1, en los tests y en la documentación de costos y prompts.
 
 Gate (ejecutado):
@@ -604,7 +605,7 @@ reporta aterrizaje falso. Además: interfaz de más de tres parámetros, riesgo 
 planes no incluidos en los prompts y huecos en los tests y en la nota técnica.
 Si autorizas, agrego ese texto tal cual. 
 Que dices?
-~~~
+~~~~
 
 Resultado: el asistente no editó nada hasta que Matias eligió las opciones del prompt 19. Luego
 corrigió el bug crítico (primero el test que lo reproduce), cambió la interfaz a tres datos y
@@ -681,6 +682,69 @@ Sí, arréglalo
 Resultado: `tests/paridad.ps1` pone comillas a los argumentos con espacios. Gate completo en verde
 en una carpeta con espacios: Racket 536 tests, Haskell 392/392, Test D 14/14, P1 intacto. Sin
 commits.
+
+## Prompt 25 — 5 dic 2026 — corregir (Claude Code)
+
+~~~~text
+# Corrección de errores de formato numérico y Markdown en el P2
+
+## Objetivo
+
+Corrige y verifica los problemas de formato numérico y de Markdown descritos abajo. Mantén la paridad de salida entre Haskell y Racket, el comportamiento funcional existente y el contenido histórico de los prompts.
+
+El código del P2 está en `proyecto2/haskell/` y `proyecto2/scheme/`.
+
+> No hagas commits. Deja los cambios disponibles para revisión y aplicación manual.
+
+## Problemas, ubicaciones y posibles soluciones
+
+### 1. Diferencias al formatear números
+
+Según los casos reportados, Haskell y Racket no siempre producen el mismo texto que el P1:
+
+| Entrada de impedimenta | Haskell | Racket/P1 esperado |
+|---|---:|---:|
+| `80.675` | `80.68` | `80.67` |
+| `1.015` | `1.02` | `1.01` |
+| `-0` | `-0.00` | `0.00` |
+
+El Test D actual cubre un empate como `80.125`, pero no estos casos. Un gate verde de 14/14 no demuestra paridad para valores que no están en las pruebas.
+
+**Zonas relacionadas:**
+
+- `proyecto2/haskell/Presentation.hs`: formato de filas y resumen mediante `printf`.
+- `proyecto2/haskell/Core.hs`: helper `dosDecimales`, usado para formatear valores.
+- `proyecto2/haskell/TestMain.hs`: pruebas unitarias de presentación.
+- `proyecto2/scheme/presentacion.rkt`: helper `num` y formato de filas/resumen.
+- `tests/scheme/test-presentacion.rkt`: pruebas unitarias del formato Racket.
+- `tests/paridad.ps1`: Test D, que compara la salida completa y códigos de salida de Haskell y Racket.
+
+**Posibles soluciones:**
+
+- Define una única política observable para los dos lenguajes: redondear el valor binario al más cercano, resolver empates exactos al par y mostrar cero sin signo negativo.
+- Evita confiar sin pruebas en las funciones genéricas de redondeo o formato de cada lenguaje (`printf`, `real->decimal-string`, `round` u otras): los casos reportados muestran diferencias entre ellas.
+- Como alternativa, se puede escoger una de las implementaciones existentes como referencia, pero debe documentarse la política elegida y aplicarse de forma idéntica en Haskell y Racket. No conviertas una entrada válida `-0` en error solo para ocultar el signo.
+
+### 2. Bloque de código Markdown mal delimitado en el historial de prompts
+
+En `docs/prompt-proyecto-2.md`, el bloque exterior del **Prompt 18** usa tres tildes (`~~~text`) y contiene dentro texto con otros delimitadores `~~~`. Uno de esos delimitadores cierra el bloque exterior antes de tiempo. Como resultado, los encabezados de Prompt 16 y Prompt 17 parecen duplicarse y Prompt 19 puede quedar mostrado como código.
+
+## Verificación requerida
+
+1. Reproduce los casos de formato antes de cambiar la implementación o confirma mediante pruebas que los nuevos casos detectan las diferencias.
+2. Ejecuta las pruebas unitarias de Haskell y Racket y el Test D, usando las rutas reales de la estructura actual. Actualiza el script de pruebas solo si una ruta obsoleta impide ejecutarlo y el cambio es necesario para esta tarea.
+3. Confirma que `80.675`, `1.015`, `-0` y `80.125` produzcan texto idéntico en ambas implementaciones y acorde con la política definida.
+4. Verifica que la salida general conserve su formato y que los tests existentes sigan pasando; informa los comandos ejecutados, resultados y cualquier limitación.
+5. Revisa la representación Markdown alrededor de Prompt 18 y confirma que Prompt 19 se renderice fuera del bloque de código.
+
+6. Al finalizar el proceso de solucion de errores, realiza una nueva verificacion al estado del proyecto 2.
+~~~~
+
+Resultado: rutas `src/` de `tests/scheme` y `tests/paridad.ps1` reparadas. Nuevos `Formato.hs` y
+`formato.rkt` con la misma política (valor binario exacto como racional, empate al par, cero
+negativo sin signo); `Presentation`/`Core` y `presentacion`/`nucleo` los usan. Racket también escribía
+`-0.00` con `-0.0`. Test D con 4 casos nuevos y texto esperado: 18/18; Racket 551, Haskell 407/407;
+coinciden con `printf` de C en 100 063 valores. Bloque del prompt 18 cerrado con `~~~~`. Sin commits.
 
 ## Enmiendas del enunciado oficial al prompt 3
 
