@@ -19,7 +19,7 @@
 program CaidaAmortiguada;
 
 uses
-  SysUtils;
+  SysUtils, Math;
 
 { ---- Constantes congeladas (docs/algoritmo.md) ---- }
 const
@@ -33,6 +33,8 @@ const
   IMPRIMIR_CADA = 50;       { una fila de tabla cada 50 pasos }
   MAX_PASOS = 200000;       { pasos maximos por simulacion }
   MAX_FILAS = MAX_PASOS div IMPRIMIR_CADA + 2;
+  KMH_POR_MS = 3.6;         { conversion de m/s a km/h }
+  DIVISOR_DEKKER = 134217729.0;  { 2^27 + 1: parte un double en dos mitades exactas }
 
 { ---- Registros ---- }
 type
@@ -59,9 +61,9 @@ type
   end;
 
 { leer_entrada
-  Funcionalidad: pedir y validar modo, masa del paracaidista, masa de la
-    impedimenta, altura y (solo en modo 1) beta. Una lectura no numerica se
-    considera un valor invalido.
+  Funcionalidad: pedir y validar, en este orden, masa del paracaidista, masa
+    de la impedimenta, altura, modo y (solo en modo 1) beta. Primero van los
+    tres datos del enunciado. Una lectura no numerica se considera invalida.
   Entradas: datos del teclado.
   Salidas: e (registro TEntrada); ok = True si todos los datos son validos. }
 procedure leer_entrada(var e: TEntrada; var ok: Boolean);
@@ -69,21 +71,13 @@ var
   campo, linea: String;
   cod: Integer;
 begin
-  campo := 'modo';
-  Write('Modo (1=simular con beta, 2=buscar beta): ');
-  ReadLn(linea);
-  Val(Trim(linea), e.modo, cod);
-  ok := (cod = 0) and ((e.modo = 1) or (e.modo = 2));
+  campo := 'masa del paracaidista';
   e.beta := 0.0;
+  Write('Masa paracaidista (kg): ');
+  ReadLn(linea);
+  Val(Trim(linea), e.masa_paracaidista, cod);
+  ok := (cod = 0) and (e.masa_paracaidista > 0.0);
 
-  if ok then
-  begin
-    campo := 'masa del paracaidista';
-    Write('Masa paracaidista (kg): ');
-    ReadLn(linea);
-    Val(Trim(linea), e.masa_paracaidista, cod);
-    ok := (cod = 0) and (e.masa_paracaidista > 0.0);
-  end;
   if ok then
   begin
     campo := 'masa de la impedimenta';
@@ -99,6 +93,14 @@ begin
     ReadLn(linea);
     Val(Trim(linea), e.altura, cod);
     ok := (cod = 0) and (e.altura > 0.0);
+  end;
+  if ok then
+  begin
+    campo := 'modo';
+    Write('Modo (1=simular con beta, 2=buscar beta): ');
+    ReadLn(linea);
+    Val(Trim(linea), e.modo, cod);
+    ok := (cod = 0) and ((e.modo = 1) or (e.modo = 2));
   end;
   if ok and (e.modo = 1) then
   begin
@@ -216,31 +218,45 @@ begin
   r.pasos := i;
 end;
 
+{ beta_hi
+  Funcionalidad: mayor beta admitido, Z_ESTABLE*W/(g*h). Con el, |h*lambda| =
+    Z_ESTABLE = 2 < 2.785 (zona estable de RK4). Es el extremo superior de la
+    biseccion y el limite del beta que da el usuario en modo 1.
+  Entradas: W [N], g [m/s^2], h [s].
+  Salida: beta_hi [N*s/m]. }
+function beta_hi(W, g, h: Double): Double;
+begin
+  beta_hi := Z_ESTABLE * W / (g * h);
+end;
+
 { buscar_beta
   Funcionalidad: hallar beta por biseccion tal que
     |v_suelo(beta) - v_meta| <= tol_v. Mas beta => menor v_suelo.
-    hi = Z_ESTABLE*W/(g*h) mantiene |h*lambda| = 2 < 2.785 (RK4 estable).
+    Solo biseca si [BETA_LO, beta_hi] encierra la meta (hay bracket); si no,
+    no hay solucion y beta no tiene significado.
   Entradas: W [N], altura [m], g [m/s^2], h [s], v_meta [m/s], tol_v [m/s].
-  Salidas: beta (encontrado o mejor aproximacion) [N*s/m];
+  Salidas: beta (ultimo punto medio evaluado) [N*s/m];
+           hay_bracket = True si el intervalo encierra la meta;
            encontrado = True si se cumplio la tolerancia. }
 procedure buscar_beta(W, altura, g, h, v_meta, tol_v: Double;
-  var beta: Double; var encontrado: Boolean);
+  var beta: Double; var hay_bracket, encontrado: Boolean);
 var
   r: TResultadoCaida;
   lo, hi, v_lo, v_hi: Double;
   iter: LongInt;
 begin
   lo := BETA_LO;
-  hi := Z_ESTABLE * W / (g * h);
+  hi := beta_hi(W, g, h);
   integrar_caida(W, lo, altura, g, h, r);
   v_lo := r.v_suelo;
   integrar_caida(W, hi, altura, g, h, r);
   v_hi := r.v_suelo;
+  hay_bracket := (v_lo - v_meta) * (v_hi - v_meta) <= 0.0;
   encontrado := False;
+  beta := 0.0;
   iter := 0;
-  beta := (lo + hi) / 2.0;
 
-  if (v_lo - v_meta) * (v_hi - v_meta) <= 0.0 then
+  if hay_bracket then
     while (not encontrado) and (iter < MAX_ITER_BETA) do
     begin
       beta := (lo + hi) / 2.0;
@@ -266,13 +282,72 @@ end;
 
 { x_analitica
   Funcionalidad: distancia analitica
-    x(t) = (W/beta)*t + (W/(beta*g))*exp(-beta*g*t/W) - W/(beta*g).
+    x(t) = (W/beta)*(t + (W/(beta*g))*exp(-beta*g*t/W) - W/(beta*g)),
+    que cumple dx/dt = v(t) y x(0) = 0.
   Entradas: t [s], W [N], beta [N*s/m], g [m/s^2].
   Salida: x(t) [m]. }
 function x_analitica(t, W, beta, g: Double): Double;
+var
+  tau: Double;   { constante de tiempo [s] }
 begin
-  x_analitica := (W / beta) * t + (W / (beta * g)) * Exp(-beta * g * t / W)
-    - W / (beta * g);
+  tau := W / (beta * g);
+  x_analitica := (W / beta) * (t + tau * Exp(-beta * g * t / W) - tau);
+end;
+
+{ formatear_real
+  Funcionalidad: escribir x con `decimales` decimales (0 a 6), redondeando el
+    valor binario exacto de x al mas cercano; en un empate exacto gana el
+    ultimo digito par. Es la politica de redondeo comun de las tres versiones
+    y siempre escribe el cero antes del punto. La parte fraccionaria escalada
+    se calcula sin error con el producto exacto de Dekker (p + e).
+    Limite: |x| < 9.2e18 (la parte entera se guarda en un entero de 64 bits).
+  Entradas: x, decimales.
+  Salida: el texto. }
+function formatear_real(x: Double; decimales: LongInt): String;
+var
+  a, parte_entera, fraccion, escala, p, e, resto, c, fh, fl, eh, el: Double;
+  entero, n, unidad, ultimo: Int64;
+  k: LongInt;
+  texto, digitos: String;
+begin
+  a := Abs(x);
+  parte_entera := Int(a);
+  fraccion := a - parte_entera;                { exacta }
+  entero := Trunc(parte_entera);
+  escala := 1.0;
+  for k := 1 to decimales do
+    escala := escala * 10.0;
+  p := fraccion * escala;                      { fraccion*escala = p + e }
+  c := DIVISOR_DEKKER * fraccion;
+  fh := c - (c - fraccion);
+  fl := fraccion - fh;
+  c := DIVISOR_DEKKER * escala;
+  eh := c - (c - escala);
+  el := escala - eh;
+  e := ((fh * eh - p) + fh * el + fl * eh) + fl * el;
+  n := Trunc(Int(p));
+  resto := p - Int(p);
+  if decimales > 0 then
+    ultimo := n                                { ultimo digito conservado }
+  else
+    ultimo := entero;
+  if (resto > 0.5) or ((resto = 0.5) and ((e > 0.0) or ((e = 0.0) and (ultimo mod 2 = 1)))) then
+    n := n + 1;
+  unidad := Trunc(escala);
+  if n = unidad then
+  begin
+    entero := entero + 1;
+    n := 0;
+  end;
+  texto := IntToStr(entero);
+  if x < 0.0 then
+    texto := '-' + texto;
+  if decimales > 0 then
+  begin
+    digitos := IntToStr(n);
+    texto := texto + '.' + StringOfChar('0', decimales - Length(digitos)) + digitos;
+  end;
+  formatear_real := texto;
 end;
 
 { mostrar_tabla
@@ -288,10 +363,11 @@ begin
   WriteLn(Format('%10s %12s %12s %12s %12s', ['t(s)', 'v(m/s)', 'x(m)', 'v_anal', 'x_anal']));
   for k := 1 to r.n_filas do
   begin
-    Write(Format('%10.2f %12.6f %12.6f %12.6f %12.6f',
-      [r.filas[k].t, r.filas[k].v, r.filas[k].x,
-       v_analitica(r.filas[k].t, W, beta, g),
-       x_analitica(r.filas[k].t, W, beta, g)]));
+    Write(Format('%10s %12s %12s %12s %12s',
+      [formatear_real(r.filas[k].t, 2), formatear_real(r.filas[k].v, 6),
+       formatear_real(r.filas[k].x, 6),
+       formatear_real(v_analitica(r.filas[k].t, W, beta, g), 6),
+       formatear_real(x_analitica(r.filas[k].t, W, beta, g), 6)]));
     if r.aterrizo and (k = r.n_filas) then
       Write('   [suelo]');
     WriteLn;
@@ -308,64 +384,78 @@ procedure mostrar_salida(const e: TEntrada; W, beta: Double;
 begin
   WriteLn;
   WriteLn('=== Resultado ===');
-  WriteLn(Format('masas: %.2f + %.2f kg | W = %.4f N | H = %.2f m',
-    [e.masa_paracaidista, e.masa_impedimenta, W, e.altura]));
+  WriteLn('masas: ', formatear_real(e.masa_paracaidista, 2), ' + ',
+    formatear_real(e.masa_impedimenta, 2), ' kg | W = ', formatear_real(W, 4),
+    ' N | H = ', formatear_real(e.altura, 2), ' m');
   if e.modo = 2 then
   begin
-    WriteLn(Format('beta encontrado: %.6f N*s/m', [beta]));
-    WriteLn(Format('v_meta: %.6f m/s (%.3f km/h)', [v_meta, v_meta * 3.6]));
+    WriteLn('beta encontrado: ', formatear_real(beta, 6), ' N*s/m');
+    WriteLn('v_meta: ', formatear_real(v_meta, 6), ' m/s (',
+      formatear_real(v_meta * KMH_POR_MS, 3), ' km/h)');
   end
   else
-    WriteLn(Format('beta usado: %.6f N*s/m', [beta]));
-  WriteLn(Format('t_suelo: %.4f s', [r.t_suelo]));
-  WriteLn(Format('x_suelo: %.6f m', [r.x_suelo]));
-  WriteLn(Format('v_suelo: %.6f m/s (%.3f km/h)', [r.v_suelo, r.v_suelo * 3.6]));
-  WriteLn(Format('pasos RK4: %d (h = %.2f s)', [r.pasos, h]));
+    WriteLn('beta usado: ', formatear_real(beta, 6), ' N*s/m');
+  WriteLn('t_suelo: ', formatear_real(r.t_suelo, 4), ' s');
+  WriteLn('x_suelo: ', formatear_real(r.x_suelo, 6), ' m');
+  WriteLn('v_suelo: ', formatear_real(r.v_suelo, 6), ' m/s (',
+    formatear_real(r.v_suelo * KMH_POR_MS, 3), ' km/h)');
+  WriteLn('pasos RK4: ', r.pasos, ' (h = ', formatear_real(h, 2), ' s)');
 end;
 
 { Programa principal
   Funcionalidad: dirigir el flujo del programa segun el modo elegido.
+    Modo 1 rechaza un beta mayor que beta_hi (RK4 diverge y daria un
+    aterrizaje falso); modo 2 sin bracket informa que no hay solucion.
   Entradas: ninguna (los datos los lee leer_entrada).
   Salida: codigo de salida (0 exito, 1 error). }
 var
   e: TEntrada;
   r: TResultadoCaida;
-  W, beta: Double;
-  ok, encontrado: Boolean;
+  W, beta, hi: Double;
+  ok, valido, hay_bracket, encontrado: Boolean;
   codigo: LongInt;
 begin
-  { Format/Val usan '.' como separador decimal en cualquier configuracion regional }
-  DefaultFormatSettings.DecimalSeparator := '.';
+  { En i386 la FPU x87 calcula en precision extendida: se fija a doble para que
+    las operaciones redondeen igual que en C y Fortran (SSE2). }
+  SetPrecisionMode(pmDouble);
   WriteLn('Proyecto uno: caida amortiguada (Pascal)');
+  codigo := 1;
+  beta := 0.0;
   leer_entrada(e, ok);
   if ok then
   begin
     W := peso_total(e.masa_paracaidista, e.masa_impedimenta, G);
+    hi := beta_hi(W, G, H_PASO);
     if e.modo = 1 then
     begin
       beta := e.beta;
-      encontrado := True;
+      valido := beta <= hi;
+      if not valido then
+        WriteLn(StdErr, 'Valor invalido: beta debe ser <= beta_hi = ', formatear_real(hi, 2),
+          ' N*s/m (limite de estabilidad de RK4)');
     end
     else
     begin
-      buscar_beta(W, e.altura, G, H_PASO, V_META, TOL_V, beta, encontrado);
-      if not encontrado then
+      buscar_beta(W, e.altura, G, H_PASO, V_META, TOL_V, beta, hay_bracket, encontrado);
+      valido := hay_bracket;
+      if not hay_bracket then
+        WriteLn(StdErr, 'Sin solucion: ningun beta en [', formatear_real(BETA_LO, 2), ', ',
+          formatear_real(hi, 2), '] alcanza la velocidad meta')
+      else if not encontrado then
         WriteLn('Aviso: no se alcanzo TOL_V; se usa la mejor aproximacion');
     end;
-    integrar_caida(W, beta, e.altura, G, H_PASO, r);
-    if r.aterrizo then
+    if valido then
     begin
-      mostrar_tabla(r, W, beta, G);
-      mostrar_salida(e, W, beta, r, H_PASO, V_META);
-      codigo := 0;
-    end
-    else
-    begin
-      WriteLn(StdErr, 'Sin aterrizaje: no se alcanzo el suelo en ', MAX_PASOS, ' pasos');
-      codigo := 1;
+      integrar_caida(W, beta, e.altura, G, H_PASO, r);
+      if r.aterrizo then
+      begin
+        mostrar_tabla(r, W, beta, G);
+        mostrar_salida(e, W, beta, r, H_PASO, V_META);
+        codigo := 0;
+      end
+      else
+        WriteLn(StdErr, 'Sin aterrizaje: no se alcanzo el suelo en ', MAX_PASOS, ' pasos');
     end;
-  end
-  else
-    codigo := 1;
+  end;
   ExitCode := codigo;
 end.

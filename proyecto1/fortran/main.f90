@@ -1,4 +1,4 @@
-! Caida amortiguada de un paracaidista - implementacion en Fortran 2008
+! Caida amortiguada de un paracaidista - implementacion en Fortran 2018
 ! IC4700 Lenguajes de Programacion - Proyecto programado 1
 !
 ! Resuelve  (W/g) dv/dt = W - beta*v,  v(0) = 0,  junto con dx/dt = v,
@@ -13,17 +13,19 @@
 ! Los subprogramas estan en un MODULE (y no en CONTAINS del programa) para
 ! que no puedan ver las variables del programa principal (sin acoplamiento
 ! por asociacion con el anfitrion).
+! Se usa Fortran 2018 solo por `stop 1, quiet=.true.`: termina con codigo 1
+! sin imprimir "STOP 1" (Fortran 2008 no tiene una forma silenciosa).
 !
-! Compilar:  gfortran -std=f2008 -Wall -O2 -o caida main.f90
+! Compilar:  gfortran -std=f2018 -Wall -O2 -o caida main.f90
 
 module caida_mod
-  use, intrinsic :: iso_fortran_env, only: error_unit
+  use, intrinsic :: iso_fortran_env, only: error_unit, int64
   implicit none
   private
-  public :: dp, G, H_PASO, V_META, TOL_V, MAX_PASOS
+  public :: dp, G, H_PASO, V_META, TOL_V, BETA_LO, MAX_PASOS
   public :: entrada_t, resultado_caida_t
-  public :: leer_entrada, peso_total, buscar_beta, integrar_caida
-  public :: mostrar_tabla, mostrar_salida
+  public :: leer_entrada, peso_total, beta_hi, buscar_beta, integrar_caida
+  public :: formatear_real, mostrar_tabla, mostrar_salida
 
   integer, parameter :: dp = selected_real_kind(15, 307)
 
@@ -38,6 +40,9 @@ module caida_mod
   integer, parameter :: IMPRIMIR_CADA = 50         ! una fila de tabla cada 50 pasos
   integer, parameter :: MAX_PASOS = 200000         ! pasos maximos por simulacion
   integer, parameter :: MAX_FILAS = MAX_PASOS / IMPRIMIR_CADA + 2
+  real(dp), parameter :: KMH_POR_MS = 3.6_dp       ! conversion de m/s a km/h
+  real(dp), parameter :: DIVISOR_DEKKER = 134217729.0_dp  ! 2^27 + 1
+  integer, parameter :: LARGO_TEXTO = 32           ! caracteres para un numero
 
   ! ---- Registros ----
   type :: entrada_t
@@ -65,9 +70,9 @@ module caida_mod
 contains
 
   ! leer_entrada
-  ! Funcionalidad: pedir y validar modo, masa del paracaidista, masa de la
-  !   impedimenta, altura y (solo en modo 1) beta. Una lectura no numerica
-  !   se considera un valor invalido.
+  ! Funcionalidad: pedir y validar, en este orden, masa del paracaidista, masa
+  !   de la impedimenta, altura, modo y (solo en modo 1) beta. Primero van los
+  !   tres datos del enunciado. Una lectura no numerica se considera invalida.
   ! Entradas: datos del teclado.
   ! Salidas: e (registro entrada_t); ok = .true. si todos los datos son validos.
   subroutine leer_entrada(e, ok)
@@ -76,20 +81,13 @@ contains
     character(len=32) :: campo
     integer :: ios
 
-    campo = 'modo'
-    write(*, '(A)', advance='no') 'Modo (1=simular con beta, 2=buscar beta): '
-    read(*, *, iostat=ios) e%modo
-    ok = (ios == 0)
-    if (ok) ok = (e%modo == 1 .or. e%modo == 2)
+    campo = 'masa del paracaidista'
     e%beta = 0.0_dp
+    write(*, '(A)', advance='no') 'Masa paracaidista (kg): '
+    read(*, *, iostat=ios) e%masa_paracaidista
+    ok = (ios == 0)
+    if (ok) ok = (e%masa_paracaidista > 0.0_dp)
 
-    if (ok) then
-      campo = 'masa del paracaidista'
-      write(*, '(A)', advance='no') 'Masa paracaidista (kg): '
-      read(*, *, iostat=ios) e%masa_paracaidista
-      ok = (ios == 0)
-      if (ok) ok = (e%masa_paracaidista > 0.0_dp)
-    end if
     if (ok) then
       campo = 'masa de la impedimenta'
       write(*, '(A)', advance='no') 'Masa impedimenta (kg): '
@@ -103,6 +101,13 @@ contains
       read(*, *, iostat=ios) e%altura
       ok = (ios == 0)
       if (ok) ok = (e%altura > 0.0_dp)
+    end if
+    if (ok) then
+      campo = 'modo'
+      write(*, '(A)', advance='no') 'Modo (1=simular con beta, 2=buscar beta): '
+      read(*, *, iostat=ios) e%modo
+      ok = (ios == 0)
+      if (ok) ok = (e%modo == 1 .or. e%modo == 2)
     end if
     if (ok .and. e%modo == 1) then
       campo = 'beta'
@@ -222,32 +227,46 @@ contains
     r%pasos = i
   end subroutine integrar_caida
 
+  ! beta_hi
+  ! Funcionalidad: mayor beta admitido, Z_ESTABLE*W/(g*h). Con el, |h*lambda| =
+  !   Z_ESTABLE = 2 < 2.785 (zona estable de RK4). Es el extremo superior de la
+  !   biseccion y el limite del beta que da el usuario en modo 1.
+  ! Entradas: W [N], g [m/s^2], h [s].
+  ! Salida: beta_hi [N*s/m].
+  real(dp) function beta_hi(W, g, h)
+    real(dp), intent(in) :: W, g, h
+    beta_hi = Z_ESTABLE * W / (g * h)
+  end function beta_hi
+
   ! buscar_beta
   ! Funcionalidad: hallar beta por biseccion tal que
   !   |v_suelo(beta) - v_meta| <= tol_v. Mas beta => menor v_suelo.
-  !   hi = Z_ESTABLE*W/(g*h) mantiene |h*lambda| = 2 < 2.785 (RK4 estable).
+  !   Solo biseca si [BETA_LO, beta_hi] encierra la meta (hay bracket); si no,
+  !   no hay solucion y beta no tiene significado.
   ! Entradas: W [N], altura [m], g [m/s^2], h [s], v_meta [m/s], tol_v [m/s].
-  ! Salidas: beta (encontrado o mejor aproximacion) [N*s/m];
+  ! Salidas: beta (ultimo punto medio evaluado) [N*s/m];
+  !          hay_bracket = .true. si el intervalo encierra la meta;
   !          encontrado = .true. si se cumplio la tolerancia.
-  subroutine buscar_beta(W, altura, g, h, v_meta, tol_v, beta, encontrado)
+  subroutine buscar_beta(W, altura, g, h, v_meta, tol_v, beta, hay_bracket, encontrado)
     real(dp), intent(in) :: W, altura, g, h, v_meta, tol_v
     real(dp), intent(out) :: beta
-    logical, intent(out) :: encontrado
+    logical, intent(out) :: hay_bracket, encontrado
     type(resultado_caida_t) :: r
     real(dp) :: lo, hi, v_lo, v_hi
     integer :: iter
 
     lo = BETA_LO
-    hi = Z_ESTABLE * W / (g * h)
+    hi = beta_hi(W, g, h)
     call integrar_caida(W, lo, altura, g, h, r)
     v_lo = r%v_suelo
     call integrar_caida(W, hi, altura, g, h, r)
     v_hi = r%v_suelo
+    hay_bracket = ((v_lo - v_meta) * (v_hi - v_meta) <= 0.0_dp)
     encontrado = .false.
+    beta = 0.0_dp
     iter = 0
-    beta = (lo + hi) / 2.0_dp
 
-    if ((v_lo - v_meta) * (v_hi - v_meta) <= 0.0_dp) then
+    if (hay_bracket) then
       do while (.not. encontrado .and. iter < MAX_ITER_BETA)
         beta = (lo + hi) / 2.0_dp
         call integrar_caida(W, beta, altura, g, h, r)
@@ -274,14 +293,79 @@ contains
 
   ! x_analitica
   ! Funcionalidad: distancia analitica
-  !   x(t) = (W/beta)*t + (W/(beta*g))*exp(-beta*g*t/W) - W/(beta*g).
+  !   x(t) = (W/beta)*(t + (W/(beta*g))*exp(-beta*g*t/W) - W/(beta*g)),
+  !   que cumple dx/dt = v(t) y x(0) = 0.
   ! Entradas: t [s], W [N], beta [N*s/m], g [m/s^2].
   ! Salida: x(t) [m].
   real(dp) function x_analitica(t, W, beta, g)
     real(dp), intent(in) :: t, W, beta, g
-    x_analitica = (W / beta) * t + (W / (beta * g)) * exp(-beta * g * t / W) &
-                  - W / (beta * g)
+    real(dp) :: tau                   ! constante de tiempo [s]
+    tau = W / (beta * g)
+    x_analitica = (W / beta) * ((t + tau * exp(-beta * g * t / W)) - tau)
   end function x_analitica
+
+  ! formatear_real
+  ! Funcionalidad: escribir x con `decimales` decimales (0 a 6), redondeando el
+  !   valor binario exacto de x al mas cercano; en un empate exacto gana el
+  !   ultimo digito par. Es la politica de redondeo comun de las tres versiones
+  !   y siempre escribe el cero antes del punto. La parte fraccionaria escalada
+  !   se calcula sin error con el producto exacto de Dekker (p + e); los
+  !   parentesis fijan el orden de las operaciones.
+  !   Limite: |x| < 9.2e18 (la parte entera se guarda en un entero de 64 bits).
+  ! Entradas: x, decimales.
+  ! Salida: el texto.
+  function formatear_real(x, decimales) result(texto)
+    real(dp), intent(in) :: x
+    integer, intent(in) :: decimales
+    character(len=:), allocatable :: texto
+    real(dp) :: a, parte_entera, fraccion, escala, p, e, resto, c, fh, fl, eh, el
+    integer(int64) :: entero, n, unidad, ultimo
+    integer :: k
+    character(len=LARGO_TEXTO) :: digitos, formato
+
+    a = abs(x)
+    parte_entera = aint(a)
+    fraccion = a - parte_entera                  ! exacta
+    entero = int(parte_entera, int64)
+    escala = 1.0_dp
+    do k = 1, decimales
+      escala = escala * 10.0_dp
+    end do
+    p = fraccion * escala                        ! fraccion*escala = p + e
+    c = DIVISOR_DEKKER * fraccion
+    fh = c - (c - fraccion)
+    fl = fraccion - fh
+    c = DIVISOR_DEKKER * escala
+    eh = c - (c - escala)
+    el = escala - eh
+    e = (((fh * eh - p) + fh * el) + fl * eh) + fl * el
+    n = int(aint(p), int64)
+    resto = p - aint(p)
+    if (decimales > 0) then
+      ultimo = n                                 ! ultimo digito conservado
+    else
+      ultimo = entero
+    end if
+    if (resto > 0.5_dp .or. (resto == 0.5_dp .and. &
+        (e > 0.0_dp .or. (e == 0.0_dp .and. mod(ultimo, 2_int64) == 1_int64)))) then
+      n = n + 1_int64
+    end if
+    unidad = int(escala, int64)
+    if (n == unidad) then
+      entero = entero + 1_int64
+      n = 0_int64
+    end if
+    write(digitos, '(I0)') entero
+    texto = trim(digitos)
+    if (x < 0.0_dp) then
+      texto = '-' // texto
+    end if
+    if (decimales > 0) then
+      write(formato, '(A,I0,A,I0,A)') '(I', decimales, '.', decimales, ')'
+      write(digitos, formato) n
+      texto = texto // '.' // trim(digitos)
+    end if
+  end function formatear_real
 
   ! mostrar_tabla
   ! Funcionalidad: imprimir la tabla numerica (t, v, x) junto a la solucion
@@ -296,10 +380,12 @@ contains
     write(*, '(A)') ''
     write(*, '(A10,1X,A12,1X,A12,1X,A12,1X,A12)') 't(s)', 'v(m/s)', 'x(m)', 'v_anal', 'x_anal'
     do k = 1, r%n_filas
-      write(*, '(F10.2,1X,F12.6,1X,F12.6,1X,F12.6,1X,F12.6)', advance='no') &
-        r%filas(k)%t, r%filas(k)%v, r%filas(k)%x, &
-        v_analitica(r%filas(k)%t, W, beta, g), &
-        x_analitica(r%filas(k)%t, W, beta, g)
+      ! Aw escribe el texto alineado a la derecha en w columnas
+      write(*, '(A10,1X,A12,1X,A12,1X,A12,1X,A12)', advance='no') &
+        formatear_real(r%filas(k)%t, 2), formatear_real(r%filas(k)%v, 6), &
+        formatear_real(r%filas(k)%x, 6), &
+        formatear_real(v_analitica(r%filas(k)%t, W, beta, g), 6), &
+        formatear_real(x_analitica(r%filas(k)%t, W, beta, g), 6)
       if (r%aterrizo .and. k == r%n_filas) then
         write(*, '(A)', advance='no') '   [suelo]'
       end if
@@ -319,18 +405,21 @@ contains
 
     write(*, '(A)') ''
     write(*, '(A)') '=== Resultado ==='
-    write(*, '(A,F0.2,A,F0.2,A,F0.4,A,F0.2,A)') 'masas: ', e%masa_paracaidista, ' + ', &
-      e%masa_impedimenta, ' kg | W = ', W, ' N | H = ', e%altura, ' m'
+    write(*, '(A)') 'masas: ' // formatear_real(e%masa_paracaidista, 2) // ' + ' // &
+      formatear_real(e%masa_impedimenta, 2) // ' kg | W = ' // formatear_real(W, 4) // &
+      ' N | H = ' // formatear_real(e%altura, 2) // ' m'
     if (e%modo == 2) then
-      write(*, '(A,F0.6,A)') 'beta encontrado: ', beta, ' N*s/m'
-      write(*, '(A,F0.6,A,F0.3,A)') 'v_meta: ', v_meta, ' m/s (', v_meta * 3.6_dp, ' km/h)'
+      write(*, '(A)') 'beta encontrado: ' // formatear_real(beta, 6) // ' N*s/m'
+      write(*, '(A)') 'v_meta: ' // formatear_real(v_meta, 6) // ' m/s (' // &
+        formatear_real(v_meta * KMH_POR_MS, 3) // ' km/h)'
     else
-      write(*, '(A,F0.6,A)') 'beta usado: ', beta, ' N*s/m'
+      write(*, '(A)') 'beta usado: ' // formatear_real(beta, 6) // ' N*s/m'
     end if
-    write(*, '(A,F0.4,A)') 't_suelo: ', r%t_suelo, ' s'
-    write(*, '(A,F0.6,A)') 'x_suelo: ', r%x_suelo, ' m'
-    write(*, '(A,F0.6,A,F0.3,A)') 'v_suelo: ', r%v_suelo, ' m/s (', r%v_suelo * 3.6_dp, ' km/h)'
-    write(*, '(A,I0,A,F4.2,A)') 'pasos RK4: ', r%pasos, ' (h = ', h, ' s)'
+    write(*, '(A)') 't_suelo: ' // formatear_real(r%t_suelo, 4) // ' s'
+    write(*, '(A)') 'x_suelo: ' // formatear_real(r%x_suelo, 6) // ' m'
+    write(*, '(A)') 'v_suelo: ' // formatear_real(r%v_suelo, 6) // ' m/s (' // &
+      formatear_real(r%v_suelo * KMH_POR_MS, 3) // ' km/h)'
+    write(*, '(A,I0,A)') 'pasos RK4: ', r%pasos, ' (h = ' // formatear_real(h, 2) // ' s)'
   end subroutine mostrar_salida
 
 end module caida_mod
@@ -338,6 +427,8 @@ end module caida_mod
 
 ! Programa principal
 ! Funcionalidad: dirigir el flujo del programa segun el modo elegido.
+!   Modo 1 rechaza un beta mayor que beta_hi (RK4 diverge y daria un
+!   aterrizaje falso); modo 2 sin bracket informa que no hay solucion.
 ! Entradas: ninguna (los datos los lee leer_entrada).
 ! Salida: codigo de salida (0 exito, 1 error).
 program caida_amortiguada
@@ -347,34 +438,44 @@ program caida_amortiguada
 
   type(entrada_t) :: e
   type(resultado_caida_t) :: r
-  real(dp) :: W, beta
-  logical :: ok, encontrado
+  real(dp) :: W, beta, hi
+  logical :: ok, valido, hay_bracket, encontrado
   integer :: codigo
 
   write(*, '(A)') 'Proyecto uno: caida amortiguada (Fortran)'
+  codigo = 1
+  beta = 0.0_dp
   call leer_entrada(e, ok)
   if (ok) then
     W = peso_total(e%masa_paracaidista, e%masa_impedimenta, G)
+    hi = beta_hi(W, G, H_PASO)
     if (e%modo == 1) then
       beta = e%beta
-      encontrado = .true.
+      valido = (beta <= hi)
+      if (.not. valido) then
+        write(error_unit, '(A)') 'Valor invalido: beta debe ser <= beta_hi = ' // &
+          formatear_real(hi, 2) // ' N*s/m (limite de estabilidad de RK4)'
+      end if
     else
-      call buscar_beta(W, e%altura, G, H_PASO, V_META, TOL_V, beta, encontrado)
-      if (.not. encontrado) then
+      call buscar_beta(W, e%altura, G, H_PASO, V_META, TOL_V, beta, hay_bracket, encontrado)
+      valido = hay_bracket
+      if (.not. hay_bracket) then
+        write(error_unit, '(A)') 'Sin solucion: ningun beta en [' // formatear_real(BETA_LO, 2) // &
+          ', ' // formatear_real(hi, 2) // '] alcanza la velocidad meta'
+      else if (.not. encontrado) then
         write(*, '(A)') 'Aviso: no se alcanzo TOL_V; se usa la mejor aproximacion'
       end if
     end if
-    call integrar_caida(W, beta, e%altura, G, H_PASO, r)
-    if (r%aterrizo) then
-      call mostrar_tabla(r, W, beta, G)
-      call mostrar_salida(e, W, beta, r, H_PASO, V_META)
-      codigo = 0
-    else
-      write(error_unit, '(A,I0,A)') 'Sin aterrizaje: no se alcanzo el suelo en ', MAX_PASOS, ' pasos'
-      codigo = 1
+    if (valido) then
+      call integrar_caida(W, beta, e%altura, G, H_PASO, r)
+      if (r%aterrizo) then
+        call mostrar_tabla(r, W, beta, G)
+        call mostrar_salida(e, W, beta, r, H_PASO, V_META)
+        codigo = 0
+      else
+        write(error_unit, '(A,I0,A)') 'Sin aterrizaje: no se alcanzo el suelo en ', MAX_PASOS, ' pasos'
+      end if
     end if
-  else
-    codigo = 1
   end if
-  if (codigo /= 0) stop 1
+  if (codigo /= 0) stop 1, quiet=.true.
 end program caida_amortiguada
