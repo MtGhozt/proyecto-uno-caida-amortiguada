@@ -48,6 +48,7 @@ de prompts suministrados, ya sea para programar o para corregir el resultado de 
 | 23 | 4 dic | operar | Instalar los compiladores y correr el gate (Claude Code) |
 | 24 | 4 dic | corregir | Comillas en `tests/paridad.ps1` para rutas con espacios (Claude Code) |
 | 25 | 5 dic | corregir | Política de redondeo común en Haskell y Racket y bloque Markdown del prompt 18 (Claude Code) |
+| 26 | 5 dic, 10:04 | documentar | Pull de Diego y completar el consumo de Cursor en la nota del P1 |
 
 ## Prompt 1 — 17 nov 2026, 11:10 — generar prompt
 
@@ -745,6 +746,42 @@ Resultado: rutas `src/` de `tests/scheme` y `tests/paridad.ps1` reparadas. Nuevo
 negativo sin signo); `Presentation`/`Core` y `presentacion`/`nucleo` los usan. Racket también escribía
 `-0.00` con `-0.0`. Test D con 4 casos nuevos y texto esperado: 18/18; Racket 551, Haskell 407/407;
 coinciden con `printf` de C en 100 063 valores. Bloque del prompt 18 cerrado con `~~~~`. Sin commits.
+
+## Prompt 26 — 5 dic 2026, 10:04 — documentar (consumo de Cursor del P1)
+
+~~~text
+[12:05 a. m., 5/12/2026] Diego Bonilla: @-Matias-, ya termine la revision del proyecto1, me falta el del 2 hice unos fixes y los documentos que faltaban segun las nuevas instrucciones en los cambios de Jorge ocupo que apenas podas agregues esto al doc nota-tecnica-ia-p1 que esta en la carpeta docs/nota-tecnica
+[12:06 a. m., 5/12/2026] Diego Bonilla: ### Cursor (Matias)
+
+*Pendiente.* Se obtiene igual que en la nota del P2: Matias exporta el uso de Cursor (CSV) de los
+días 7, 9 y 10 de noviembre de 2026 y se separan las peticiones de los chats del P1. Hasta entonces, el
+único costo conocido es el del plan (₡13 321.50 al mes), compartido con el P2 y con otros proyectos de
+la misma cuenta.
+[12:06 a. m., 5/12/2026] Diego Bonilla: esa parte del documento
+[12:07 a. m., 5/12/2026] -Matias-: ### Cursor (Matias)
+
+*Pendiente.* Se obtiene igual que en la nota del P2: Matias exporta el uso de Cursor (CSV) de los
+días 7, 9 y 10 de noviembre de 2026 y se separan las peticiones de los chats del P1. Hasta entonces, el
+único costo conocido es el del plan (₡13 321.50 al mes), compartido con el P2 y con otros proyectos de
+la misma cuenta.
+Lo del uso de la IA.....
+[12:07 a. m., 5/12/2026] -Matias-: No tengo idea mae
+[12:07 a. m., 5/12/2026] -Matias-: Jajajajajaa
+[12:07 a. m., 5/12/2026] -Matias-: Osea
+[12:07 a. m., 5/12/2026] -Matias-: Ni se de cuándo sera
+[12:07 a. m., 5/12/2026] -Matias-: Ahí veo que lo que
+[12:27 a. m., 5/12/2026] Diego Bonilla: dale
+[12:27 a. m., 5/12/2026] Diego Bonilla: Del P1 solo quedan los dos datos pendientes de la nota técnica: el consumo de Cursor que tiene que exportar Matias y la fuente del tipo de cambio.
+[12:27 a. m., 5/12/2026] Diego Bonilla: solo falta eso del P1
+[12:29 a. m., 5/12/2026] Diego Bonilla: Ahora voy con el proyecto 2
+[1:05 a. m., 5/12/2026] Diego Bonilla: Listo, ya arreglé lo único que me salía que estaba mal de los 2 proyectos, solo faltaría eso que te dije en el primero y creo que la ficha técnica del segundo
+
+Mira, em, revisa pull, revisa, em, si hay que hacer pull, obviamente hay que hacer pull, trae las actualizaciones de eso, y hagamos esto.
+~~~
+
+Resultado: pull de los 10 commits de Diego; se completó la sección Cursor de
+`docs/nota-tecnica/nota-tecnica-ia-p1.md` con el CSV de noviembre (183 peticiones, ₡2,050.27 de cota
+baja) y la fuente del tipo de cambio (BCCR, 30 nov 2026) en las dos notas.
 
 ## Enmiendas del enunciado oficial al prompt 3
 

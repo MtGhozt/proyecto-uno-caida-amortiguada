@@ -3,8 +3,8 @@
 Documento exigido por el enunciado oficial para el Proyecto 1: nombre de la IA usada como asistente
 de programación, condición de uso (libre o suscripción), desglose de tokens y costo en colones, y
 justificación del uso de asistentes diferentes. La nota del Proyecto 2 está en
-[`nota-tecnica-ia.md`](nota-tecnica-ia.md). Los datos que el grupo todavía debe aportar están
-marcados **pendiente**.
+[`nota-tecnica-ia.md`](nota-tecnica-ia.md). El prorrateo del plan de Cursor al P1 sigue
+**pendiente** (decisión del equipo).
 
 ## Asistentes usados
 
@@ -52,10 +52,43 @@ y Pascal redondeando distinto que C).
 
 ### Cursor (Matias)
 
-**Pendiente.** Se obtiene igual que en la nota del P2: Matias exporta el uso de Cursor (CSV) de los
-días 7, 9 y 10 de noviembre de 2026 y se separan las peticiones de los chats del P1. Hasta entonces, el
-único costo conocido es el del plan (₡13 321.50 al mes), compartido con el P2 y con otros proyectos de
-la misma cuenta.
+Fuente: exportación de uso de Cursor (`personal-unified-usage-2026-11-13 (1).csv`, eventos del 1 al 13
+de noviembre de 2026). El CSV no está en el repositorio porque mezcla el uso de otras conversaciones
+de la cuenta. Método: el mismo de la nota del P2 (cada chat forma una curva ascendente de tokens en
+caché); se tomaron las tres ventanas que coinciden con los commits y con el chat de Cursor del P1.
+
+| Sesión | Período (hora local, UTC-6) | Peticiones (Auto) | Tokens entrada | Caché lectura | Caché escritura | Tokens salida |
+|---|---|---|---|---|---|---|
+| Scaffold (`e5b23e2`) | 7 nov, 18:16 – 18:34 | 29 | 44,849 | 1,045,888 | 0 | 15,629 |
+| Diseño y código (`2e309ac`) | 9 nov, 19:32 – 23:22 | 152 | 224,874 | 19,738,624 | 0 | 85,327 |
+| Push final («pulea todo») | 10 nov, 19:21 | 2 | 101,833 | 108,160 | 0 | 198 |
+| **Total** | | **183** | **371,556** | **20,892,672** | **0** | **101,154** |
+
+Costo a precio de lista (tarifas de Composer 2.5, `cursor.com/docs/models-and-pricing`, consultado el
+1 de diciembre de 2026: entrada 0.50, caché de lectura 0.20, caché de escritura 0.50, salida 2.50 US$
+por millón), al tipo de cambio de 444.05 colones por dólar:
+
+| Categoría | Tokens | US$ | Colones |
+|---|---|---|---|
+| Entrada (sin caché) | 371,556 | 0.1858 | ₡82.49 |
+| Caché (lectura) | 20,892,672 | 4.1785 | ₡1,855.48 |
+| Caché (escritura) | 0 | 0.0000 | ₡0.00 |
+| Salida | 101,154 | 0.2529 | ₡112.29 |
+| **Total (cota baja)** | | **4.6172** | **₡2,050.27** |
+
+Cota alta (Auto cobrado a la tarifa de Grok 4.7: entrada 2, caché de lectura 0.50, salida 6 US$ por
+millón): US$11.7964 (₡5,238.18).
+
+- **Atribución:** no hay registro del chat del scaffold (registro A de `prompts-proyecto-1.md`); se
+  atribuye por la ventana que termina en el commit `e5b23e2` (18:34 del 7 de noviembre). El chat de
+  diseño y código es el `58cae14f` (prompts 1 a 10), creado a las 19:35 del 9 de noviembre; su curva
+  de caché llega a 237,440 tokens. Las 2 peticiones del 10 de noviembre coinciden con el prompt
+  «pulea todo». En esas ventanas no hubo Composer 2.5.
+- **Costo real:** el uso aparece incluido en el plan (₡13 321.50 al mes), compartido con el P2 y con
+  otros proyectos de la misma cuenta. El prorrateo al P1 está **pendiente**; las cifras de arriba son
+  precio de lista, no un cargo real.
+- **No incluye:** otros usos de Cursor de esos días (otros proyectos), ni trabajo de Claude Code
+  (está en la sección siguiente).
 
 ### Claude Code (Diego, Mathias y Andrés)
 
@@ -119,7 +152,10 @@ publicados en `claude.com/pricing` (consultado el 5 de diciembre de 2026), sin i
   de 2026, consultada el 4 de diciembre). La escritura de caché se cobra a 2 veces la entrada por ser de
   1 hora; los registros no muestran escrituras de 5 minutos.
 - **Tipo de cambio:** 444.05 colones por dólar, el mismo de la nota del P2 (dado por Matias el 30 de
-  noviembre de 2026); fuente y fecha oficiales **pendiente**.
+  noviembre de 2026). Fuente oficial: tipo de cambio de referencia del Banco Central de Costa Rica
+  (BCCR) del 30 de noviembre de 2026, compra ₡440.18 y venta ₡447.41
+  (`telediario.cr` / históricos del BCCR). El 444.05 queda entre compra y venta; no es ni el de
+  compra ni el de venta.
 - **Reproducción:** tokens × tarifa / 1,000,000 por categoría, convertido con el tipo de cambio.
 
 ## Secuencia de prompts

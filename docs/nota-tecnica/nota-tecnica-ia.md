@@ -32,7 +32,7 @@ conversaciones de la cuenta.
 | Tokens de salida | 113,788 |
 | Costo en dólares (tarifa de lista) | US$3.3881 (cota baja) |
 | Cota alta del costo en dólares | US$8.7129 |
-| Tipo de cambio usado (colones por dólar) | 444.05, dado por Matias el 30 de noviembre de 2026; fuente y fecha oficial **pendiente** |
+| Tipo de cambio usado (colones por dólar) | 444.05, dado por Matias el 30 de noviembre de 2026. Fuente: BCCR, 30 nov 2026 (compra ₡440.18, venta ₡447.41) |
 | Costo total en colones (cota baja) | ₡1,504.47 (US$3.3881 × 444.05) |
 | Costo total en colones (cota alta) | ₡3,868.94 (US$8.7129 × 444.05) |
 
@@ -75,8 +75,9 @@ Las tarifas son las de Composer 2.5 (listadas en `cursor.com/docs/models-and-pri
   suscripción, no la tarifa de lista. El plan cuesta US$30 al mes, ₡13 321.50 a este tipo de cambio.
   El prorrateo a este proyecto está **pendiente**; mientras tanto las cifras de arriba son una
   estimación a precio de lista y no un cargo real.
-- **Tipo de cambio:** 444.05 colones por dólar, dado por Matias el 30 de noviembre de 2026. La fuente
-  y la fecha oficiales están **pendiente**.
+- **Tipo de cambio:** 444.05 colones por dólar, dado por Matias el 30 de noviembre de 2026. Fuente
+  oficial: tipo de cambio de referencia del BCCR del 30 de noviembre de 2026 (compra ₡440.18, venta
+  ₡447.41). El 444.05 queda entre compra y venta.
 - **Reproducción:** el desglose se calcula como tokens × tarifa / 1,000,000 por categoría y se
   convierte con el tipo de cambio. La misma fórmula reproduce las cifras de la exportación anterior
   para la ventana de 03:44 a 04:55 UTC (160 peticiones, US$5.1823 y US$13.78), así que el método es
