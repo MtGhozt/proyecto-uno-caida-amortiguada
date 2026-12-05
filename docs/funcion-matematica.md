@@ -40,8 +40,8 @@ x(t) = \frac{W}{\beta}\left(t + \frac{W}{\beta g}\,e^{-\beta g t / W} - \frac{W}
 \]
 
 Esta es la forma del enunciado oficial: el factor \(W/\beta\) multiplica **todo** el paréntesis,
-de modo que \(x'(t) = v(t)\). (La fórmula de `modelo-matematico.md` y de las columnas analíticas
-del Proyecto 1 omite ese factor en los dos últimos términos; ver `harness/LESSONS.md`.)
+de modo que \(x'(t) = v(t)\). El Proyecto 1 usa la misma fórmula desde el 4 de diciembre (antes
+omitía ese factor en los dos últimos términos; ver `harness/LESSONS.md`).
 
 ## 3. El paso de Runge-Kutta de cuarto orden
 

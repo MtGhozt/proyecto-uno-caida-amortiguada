@@ -67,13 +67,21 @@ README.md
 
 ```bash
 # C
-gcc -std=c11 -Wall -Wextra -O2 -o caida src/c/main.c -lm
+gcc -std=c11 -Wall -Wextra -O2 -o caida proyecto1/c/main.c -lm
 
 # Pascal (Free Pascal)
-fpc src/pascal/main.pas
+fpc -O2 proyecto1/pascal/main.pas
 
-# Fortran
-gfortran -std=f2008 -Wall -O2 -o caida src/fortran/main.f90
+# Fortran (2018 solo por "stop 1, quiet=.true.")
+gfortran -std=f2018 -Wall -O2 -o caida proyecto1/fortran/main.f90
+```
+
+Los tres piden primero masa del paracaidista, masa de la impedimenta y altura, y después el modo
+(`1` = beta dado, `2` = buscar beta). Caso del enunciado: `80`, `50`, `1500`, `2`. Prueba de las tres
+versiones, con salida idéntica en 16 casos:
+
+```powershell
+powershell -ExecutionPolicy Bypass -File tests/proyecto1.ps1
 ```
 
 ## Proyecto 2 (paradigma funcional)
@@ -149,9 +157,9 @@ git no muestra el orden: el trabajo se subió en pocos commits.
 - [`docs/prompts-proyecto-1.md`](docs/prompts-proyecto-1.md): secuencia de prompts del Proyecto 1.
 - [`docs/harness/`](docs/harness/): gate, tolerancias y lecciones aprendidas.
 
-> **Nota:** la columna analítica `x_anal` del Proyecto 1 usa una fórmula de `x(t)` a la que le falta el
-> factor `W/β` en los dos últimos términos (no cumple `dx/dt = v`). El Proyecto 2 usa la forma del enunciado
-> oficial. No afecta a RK4, beta ni `t_suelo`. Detalle en [`docs/harness/LESSONS.md`](docs/harness/LESSONS.md).
+> **Nota:** el Proyecto 1 y el Proyecto 2 usan la misma `x(t)` analítica, la forma del enunciado oficial
+> (el factor `W/β` multiplica todo el paréntesis, así `dx/dt = v`). Hasta el 4 de diciembre el P1 tenía
+> una variante sin ese factor; detalle en [`docs/harness/LESSONS.md`](docs/harness/LESSONS.md).
 
 ## Documentación clave
 

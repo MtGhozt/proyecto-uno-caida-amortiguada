@@ -1,6 +1,6 @@
 # NS — `x_analitica`
 
-Solución cerrada \(x(t) = \frac{W}{\beta}t + \frac{W}{\beta g}e^{-\beta g t/W} - \frac{W}{\beta g}\) [Spiegel83], usada sólo para verificar el RK4.
+Solución cerrada \(x(t) = \frac{W}{\beta}\left(t + \frac{W}{\beta g}e^{-\beta g t/W} - \frac{W}{\beta g}\right)\) [Spiegel83], usada sólo para verificar el RK4. Cumple \(dx/dt = v(t)\) y \(x(0) = 0\).
 
 | | |
 |---|---|
@@ -13,9 +13,10 @@ Firma: `x_analitica(t: double, W: double, beta: double, g: double): double`
 
 ```text
 ┌────────────────────────────────────────────────────────────────────────┐
-│ devolver (W / beta) * t + (W / (beta * g)) * exp(-beta * g * t / W)    │
-│          - W / (beta * g)                                              │
+│ tau ← W / (beta * g)                                                   │
+├────────────────────────────────────────────────────────────────────────┤
+│ devolver (W / beta) * ((t + tau * exp(-beta * g * t / W)) - tau)       │
 └────────────────────────────────────────────────────────────────────────┘
 ```
 
-Verificación; no interviene en la integración.
+`tau` es la constante de tiempo de la caída (s). Verificación; no interviene en la integración.

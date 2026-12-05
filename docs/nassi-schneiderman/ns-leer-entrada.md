@@ -1,6 +1,6 @@
 # NS — `leer_entrada`
 
-Pide y valida el modo, los tres parámetros del usuario y, en modo 1, \(\beta\). No calcula física. Una sola salida: los bloques siguientes se ejecutan sólo mientras `ok` siga verdadero.
+Pide y valida, en este orden, los tres datos del enunciado (masa del paracaidista, masa de la impedimenta y altura), después el modo y, en modo 1, \(\beta\). No calcula física. Una sola salida: los bloques siguientes se ejecutan sólo mientras `ok` siga verdadero.
 
 | | |
 |---|---|
@@ -13,20 +13,12 @@ Firma: `leer_entrada(e: Entrada, ok: boolean)`
 
 ```text
 ┌────────────────────────────────────────────────────────────────────────┐
-│ campo ← 'modo'                                                         │
-│ ESCRIBIR 'Modo (1=simular con beta, 2=buscar beta): '                  │
-│ LEER e.modo                                                            │
-│ ok ← (e.modo = 1) or (e.modo = 2)                                      │
+│ campo ← 'masa del paracaidista'                                        │
 │ e.beta ← 0                                                             │
+│ ESCRIBIR 'Masa paracaidista (kg): '                                    │
+│ LEER e.masa_paracaidista                                               │
+│ ok ← e.masa_paracaidista > 0                                           │
 ├────────────────────────────────────────────────────────────────────────┤
-│╲                                  ok                                  ╱│
-│ ╲ V                                                                F ╱ │
-├─────────────────────────────────────────────────────┬──────────────────┤
-│ campo ← 'masa del paracaidista'                     │ ∅                │
-│ ESCRIBIR 'Masa paracaidista (kg): '                 │                  │
-│ LEER e.masa_paracaidista                            │                  │
-│ ok ← e.masa_paracaidista > 0                        │                  │
-├─────────────────────────────────────────────────────┴──────────────────┤
 │╲                                  ok                                  ╱│
 │ ╲ V                                                                F ╱ │
 ├─────────────────────────────────────────────────────┬──────────────────┤
@@ -43,6 +35,15 @@ Firma: `leer_entrada(e: Entrada, ok: boolean)`
 │ LEER e.altura                                       │                  │
 │ ok ← e.altura > 0                                   │                  │
 ├─────────────────────────────────────────────────────┴──────────────────┤
+│╲                                  ok                                  ╱│
+│ ╲ V                                                                F ╱ │
+├─────────────────────────────────────────────────────┬──────────────────┤
+│ campo ← 'modo'                                      │ ∅                │
+│ ESCRIBIR 'Modo (1=simular con beta,                 │                  │
+│           2=buscar beta): '                         │                  │
+│ LEER e.modo                                         │                  │
+│ ok ← (e.modo = 1) or (e.modo = 2)                   │                  │
+├─────────────────────────────────────────────────────┴──────────────────┤
 │╲                         ok and (e.modo = 1)                          ╱│
 │ ╲ V                                                                F ╱ │
 ├─────────────────────────────────────────────────────┬──────────────────┤
@@ -58,4 +59,4 @@ Firma: `leer_entrada(e: Entrada, ok: boolean)`
 └─────────────────────────────────────────────────────┴──────────────────┘
 ```
 
-**No hace:** peso, RK4, búsqueda de \(\beta\).
+**No hace:** peso, RK4, búsqueda de \(\beta\). El límite superior de \(\beta\) (`beta_hi`) depende de \(W\), así que lo comprueba `main`, no este módulo.

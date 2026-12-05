@@ -8,15 +8,15 @@ Para el equipo: revisar y **confirmar** diseño + las tres implementaciones.
 |-------|------|----------|
 | Contrato congelado | [`algoritmo.md`](algoritmo.md) | ¿Defaults (`h`, `tol_v`, bisección) y módulos OK? |
 | Borradores NS | [`nassi-schneiderman/`](nassi-schneiderman/) | ¿Cohesión / coupling claros? ¿Falta algún módulo? |
-| C | [`../src/c/main.c`](../src/c/main.c) | ¿Sigue el contrato y el NS? |
-| Pascal | [`../src/pascal/main.pas`](../src/pascal/main.pas) | ¿Mismo flujo/módulos que C? |
-| Fortran | [`../src/fortran/main.f90`](../src/fortran/main.f90) | ¿Mismo flujo/módulos que C? |
+| C | [`../proyecto1/c/main.c`](../proyecto1/c/main.c) | ¿Sigue el contrato y el NS? |
+| Pascal | [`../proyecto1/pascal/main.pas`](../proyecto1/pascal/main.pas) | ¿Mismo flujo/módulos que C? |
+| Fortran | [`../proyecto1/fortran/main.f90`](../proyecto1/fortran/main.f90) | ¿Mismo flujo/módulos que C? |
 
 ## Build
 
 ```powershell
 # C
-cd src/c
+cd proyecto1/c
 gcc -std=c11 -Wall -Wextra -O2 -o caida.exe main.c -lm
 
 # Pascal (Free Pascal)
@@ -25,18 +25,20 @@ fpc -O2 main.pas
 
 # Fortran
 cd ..\fortran
-gfortran -std=f2008 -Wall -O2 -o caida.exe main.f90
+gfortran -std=f2018 -Wall -O2 -o caida.exe main.f90
 ```
+
+O, desde la raíz, compilar y probar los tres de una vez: `powershell -ExecutionPolicy Bypass -File tests/proyecto1.ps1`.
 
 ## Corrida ejemplo (modo investigación)
 
-Entrada (igual en los tres):
+Entrada (igual en los tres): masa del paracaidista, masa de la impedimenta, altura y modo.
 
 ```
-2
 80
 50
 1500
+2
 ```
 
 Resultado esperado (calculado con el algoritmo corregido; las tres versiones deben coincidir):

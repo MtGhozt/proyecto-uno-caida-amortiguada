@@ -686,8 +686,8 @@ commits.
 
 | Prompt 3 | Enunciado oficial / decisión |
 |---|---|
-| Haskell y Python | **Haskell y Scheme (Racket)** |
-| `src/python/`, `tests/python/`, `pytest` | `src/scheme/`, `tests/scheme/`, `raco test` |
+| Haskell y Scheme | **Haskell y Scheme (Racket)** |
+| `src/haskell/`, `tests/haskell/`, `ghc` | `src/scheme/`, `tests/scheme/`, `raco test` |
 | Test D: paridad Haskell y Python | Paridad Haskell y Racket (`tests/paridad.ps1`) |
 | Documentación: contrato y prompt | Además nota técnica de IA y función matemática |
 | Un solo repo | Confirmado: el enunciado no pide repos separados |

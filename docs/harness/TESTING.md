@@ -25,6 +25,18 @@ git diff --stat -- src/c src/pascal src/fortran docs/algoritmo.md docs/modelo-ma
 Todo verde (sin advertencias de `-Wall`) y el último comando sin salida (P1 intacto).
 Estado actual: Racket 536 comprobaciones, Haskell 392, paridad 14 casos.
 
+### Proyecto 1
+
+```powershell
+powershell -ExecutionPolicy Bypass -File tests/proyecto1.ps1
+```
+
+Compila C, Pascal y Fortran en una carpeta temporal con los comandos de sus README (`gcc` y
+`gfortran` de MSYS2, `fpc` de Free Pascal; si no están en el `PATH` prueba `C:\msys64\ucrt64\bin`,
+`C:\msys64\mingw64\bin` y `C:\FPC\3.2.2\bin\i386-win32`) y corre 16 casos. Estado: 16/16, texto
+idéntico en los tres. El único aviso esperado es el de gfortran sobre el tamaño de `r` en
+`buscar_beta`.
+
 ## Qué se prueba
 
 | Test | Qué comprueba | Dónde |
@@ -38,6 +50,7 @@ Estado actual: Racket 536 comprobaciones, Haskell 392, paridad 14 casos.
 | Integración | Filas = 2 + ⌊(pasos − 1)/50⌋, separación de 5 s, recorte del último paso, tope de `maxPasos` | `test-integracion.rkt`, `TestMain.hs` |
 | Entrada | Borde de entrada con puertos de cadena: tres datos, CRLF, EOF, primer error | `test-entrada.rkt` (solo Racket) |
 | Presentación | Formato exacto de tabla y resumen, números negativos, empates de redondeo | `test-presentacion.rkt`, `TestMain.hs` |
+| P1 | C, Pascal y Fortran: mismo texto, stderr y código de salida; `v_anal`/`x_anal` contra RK4 en cada fila; beta > beta_hi y búsqueda sin bracket son errores; orden de entrada; ceros iniciales; redondeo de 80.125 y 80.675; entradas inválidas | `tests/proyecto1.ps1` |
 
 El Test B y el F se solapan en la referencia 80/50/1500: B comprueba criterios del enunciado y F
 valores concretos del P1. 276 de las 392 pruebas de Haskell son la comparación por fila del Test A.
@@ -48,6 +61,8 @@ valores concretos del P1. 276 de las 392 pruebas de Haskell son la comparación 
 - Referencia P1 (F): beta ±0.05, v_suelo ±0.0005, t_suelo ±0.05 s, pasos exactos.
 - Paridad Haskell y Racket (D): **ninguna**. El texto debe ser idéntico (tras normalizar CRLF y el
   nombre del lenguaje en la primera línea).
+- P1: la misma tolerancia que A para la tabla (no se aplica al caso H = 0.5 m, donde h/tau ≈ 0.38 y el
+  error propio de RK4 es ~2e-4 m/s), y **ninguna** entre C, Pascal y Fortran.
 
 ## Patrones
 
@@ -67,8 +82,9 @@ valores concretos del P1. 276 de las 392 pruebas de Haskell son la comparación 
 
 ## Qué no se puede probar aquí
 
-- El P1 no se ejecuta en esta máquina (a `gcc` le falta `cc1` y a `gfortran` sus bibliotecas), así
-  que la coincidencia con el P1 es contra números documentados.
+- El Test F compara el P2 contra números documentados del P1, no contra su salida; el P1 se prueba
+  aparte con `tests/proyecto1.ps1` (necesita MSYS2 y Free Pascal; ver LESSONS sobre el `gcc` de FPC).
+- El P1 en Linux o macOS y con otros compiladores (p. ej. MSVC): no verificado.
 - Otras versiones de GHC o Racket, Linux y macOS: no verificado. El Test D es solo de Windows.
 - Rendimiento (el caso 80/50/1500 son ~6700 pasos RK4 por integración, ~15 integraciones en la
   bisección) no tiene umbral de test.

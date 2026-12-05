@@ -53,10 +53,29 @@ Causa raíz: `docs/modelo-matematico.md` (y `x_analitica` en C, Pascal y Fortran
 Su derivada numérica en t = 0.1 es 1.594, no v = 0.794. La forma del PDF oficial,
 `x = (W/β)(t + (W/(βg))e^(-βgt/W) - W/(βg))`, sí cumple dx/dt = v. La física (RK4, beta, t_suelo)
 no cambia; solo la columna `x_anal` de la tabla y su verificación.
-Fix: P2 usa la forma del PDF (`x-analitica` / `xAnalitica`). P1 no se tocó: queda como pendiente
-del equipo corregir `docs/modelo-matematico.md` y las tres `x_analitica`.
+Fix: P2 usa la forma del PDF (`x-analitica` / `xAnalitica`). El 4 de diciembre se corrigieron
+también `docs/modelo-matematico.md`, el diagrama NS y las tres `x_analitica` del P1.
 Guard: test A compara la derivada numérica de `x-analitica` con `v-analitica` (t = 0.1, 1, 10, 100)
-y cada fila de la tabla de RK4 contra la analítica.
+y cada fila de la tabla de RK4 contra la analítica; `tests/proyecto1.ps1` hace lo mismo con las
+tablas de C, Pascal y Fortran (incluido beta = 50, donde el error era de 63.7 m).
+
+## P1 — Cada lenguaje redondeaba a su manera
+Síntoma: con 80.125 y 80.675, C y Fortran imprimían 80.12 y 80.67, Pascal 80.13 y 80.68; Fortran
+escribía `.8440` sin cero (formatos `F0.d`) y `STOP 1` al salir con error.
+Causa raíz: `printf`, `Format` de Free Pascal y los formatos `F` de gfortran tienen reglas propias.
+Fix: `formatear_real`, una sola política en los tres (valor binario exacto, empate al par, cero
+inicial), con el producto exacto de Dekker. Fortran pasa a `-std=f2018` por `stop 1, quiet=.true.`.
+Al compararla con `printf` en 4.5 millones de valores apareció un error: con 0 decimales el
+empate miraba la parte fraccionaria en vez del último dígito entero.
+Guard: comparar contra `printf` en valores aleatorios, empates y decimales cortos antes de usar una
+rutina de formato propia; `tests/proyecto1.ps1` (casos 80.125, 80.675 y H = 0.5).
+Ojo: el `fpc` de 32 bits usa la FPU x87 en precisión extendida; el programa la fija a doble
+(`SetPrecisionMode(pmDouble)`) para que Dekker y RK4 redondeen igual que en C.
+
+## P1 — beta = 2600 se rechaza aunque el mensaje dice "<= 2600.00"
+Síntoma: con 80 + 50 kg, `beta_hi` vale 2599.9999999999995, no 2600.
+Causa raíz: 9.81 * 0.1 = 0.9810000000000001 en punto flotante.
+Decisión: se mantiene la comparación exacta `beta <= beta_hi`, igual que el P2; la prueba usa 2599.99.
 
 ## P2 — El enunciado oficial pedía Scheme, no Python
 Síntoma: el prompt inicial hablaba de Haskell y Python; el PDF oficial dice Haskell y Scheme.

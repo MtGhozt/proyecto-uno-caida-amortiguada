@@ -17,9 +17,11 @@ Cada módulo está en dos formatos con **el mismo contenido**:
 | `paso_rk4` | [`ns-paso-rk4.md`](ns-paso-rk4.md) | [`paso_rk4.nsd`](structorizer/paso_rk4.nsd) |
 | `registrar_fila` | [`ns-registrar-fila.md`](ns-registrar-fila.md) | [`registrar_fila.nsd`](structorizer/registrar_fila.nsd) |
 | `integrar_caida` | [`ns-integrar-caida.md`](ns-integrar-caida.md) | [`integrar_caida.nsd`](structorizer/integrar_caida.nsd) |
+| `beta_hi` | [`ns-beta-hi.md`](ns-beta-hi.md) | [`beta_hi.nsd`](structorizer/beta_hi.nsd) |
 | `buscar_beta` | [`ns-buscar-beta.md`](ns-buscar-beta.md) | [`buscar_beta.nsd`](structorizer/buscar_beta.nsd) |
 | `v_analitica` | [`ns-v-analitica.md`](ns-v-analitica.md) | [`v_analitica.nsd`](structorizer/v_analitica.nsd) |
 | `x_analitica` | [`ns-x-analitica.md`](ns-x-analitica.md) | [`x_analitica.nsd`](structorizer/x_analitica.nsd) |
+| `formatear_real` | [`ns-formatear-real.md`](ns-formatear-real.md) | [`formatear_real.nsd`](structorizer/formatear_real.nsd) |
 | `mostrar_tabla` | [`ns-mostrar-tabla.md`](ns-mostrar-tabla.md) | [`mostrar_tabla.nsd`](structorizer/mostrar_tabla.nsd) |
 | `mostrar_salida` | [`ns-mostrar-salida.md`](ns-mostrar-salida.md) | [`mostrar_salida.nsd`](structorizer/mostrar_salida.nsd) |
 

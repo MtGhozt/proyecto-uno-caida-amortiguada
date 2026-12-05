@@ -33,6 +33,7 @@ de prompts suministrados, ya sea para programar o para corregir el resultado de 
 | 8 | 9 nov, 21:16 | programar | Ejecutar el plan: diseño NS y C completo como referencia |
 | 9 | 9 nov, 21:23 | programar | Hacer los otros dos lenguajes y subir todo para que el equipo revise |
 | 10 | 10 nov, 19:20 | operar | Traer los cambios (pull) |
+| 11 | 4 dic | corregir | Corregir los seis errores confirmados del P1 (Claude Code) |
 
 ## Prompt 1 — 9 nov 2026, 19:32 — programar
 
@@ -119,3 +120,104 @@ pulea todo
 
 Resultado: `main` quedó en `679ea5c` con los cambios del equipo (diagramas Structorizer y código
 más comentado).
+
+## Prompt 11 — 4 dic 2026 — corregir (otro asistente: Claude Code)
+
+Se envió a Claude Code (aplicación de escritorio), no a Cursor, desde la cuenta de DiegoBS07.
+
+~~~~text
+# Correciones en el proyecto1
+
+## Objetivo
+
+Revisa y corrige los errores confirmados del Proyecto 1 en las implementaciones C, Pascal y Fortran:
+
+- `proyecto-uno-caida-amortiguada/src/c/main.c`
+- `proyecto-uno-caida-amortiguada/src/pascal/main.pas`
+- `proyecto-uno-caida-amortiguada/src/fortran/main.f90`
+
+Antes de cambiar código, inspecciona las implementaciones y las instrucciones de compilación existentes. Mantén el comportamiento correcto, la programación estructurada y la paridad entre los tres lenguajes. Limita los cambios a los errores descritos y a las pruebas o documentación directamente relacionadas.
+
+> No hagas commits. Los cambios se revisarán y, una vez verificados, se aplicarán manualmente al repositorio.
+
+## Errores confirmados y posibles soluciones
+
+### 1. Fórmula incorrecta en la columna `x_anal`
+
+La función analítica de distancia omite el factor exterior \(W/\beta\) en los términos exponencial y constante. La fórmula que deben implementar las tres versiones es:
+
+$$
+x(t)=\frac{W}{\beta}\left(t+\frac{W}{\beta g}e^{-\beta gt/W}-\frac{W}{\beta g}\right).
+$$
+
+En el caso del enunciado, el resultado actual se desvía 0.283 m en todas las filas; con \(\beta=50\), se desvía 63.7 m.
+
+**Posibles soluciones:**
+
+- Implementa la fórmula anterior en las funciones `x_analitica` de C, Pascal y Fortran, y actualiza sus comentarios para que describan la misma expresión.
+- Comprueba si la misma fórmula incorrecta aparece en el diagrama de Nassi-Schneiderman y en `docs/modelo-matematico.md`; si está dentro del alcance, corrígela allí también para que la documentación y el código coincidan.
+
+### 2. El modo 1 acepta un valor de \(\beta\) que vuelve inestable la integración
+
+Con \(\beta=5000\), las tres versiones imprimen `v_suelo: -6572.416867 m/s`, marcan `[suelo]` y terminan con código 0.
+
+**Posibles soluciones:**
+
+- Opción sencilla: valida el límite conservador de estabilidad que ya usa la búsqueda de \(\beta\), `Z_ESTABLE * W / (g * h)`. Si el valor ingresado supera el límite, informa el error claramente y termina con código distinto de cero, sin presentar resultados como exitosos.
+- Alternativa: reduce el paso de integración en función de \(\beta\) para mantener la estabilidad. Si eliges esta opción, aplica la misma política en los tres lenguajes y verifica que no se altere el criterio de llegada al suelo.
+
+Elige una política coherente para los tres programas; no limites silenciosamente \(\beta\) ni aceptes una velocidad de aterrizaje inválida.
+
+### 3. La búsqueda informa un \(\beta\) que nunca evaluó si no hay bracket
+
+Con una altura de 0.2 m, las tres versiones muestran `beta encontrado: 1300.500000`, aunque la búsqueda no evaluó ese valor porque los extremos no encierran la meta.
+
+**Posibles soluciones:**
+
+- Distingue entre “hay bracket” y “se alcanzó la tolerancia”; no presentes un \(\beta\) como encontrado si no hubo bracket ni convergencia.
+- Si no hay bracket, informa que la meta no se pudo resolver dentro del intervalo evaluado y termina con error, o devuelve solo el extremo evaluado más cercano como **aproximación**, claramente etiquetada como tal.
+- Si se devuelve una aproximación, asegúrate de que corresponda a un valor que realmente se integró; no uses un punto medio sin evaluar.
+
+Para la altura de 0.2 m, la meta de 8 km/h es físicamente inalcanzable: incluso en caída libre, la rapidez máxima es \(\sqrt{2gH}\approx1.98\) m/s, menor que \(8/3.6\approx2.22\) m/s. El mensaje debe dejar claro que no existe solución para esos datos.
+
+### 4. Se solicita el modo antes de los tres datos del problema
+
+Si el profesor ingresa `80` esperando proporcionar primero la masa del paracaidista, el programa interpreta ese dato como modo y responde `Valor invalido: modo`. El Proyecto 2 solicita primero los tres datos.
+
+**Posible solución:**
+
+Solicita primero la masa del paracaidista, la masa de la impedimenta y la altura. Después solicita el modo; pide \(\beta\) solo si se selecciona el modo 1. Conserva los dos modos existentes y aplica el mismo orden en C, Pascal y Fortran.
+
+### 5. Formato y salida de error de Fortran
+
+Fortran omite el cero inicial en valores menores que 1, por ejemplo `.8440 s` y `H = .20 m`. Además, imprime `STOP 1` cuando termina con error.
+
+**Posibles soluciones:**
+
+- Para el cero inicial, sustituye los formatos de ancho cero, como `F0.2` y `F0.4`, por formatos de ancho fijo suficientemente amplios, y comprueba que el resultado incluya `0` antes del separador decimal.
+- Conserva el código de salida distinto de cero en los errores. Para suprimir el texto `STOP 1`, utiliza una opción silenciosa compatible con el estándar y el compilador del proyecto; si requiere cambiar el estándar o usar una extensión del compilador, justifica y documenta esa decisión.
+
+### 6. Pascal redondea distinto que C
+
+Pascal imprime `80.125` como `80.13` y `80.675` como `80.68`, mientras que C imprime `80.12` y `80.67`.
+
+**Posible solución:**
+
+Define una política de redondeo común para las tres versiones y aplícala explícitamente al formatear la salida, en lugar de depender de reglas distintas de `Format` y `printf`. Conserva la precisión interna de los cálculos y verifica que `80.125` y `80.675` produzcan el mismo texto en C, Pascal y Fortran.
+
+## Verificación requerida
+
+1. Compila las tres implementaciones con las instrucciones existentes en sus respectivos `README.md`.
+2. Prueba los casos reportados: fórmula de `x_anal`, modo 1 con \(\beta=5000\), búsqueda con altura de 0.2 m, orden inicial de los datos, formatos Fortran menores que 1 y los valores de redondeo de Pascal.
+3. Comprueba que los errores se informen claramente, que los códigos de salida sean correctos y que ningún resultado inválido se presente como éxito.
+4. Verifica que las tres versiones mantengan resultados y comportamiento equivalentes. Informa qué alternativa elegiste para cada posible solución y cualquier limitación que no pudieras resolver.
+5. Por ultimo vuelve a realizar una verificación del proyecto uno para confirmar que los errores han sido corregidos y el codigo actual cumpla con los criterios definidos en el enunciado.
+~~~~
+
+Resultado: los seis errores corregidos en C, Pascal y Fortran (los archivos están en `proyecto1/`,
+no en `src/`): `x_analitica` con la fórmula del enunciado; `beta_hi` como módulo y rechazo de
+beta > beta_hi; `buscar_beta` con `hay_bracket` y error "Sin solucion" sin bracket; orden masas,
+altura, modo, beta; `formatear_real` como política de redondeo común (valor binario exacto, empate
+al par, cero inicial) y Fortran 2018 por `stop 1, quiet=.true.`. Diagramas NS (`.md` y `.nsd`),
+`algoritmo.md` y `modelo-matematico.md` actualizados. Nueva prueba `tests/proyecto1.ps1`: 16/16
+casos, texto idéntico en los tres. Sin commits.

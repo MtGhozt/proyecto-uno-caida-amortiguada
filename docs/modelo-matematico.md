@@ -43,8 +43,10 @@ v(t)=\frac{W}{\beta}\left(1-e^{-\beta g t/W}\right)
 \]
 
 \[
-x(t)=\frac{W}{\beta}t+\frac{W}{\beta g}e^{-\beta g t/W}-\frac{W}{\beta g}
+x(t)=\frac{W}{\beta}\left(t+\frac{W}{\beta g}e^{-\beta g t/W}-\frac{W}{\beta g}\right)
 \]
+
+(El factor \(W/\beta\) multiplica todo el paréntesis: así \(x'(t)=v(t)\) y \(x(0)=0\).)
 
 Velocidad límite: \(v_\infty = W/\beta\).
 

@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<root xmlns:nsd="https://structorizer.fisch.lu" version="3.32-26" preRepeat="hasta que " postFor="hasta" preReturn="devolver" postForIn="en" preWhile="mientras " output="ESCRIBIR" input="LEER" preFor="para" preExit="salir" preLeave="abandonar" ignoreCase="true" preThrow="lanzar" preForIn="para cada" stepFor="con paso" author="Grupo 2" created="2026-12-04" changedby="Grupo 2" changed="2026-12-04" origin="Structorizer 3.32-26" text="&#34;formatear_real(x: double, decimales: int): string&#34;" comment="&#34;Funcionalidad: escribir x con 'decimales' decimales (0 a 6) redondeando el valor binario exacto de x al más cercano; en un empate exacto gana el último dígito par.&#34;,&#34;Es la política de redondeo común de C, Pascal y Fortran; siempre escribe el cero antes del punto.&#34;,&#34;La parte fraccionaria escalada se calcula sin error con el producto exacto de Dekker (p + e).&#34;,&#34;Límite: |x| &#60; 9.2e18 (la parte entera se guarda en un entero de 64 bits).&#34;,&#34;Entradas: x, decimales. Salida: el texto.&#34;" color="ffffff" type="sub" style="nice" include_list="tipos_y_constantes">
+	<children>
+		<instruction text="&#34;a &#60;- abs(x)&#34;,&#34;parte_entera &#60;- trunc(a)&#34;,&#34;fraccion &#60;- a - parte_entera&#34;,&#34;entero &#60;- parte_entera (entero de 64 bits)&#34;,&#34;escala &#60;- 1&#34;" comment="&#34;fraccion es exacta&#34;" color="ffffff" disabled="0" rotated="0"></instruction>
+		<for text="&#34;para k &#60;- 1 hasta decimales&#34;" comment="&#34;&#34;" color="ffffff" disabled="0" counterVar="k" startValue="1" endValue="decimales" stepConst="1" style="COUNTER">
+			<qFor>
+				<instruction text="&#34;escala &#60;- escala * 10&#34;" comment="&#34;&#34;" color="ffffff" disabled="0" rotated="0"></instruction>
+			</qFor>
+		</for>
+		<instruction text="&#34;p &#60;- fraccion * escala&#34;,&#34;c &#60;- DIVISOR_DEKKER * fraccion&#34;,&#34;fh &#60;- c - (c - fraccion)&#34;,&#34;fl &#60;- fraccion - fh&#34;,&#34;c &#60;- DIVISOR_DEKKER * escala&#34;,&#34;eh &#60;- c - (c - escala)&#34;,&#34;el &#60;- escala - eh&#34;,&#34;e &#60;- (((fh * eh - p) + fh * el) + fl * eh) + fl * el&#34;,&#34;n &#60;- trunc(p)&#34;,&#34;resto &#60;- p - trunc(p)&#34;" comment="&#34;fraccion * escala = p + e exactamente&#34;" color="ffffff" disabled="0" rotated="0"></instruction>
+		<alternative text="&#34;decimales &#62; 0&#34;" comment="&#34;&#34;" color="ffffff" disabled="0">
+			<qTrue>
+				<instruction text="&#34;ultimo &#60;- n&#34;" comment="&#34;último dígito conservado&#34;" color="ffffff" disabled="0" rotated="0"></instruction>
+			</qTrue>
+			<qFalse>
+				<instruction text="&#34;ultimo &#60;- entero&#34;" comment="&#34;&#34;" color="ffffff" disabled="0" rotated="0"></instruction>
+			</qFalse>
+		</alternative>
+		<alternative text="&#34;(resto &#62; 0.5) or ((resto = 0.5) and ((e &#62; 0) or ((e = 0) and (ultimo mod 2 = 1))))&#34;" comment="&#34;&#34;" color="ffffff" disabled="0">
+			<qTrue>
+				<instruction text="&#34;n &#60;- n + 1&#34;" comment="&#34;&#34;" color="ffffff" disabled="0" rotated="0"></instruction>
+			</qTrue>
+			<qFalse>
+
+			</qFalse>
+		</alternative>
+		<alternative text="&#34;n = escala&#34;" comment="&#34;&#34;" color="ffffff" disabled="0">
+			<qTrue>
+				<instruction text="&#34;entero &#60;- entero + 1&#34;,&#34;n &#60;- 0&#34;" comment="&#34;&#34;" color="ffffff" disabled="0" rotated="0"></instruction>
+			</qTrue>
+			<qFalse>
+
+			</qFalse>
+		</alternative>
+		<instruction text="&#34;texto &#60;- dígitos de entero&#34;" comment="&#34;&#34;" color="ffffff" disabled="0" rotated="0"></instruction>
+		<alternative text="&#34;x &#60; 0&#34;" comment="&#34;&#34;" color="ffffff" disabled="0">
+			<qTrue>
+				<instruction text="&#34;texto &#60;- '-' + texto&#34;" comment="&#34;&#34;" color="ffffff" disabled="0" rotated="0"></instruction>
+			</qTrue>
+			<qFalse>
+
+			</qFalse>
+		</alternative>
+		<alternative text="&#34;decimales &#62; 0&#34;" comment="&#34;&#34;" color="ffffff" disabled="0">
+			<qTrue>
+				<instruction text="&#34;texto &#60;- texto + '.' + dígitos de n rellenos con ceros a la izquierda hasta 'decimales'&#34;" comment="&#34;&#34;" color="ffffff" disabled="0" rotated="0"></instruction>
+			</qTrue>
+			<qFalse>
+
+			</qFalse>
+		</alternative>
+		<jump text="&#34;devolver texto&#34;" comment="&#34;&#34;" color="ffffff" disabled="0"></jump>
+	</children>
+</root>

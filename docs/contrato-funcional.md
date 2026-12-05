@@ -75,11 +75,10 @@ Decisiones de tipos:
 | `xAnalitica` | `x-analitica` | igual | x(t) cerrada |
 | `resolverCaida` | `resolver-caida` | `Entrada -> Either String Simulacion` | Compone W, beta (dado o buscado) e integración final; error si `beta > beta_hi` o no hay bracket |
 
-Reglas numéricas (idénticas a P1, salvo la fórmula analítica de `x`):
+Reglas numéricas (idénticas a P1):
 
 - `xAnalitica t w beta g = (w/beta) * (t + tau * exp(-beta*g*t/w) - tau)` con `tau = w/(beta*g)`,
-  la forma del enunciado oficial (cumple dx/dt = v). El P1 usa una variante a la que le falta el
-  factor `w/beta` en los dos últimos términos; es solo la columna analítica, no afecta a RK4.
+  la forma del enunciado oficial (cumple dx/dt = v).
 
 - `pasoRk4`: `k1v = h f(v)`, `k1x = h v`, `k2v = h f(v + k1v/2)`, `k2x = h (v + k1v/2)`,
   `k3v = h f(v + k2v/2)`, `k3x = h (v + k2v/2)`, `k4v = h f(v + k3v)`, `k4x = h (v + k3v)`;
