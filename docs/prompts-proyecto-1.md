@@ -13,8 +13,8 @@ de prompts suministrados, ya sea para programar o para corregir el resultado de 
 - Las respuestas del asistente no se incluyen, solo un renglón de **Resultado** por prompt.
 - **Asistentes:** los prompts 1 a 10 son del chat de Cursor de Matias (9 y 10 de noviembre); el
   registro C y el prompt 11 son de Claude Code (Diego). La nota técnica está en
-  [`nota-tecnica-ia-p1.md`](nota-tecnica-ia-p1.md).
-- **Por qué faltan prompts:** el enunciado original del P1 (`docs/enunciado.md`, «Condiciones de
+  [`nota-tecnica/nota-tecnica-ia-p1.md`](nota-tecnica/nota-tecnica-ia-p1.md).
+- **Por qué faltan prompts:** el enunciado original del P1 (`docs/instrucciones/enunciado.md`, «Condiciones de
   elaboración y entrega») no pedía registrar los prompts; el requisito llegó con el enunciado oficial.
   Para entonces dos sesiones ya no tenían registro: la del scaffold (registro A) y la del 9 de noviembre
   (registro B). En esos casos se describe lo que se hizo, a partir del commit, **sin inventar el texto

@@ -33,4 +33,4 @@ Prueba de las tres versiones (desde la raíz del repo): `powershell -ExecutionPo
 
 ## Contrato
 
-Seguir [`docs/algoritmo.md`](../../docs/algoritmo.md) y los diagramas en [`docs/nassi-schneiderman/`](../../docs/nassi-schneiderman/).
+Seguir [`docs/algoritmo.md`](../../docs/algoritmo.md) y los diagramas en [`docs/diagramas/`](../../docs/diagramas/).

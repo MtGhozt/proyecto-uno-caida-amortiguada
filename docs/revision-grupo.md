@@ -7,7 +7,7 @@ Para el equipo: revisar y **confirmar** diseño + las tres implementaciones.
 | Pieza | Ruta | Pregunta |
 |-------|------|----------|
 | Contrato congelado | [`algoritmo.md`](algoritmo.md) | ¿Defaults (`h`, `tol_v`, bisección) y módulos OK? |
-| Borradores NS | [`nassi-schneiderman/`](nassi-schneiderman/) | ¿Cohesión / coupling claros? ¿Falta algún módulo? |
+| Borradores NS | [`diagramas/`](diagramas/) | ¿Cohesión / coupling claros? ¿Falta algún módulo? |
 | C | [`../proyecto1/c/main.c`](../proyecto1/c/main.c) | ¿Sigue el contrato y el NS? |
 | Pascal | [`../proyecto1/pascal/main.pas`](../proyecto1/pascal/main.pas) | ¿Mismo flujo/módulos que C? |
 | Fortran | [`../proyecto1/fortran/main.f90`](../proyecto1/fortran/main.f90) | ¿Mismo flujo/módulos que C? |

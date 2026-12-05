@@ -30,4 +30,4 @@ Igual que C: primero masa del paracaidista, masa de la impedimenta y altura; des
 
 ## Contrato
 
-[`docs/algoritmo.md`](../../docs/algoritmo.md) y [`docs/nassi-schneiderman/`](../../docs/nassi-schneiderman/).
+[`docs/algoritmo.md`](../../docs/algoritmo.md) y [`docs/diagramas/`](../../docs/diagramas/).

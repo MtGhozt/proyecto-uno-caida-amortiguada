@@ -1,6 +1,6 @@
 # Contrato del algoritmo (compartido)
 
-Este documento es la **fuente de verdad** para las tres implementaciones (C, Pascal, Fortran). Los diagramas Nassi-Shneiderman (`docs/nassi-schneiderman/`) reflejan exactamente esta descomposición: **un diagrama por módulo**, y cada programa tiene **un procedimiento/función por diagrama**, con el mismo nombre y los mismos parámetros.
+Este documento es la **fuente de verdad** para las tres implementaciones (C, Pascal, Fortran). Los diagramas Nassi-Shneiderman (`docs/diagramas/`) reflejan exactamente esta descomposición: **un diagrama por módulo**, y cada programa tiene **un procedimiento/función por diagrama**, con el mismo nombre y los mismos parámetros.
 
 ## Entrada (obligatoria)
 
@@ -138,7 +138,7 @@ Valor teórico (velocidad límite \(W/\beta = v_{\mathrm{meta}}\)): \(\beta^* = 
 
 ## Estado
 
-- [x] Diagramas NS por módulo (`docs/nassi-schneiderman/*.md`) + código Structorizer (`docs/nassi-schneiderman/structorizer/*.nsd`)
+- [x] Diagramas NS por módulo (`docs/diagramas/*.md`) + código Structorizer (`docs/diagramas/structorizer/*.nsd`)
 - [x] Parámetros congelados (con `beta_hi` derivado de la estabilidad de RK4)
 - [x] Implementaciones C, Pascal y Fortran alineadas a este contrato
 - [x] Validación cruzada compilando las tres versiones (mismos inputs → mismas salidas): `tests/proyecto1.ps1` (16 casos, texto completo)

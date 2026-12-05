@@ -21,10 +21,10 @@ marcados **pendiente**.
 
 - **Diseño de los diagramas Nassi-Shneiderman:** lo hicieron los integrantes del grupo, Diego,
   Matias, Andres y Mathias. Los asistentes ayudaron a escribirlos: los borradores en texto
-  (`docs/nassi-schneiderman/ns-*.md`) se generaron con Cursor y su versión en código de Structorizer
+  (`docs/diagramas/ns-*.md`) se generaron con Cursor y su versión en código de Structorizer
   (`structorizer/*.nsd`) con Claude Code, y el grupo los revisó y corrigió.
 - **El equipo** definió los requisitos, el reparto de trabajo, los criterios de revisión
-  ([`planes/p1-criterios-de-revision.md`](planes/p1-criterios-de-revision.md), escrito por Diego) y
+  ([`planes/p1-criterios-de-revision.md`](../planes/p1-criterios-de-revision.md), escrito por Diego) y
   revisó los resultados.
 - **Cursor** (Matias) armó el scaffold del repositorio (enunciado en Markdown, documentos y
   esqueletos), congeló el contrato (`docs/algoritmo.md`), escribió la versión en C como referencia y
@@ -124,7 +124,8 @@ publicados en `claude.com/pricing` (consultado el 5 de diciembre de 2026), sin i
 
 ## Secuencia de prompts
 
-Ver [`prompts-proyecto-1.md`](prompts-proyecto-1.md). El enunciado original del Proyecto 1
-(`docs/enunciado.md`, sección «Condiciones de elaboración y entrega») no pedía registrar los prompts ni
-escribir esta nota; el requisito llegó con el enunciado oficial (`docs/Proyectos_Proyecto_2026-2-1.pdf`).
+Ver [`prompts-proyecto-1.md`](../prompts-proyecto-1.md). El enunciado original del Proyecto 1
+(`docs/instrucciones/enunciado.md`, sección «Condiciones de elaboración y entrega») no pedía registrar
+los prompts ni escribir esta nota; el requisito llegó con el enunciado oficial
+(`docs/instrucciones/Proyectos_Proyecto_2026-2-1.pdf`).
 Por eso dos de los registros del P1 no tienen el texto original y se describen sin inventarlo.

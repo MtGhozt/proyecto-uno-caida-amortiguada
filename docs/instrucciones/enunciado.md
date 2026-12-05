@@ -4,7 +4,7 @@
 **Periodo:** Segundo semestre de 2026  
 **Grupo:** 2  
 
-Documento original: [`original/Proyecto_2026-2-1.docx`](original/Proyecto_2026-2-1.docx)
+Versión en Markdown del documento original en Word (`Proyecto_2026-2-1.docx`), que ya no se incluye en el repositorio. El enunciado oficial de ambos proyectos es [`Proyectos_Proyecto_2026-2-1.pdf`](Proyectos_Proyecto_2026-2-1.pdf).
 
 ---
 

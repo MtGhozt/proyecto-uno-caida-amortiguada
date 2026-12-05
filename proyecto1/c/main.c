@@ -7,7 +7,7 @@
  * suelo (x >= altura). En modo 2 busca por biseccion el valor de beta que
  * produce una velocidad de aterrizaje de ~8 km/h.
  *
- * Diseno: docs/algoritmo.md y docs/nassi-schneiderman/ (un diagrama por
+ * Diseno: docs/algoritmo.md y docs/diagramas/ (un diagrama por
  * funcion; los nombres y parametros coinciden con los diagramas).
  * Programacion estructurada: cada funcion tiene una sola entrada y una sola
  * salida; los modulos se comunican solo por parametros (sin globales

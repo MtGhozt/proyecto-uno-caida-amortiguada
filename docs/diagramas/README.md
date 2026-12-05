@@ -27,7 +27,7 @@ Cada módulo está en dos formatos con **el mismo contenido**:
 
 ## Autoría
 
-El diseño de los diagramas lo hicieron los integrantes del grupo: Diego, Matias, Andres y Mathias. Los asistentes de programación ayudaron a escribirlos (los `ns-*.md` con Cursor y los `.nsd` de Structorizer con Claude Code) y el grupo los revisó; detalle en [`../nota-tecnica-ia-p1.md`](../nota-tecnica-ia-p1.md).
+El diseño de los diagramas lo hicieron los integrantes del grupo: Diego, Matias, Andres y Mathias. Los asistentes de programación ayudaron a escribirlos (los `ns-*.md` con Cursor y los `.nsd` de Structorizer con Claude Code) y el grupo los revisó; detalle en [`../nota-tecnica/nota-tecnica-ia-p1.md`](../nota-tecnica/nota-tecnica-ia-p1.md).
 
 ## Convenciones
 

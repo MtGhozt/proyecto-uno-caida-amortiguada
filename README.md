@@ -5,7 +5,7 @@ Repositorio de los **Proyectos programados 1 y 2** (IC4700 Lenguajes de Programa
 - **Proyecto 1** (paradigma imperativo, programación estructurada): **C**, **Pascal** y **Fortran**.
 - **Proyecto 2** (paradigma funcional): **Haskell** y **Scheme** (Racket). Ver [Proyecto 2](#proyecto-2-paradigma-funcional).
 
-Enunciado oficial de ambos: [`docs/Proyectos_Proyecto_2026-2-1.pdf`](docs/Proyectos_Proyecto_2026-2-1.pdf).
+Enunciado oficial de ambos: [`docs/instrucciones/Proyectos_Proyecto_2026-2-1.pdf`](docs/instrucciones/Proyectos_Proyecto_2026-2-1.pdf).
 
 Equipo de **4 personas**. Repo privado: [MtGhozt/proyecto-uno-caida-amortiguada](https://github.com/MtGhozt/proyecto-uno-caida-amortiguada).
 
@@ -19,25 +19,32 @@ Un paracaidista cae desde el reposo con resistencia del aire \(R = \beta v\). Ha
 4. Hallar experimentalmente \(\beta\) para: altura **1500 m**, masas **80 kg + 50 kg**, velocidad al suelo ≈ **8 km/h**.
 5. Entregar diagramas **Nassi-Shneiderman** (plantilla única) con buen coupling y cohesión.
 
-Enunciado completo en Markdown: [`docs/enunciado.md`](docs/enunciado.md).
+Enunciado del Proyecto 1 en Markdown: [`docs/instrucciones/enunciado.md`](docs/instrucciones/enunciado.md).
 
 ## Estructura
 
 ```
 docs/
-  enunciado.md              # enunciado en Markdown
+  instrucciones/            # enunciado oficial (PDF), enunciado del P1 en Markdown y sus figuras
+  diagramas/                # diagramas NS: ns-*.md y structorizer/*.nsd
+  nota-tecnica/             # notas técnicas de IA del P1 y del P2
+  planes/                   # planes y criterios de revisión ejecutados (textuales)
+  harness/                  # gate, tolerancias y lecciones (P2)
+  algoritmo.md              # contrato del P1 (fuente de verdad)
   modelo-matematico.md      # EDO, analítica, RK4, unidades
-  algoritmo.md              # contrato compartido (fuente de verdad)
-  nassi-schneiderman/       # diagramas NS
-  assets/                   # figuras del enunciado
-  original/                 # .docx original
-src/
+  contrato-funcional.md     # contrato del P2
+  funcion-matematica.md     # función matemática del P2
+  prompts-proyecto-1.md     # secuencia de prompts del P1
+  prompt-proyecto-2.md      # secuencia de prompts del P2
+proyecto1/
   c/                        # P1: implementación C
   pascal/                   # P1: implementación Pascal
   fortran/                  # P1: implementación Fortran
+proyecto2/
   haskell/                  # P2: implementación Haskell (funcional)
   scheme/                   # P2: implementación Racket (funcional)
 tests/
+  proyecto1.ps1             # P1: C, Pascal y Fortran con la misma entrada (16 casos)
   scheme/                   # P2: tests rackunit (A, B, C, E, F y presentación)
   paridad.ps1               # P2: Test D, Haskell contra Racket
 AGENTS.md                   # P2: reglas, gate y bucle TDD
@@ -47,7 +54,7 @@ README.md
 
 ## Cómo empezar (equipo)
 
-1. Leer [`docs/enunciado.md`](docs/enunciado.md) y [`docs/modelo-matematico.md`](docs/modelo-matematico.md).
+1. Leer [`docs/instrucciones/enunciado.md`](docs/instrucciones/enunciado.md) y [`docs/modelo-matematico.md`](docs/modelo-matematico.md).
 2. Revisar y confirmar el paquete: [`docs/revision-grupo.md`](docs/revision-grupo.md) (contrato + NS + C/Pascal/Fortran).
 3. Validar las tres versiones con la misma entrada y contra la solución analítica.
 4. Exportar diagramas NS a PNG/SVG para la entrega.
@@ -141,7 +148,7 @@ git no muestra el orden: el trabajo se subió en pocos commits.
 
 - [`docs/contrato-funcional.md`](docs/contrato-funcional.md): tipos, firmas y reglas.
 - [`docs/funcion-matematica.md`](docs/funcion-matematica.md): la función matemática, en notación de libro.
-- [`docs/nota-tecnica-ia.md`](docs/nota-tecnica-ia.md): asistente de IA usado, tokens y costo en colones.
+- [`docs/nota-tecnica/nota-tecnica-ia.md`](docs/nota-tecnica/nota-tecnica-ia.md): asistente de IA usado, tokens y costo en colones.
 - [`docs/prompt-proyecto-2.md`](docs/prompt-proyecto-2.md): secuencia de prompts del Proyecto 2.
 - [`docs/prompts-proyecto-1.md`](docs/prompts-proyecto-1.md): secuencia de prompts del Proyecto 1.
 - [`docs/harness/`](docs/harness/): gate, tolerancias y lecciones aprendidas.
@@ -152,11 +159,11 @@ git no muestra el orden: el trabajo se subió en pocos commits.
 
 ## Documentación clave
 
-- [`docs/enunciado.md`](docs/enunciado.md)
+- [`docs/instrucciones/enunciado.md`](docs/instrucciones/enunciado.md)
 - [`docs/modelo-matematico.md`](docs/modelo-matematico.md)
 - [`docs/algoritmo.md`](docs/algoritmo.md)
-- [`docs/nassi-schneiderman/`](docs/nassi-schneiderman/): diagramas NS, diseñados por los miembros del equipo.
-- [`docs/nota-tecnica-ia-p1.md`](docs/nota-tecnica-ia-p1.md): asistentes de IA del P1 (Cursor y Claude Code), tokens y costo en colones
+- [`docs/diagramas/`](docs/diagramas/): diagramas NS, diseñados por los miembros del equipo.
+- [`docs/nota-tecnica/nota-tecnica-ia-p1.md`](docs/nota-tecnica/nota-tecnica-ia-p1.md): asistentes de IA del P1 (Cursor y Claude Code), tokens y costo en colones
 - [`docs/prompts-proyecto-1.md`](docs/prompts-proyecto-1.md): secuencia de prompts del P1
 - [`docs/contrato-funcional.md`](docs/contrato-funcional.md) (P2)
 - [`CONTRIBUTING.md`](CONTRIBUTING.md)
