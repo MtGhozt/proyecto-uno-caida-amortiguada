@@ -1,5 +1,4 @@
 <!--
-Copia textual del documento `CriteriosDeRevision/CriteriosDeRevision.md` (fuera del repositorio,
 última modificación: 10 nov 2026, 01:08), escrito por Diego. Es la instrucción que recibió Claude Code
 en el registro C de `docs/prompts-proyecto-1.md`: el prompt pedía verificar el proyecto «utilizando las
 indicaciones en el documento». Las rutas `../proyecto-uno-caida-amortiguada/` son relativas a la carpeta
