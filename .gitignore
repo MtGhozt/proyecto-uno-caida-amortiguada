@@ -10,14 +10,32 @@
 caida
 main
 *.ppu
+*.lib
+*.exp
+*.pdb
+*.ilk
+
+# Fortran (gfortran): modulos y submodulos
+*.smod
 
 # Pascal / Free Pascal
 *.compiled
+*.or
+link*.res
+ppas.bat
+ppas.sh
 
 # Haskell (GHC) y Racket (Proyecto 2)
 *.hi
 *.dyn_hi
 *.dyn_o
+*.p_hi
+*.p_o
+*.prof
+*.hp
+.ghc.environment.*
+dist-newstyle/
+.stack-work/
 test-caida
 compiled/
 

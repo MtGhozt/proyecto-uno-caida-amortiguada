@@ -1,9 +1,7 @@
 # Test D: paridad Haskell <-> Racket (Proyecto 2).
-# Compila el programa Haskell (en una carpeta temporal), ejecuta los dos programas con la
-# misma entrada y compara la salida COMPLETA (texto) y el codigo de salida. Solo se
-# normalizan los fines de linea (Haskell escribe CRLF en Windows y Racket LF) y el nombre
-# del lenguaje de la primera linea. Incluye un empate exacto de redondeo (80.125 kg con
-# %.2f): ambos deben dar 80.12, como printf de C.
+# Compila el programa Haskell (en una carpeta temporal), ejecuta los dos programas con la misma entrada y compara la salida COMPLETA (texto) y el codigo de salida. 
+#Solo se normalizan los fines de linea (Haskell escribe CRLF en Windows y Racket LF) y el nombre del lenguaje de la primera linea. 
+# Incluye un empate exacto de redondeo (80.125 kg con%.2f): ambos deben dar 80.12, como printf de C.
 # Uso (desde la raiz del repo):
 #   powershell -ExecutionPolicy Bypass -File tests/paridad.ps1
 # Solo ASCII: Windows PowerShell 5.1 lee los .ps1 sin BOM como ANSI.
