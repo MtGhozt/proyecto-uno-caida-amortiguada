@@ -14,7 +14,7 @@ marcados **pendiente**.
 | Producto | Cursor (agente de código integrado al editor) | Claude Code (asistente de Anthropic; aplicación de escritorio) |
 | Modelo | Auto (selección automática de Cursor); modos Plan y Agent | Claude Opus 5.5 (`claude-opus-5-5`), según los registros locales |
 | Condición de uso | Suscripción: plan Cursor Premium, US$30 al mes (ver la nota del P2) | Suscripción: plan Claude Pro (así figura en la aplicación el 4 de diciembre de 2026) |
-| Precio del plan en colones | ₡13 321.50 (US$30 × 444.05) | **pendiente** (precio que paga Diego) |
+| Precio del plan en colones | ₡13 321.50 (US$30 × 444.05) | ₡8 881.00 (US$20 al mes, facturación mensual) o ₡7 548.85 (US$17 al mes, facturación anual), sin impuestos|
 | Cuándo | 7 de noviembre (scaffold) y 9 a 10 de noviembre (diseño y las tres versiones) | 9 y 10 de noviembre (revisión, Structorizer, comentarios) y 4 de diciembre (verificación y correcciones) |
 
 ## Qué hizo el equipo y qué hicieron los asistentes
@@ -57,7 +57,7 @@ días 7, 9 y 10 de noviembre de 2026 y se separan las peticiones de los chats de
 único costo conocido es el del plan (₡13 321.50 al mes), compartido con el P2 y con otros proyectos de
 la misma cuenta.
 
-### Claude Code (Diego)
+### Claude Code (Diego, Mathias y Andrés)
 
 Fuente: los registros locales de Claude Code de la computadora de Diego (un archivo por sesión en
 `.claude/projects/`). Cada respuesta del modelo trae su consumo de tokens; se cuenta una sola vez aunque
@@ -83,19 +83,38 @@ caché de 1 hora 8, lectura de caché 0.20, salida 20), al tipo de cambio de 444
 | Salida | 1.5793 | 701.27 | 4.0839 | 1,813.46 |
 | **Total** | **3.7960** | **₡1,685.61** | **17.2730** | **₡7,670.10** |
 
-### Cómo leer estas cifras
+### Costo de Claude Code atribuido al P1
 
-- **Costo real:** lo que el enunciado llama «el costo que representó» es la suscripción, no el precio
-  de lista. Con Claude Pro el uso está incluido en el plan; las cifras de arriba son lo que costaría el
-  mismo consumo pagado por tokens, una referencia y no un cargo. El precio del plan de Diego y su
-  prorrateo al proyecto están **pendiente**.
+**Costo de Claude Code atribuido al P1: ₡304.34** con facturación mensual (₡258.69 con facturación
+anual). A precio de lista de la API, el mismo consumo valdría ₡9,524.27.
+
+| Sesión | Origen | Fracción del límite semanal | Suscripción, mensual (US$20) | Suscripción, anual (US$17) | Precio de lista |
+|---|---|---|---|---|---|
+| 9 nov (`d9a45ff`) | estimado | ≈ 0.26 % | ₡5.39 | ₡4.58 | ₡168.56 |
+| 10 nov (`679ea5c`) | medido (tokens) | ≈ 2.6 % | ₡53.86 | ₡45.78 | ₡1,685.61 |
+| 4–5 dic (correcciones finales) | medido | 12 % | ₡245.09 | ₡208.33 | ₡7,670.10 |
+| **Total** | | | **₡304.34** | **₡258.69** | **₡9,524.27** |
+
+Método: el costo de la suscripción se reparte según el uso del límite semanal del plan Pro, con la
+fórmula precio mensual × (7 / 30.4375 días) × fracción de la semana × 444.05. Precios del plan
+publicados en `claude.com/pricing` (consultado el 5 de diciembre de 2026), sin impuestos.
+
+- **4–5 dic:** la aplicación de Claude Code marcaba, el 5 de diciembre a las 05:55 UTC, el 12 % del límite semanal usado en la semana del 2 al 9 de diciembre. Ese porcentaje incluye también otros proyectos de la cuenta en esa semana, así que la cifra es una cota alta.
+- **10 nov:** de esa semana no queda el porcentaje del plan; se calcula en proporción a su costo por tokens medido (3.7960 / 17.2730 × 12 %).
+- **9 nov:** Se estima como una décima parte de la sesión del 10 de noviembre, porque produjo un solo documento de 11 líneas (`docs/ProgramacionEstructurada.md`) frente a la revisión completa, los diagramas de Structorizer y los comentarios del 10 de noviembre.
+
+### Notas
+
+- **Costo real y precio de lista:** lo que el enunciado llama «el costo que representó» es la
+  suscripción. Con Claude Pro el uso está incluido en el plan; el precio de lista de las tablas de
+  tokens es lo que costaría el mismo consumo pagado por tokens, y se da como referencia.
 - **Alcance de la conversación del 4–5 dic:** incluye trabajo de los dos proyectos (la revisión de P1 y
   P2, el arreglo de `tests/paridad.ps1` del P2 y las correcciones del P1). No se puede separar por
   proyecto con precisión, así que se declara completa aquí. Corta a las 05:26 UTC del 5 de diciembre;
   lo posterior no está incluido.
 - **Sesión del 9 de noviembre:** según el grupo, el commit `d9a45ff` también se hizo con Claude Code,
-  pero en esa computadora no hay ningún registro de Claude Code anterior al 10 de noviembre. Su consumo
-  no se puede reconstruir.
+  pero en esa computadora no hay ningún registro de Claude Code anterior al 10 de noviembre. Por eso
+  su fila es estimada y no tiene desglose de tokens.
 - **Precios:** tabla de modelos de la referencia oficial de la API de Claude (copia del 3 de noviembre
   de 2026, consultada el 4 de diciembre). La escritura de caché se cobra a 2 veces la entrada por ser de
   1 hora; los registros no muestran escrituras de 5 minutos.

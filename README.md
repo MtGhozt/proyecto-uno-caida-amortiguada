@@ -28,7 +28,6 @@ docs/
   enunciado.md              # enunciado en Markdown
   modelo-matematico.md      # EDO, analítica, RK4, unidades
   algoritmo.md              # contrato compartido (fuente de verdad)
-  equipo.md                 # Persona 1–4
   nassi-schneiderman/       # diagramas NS
   assets/                   # figuras del enunciado
   original/                 # .docx original
@@ -49,19 +48,9 @@ README.md
 ## Cómo empezar (equipo)
 
 1. Leer [`docs/enunciado.md`](docs/enunciado.md) y [`docs/modelo-matematico.md`](docs/modelo-matematico.md).
-2. Asignar nombres en [`docs/equipo.md`](docs/equipo.md).
-3. Revisar y confirmar el paquete: [`docs/revision-grupo.md`](docs/revision-grupo.md) (contrato + NS + C/Pascal/Fortran).
-4. Validar las tres versiones con la misma entrada y contra la solución analítica.
-5. Exportar diagramas NS a PNG/SVG para la entrega.
-
-## Roles sugeridos (Persona 1–4)
-
-| Persona | Enfoque |
-|---------|---------|
-| 1 | Diagramas NS + contrato |
-| 2 | C + verificación analítica |
-| 3 | Pascal |
-| 4 | Fortran + búsqueda de \(\beta\) |
+2. Revisar y confirmar el paquete: [`docs/revision-grupo.md`](docs/revision-grupo.md) (contrato + NS + C/Pascal/Fortran).
+3. Validar las tres versiones con la misma entrada y contra la solución analítica.
+4. Exportar diagramas NS a PNG/SVG para la entrega.
 
 ## Compilación del Proyecto 1
 
@@ -170,5 +159,4 @@ git no muestra el orden: el trabajo se subió en pocos commits.
 - [`docs/nota-tecnica-ia-p1.md`](docs/nota-tecnica-ia-p1.md): asistentes de IA del P1 (Cursor y Claude Code), tokens y costo en colones
 - [`docs/prompts-proyecto-1.md`](docs/prompts-proyecto-1.md): secuencia de prompts del P1
 - [`docs/contrato-funcional.md`](docs/contrato-funcional.md) (P2)
-- [`docs/equipo.md`](docs/equipo.md)
 - [`CONTRIBUTING.md`](CONTRIBUTING.md)

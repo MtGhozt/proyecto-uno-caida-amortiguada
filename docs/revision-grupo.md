@@ -66,4 +66,3 @@ Responder explícitamente:
 ## Fuera de esta revisión
 
 - PNG/SVG finales de NS (los `.md` son el borrador revisable).
-- Asignación definitiva de nombres en [`equipo.md`](equipo.md).
