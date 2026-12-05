@@ -107,8 +107,9 @@ lectura sin el contexto del chat que escribió el código.
 
 ## Alcance de esta nota
 
-Cubre el Proyecto 2. El enunciado del Proyecto 1 exige una nota técnica igual; el Proyecto 1 no
-tiene una, y debe escribirla quien lo programó con el consumo de su propio asistente.
+Cubre el Proyecto 2. La nota del Proyecto 1 está en [`nota-tecnica-ia-p1.md`](nota-tecnica-ia-p1.md);
+allí se declara también Claude Code, el segundo asistente, que se usó el 4 de diciembre para verificar
+los dos proyectos.
 
 ## Secuencia de prompts
 

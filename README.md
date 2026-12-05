@@ -166,6 +166,9 @@ git no muestra el orden: el trabajo se subió en pocos commits.
 - [`docs/enunciado.md`](docs/enunciado.md)
 - [`docs/modelo-matematico.md`](docs/modelo-matematico.md)
 - [`docs/algoritmo.md`](docs/algoritmo.md)
+- [`docs/nassi-schneiderman/`](docs/nassi-schneiderman/): diagramas NS, diseñados por los miembros del equipo.
+- [`docs/nota-tecnica-ia-p1.md`](docs/nota-tecnica-ia-p1.md): asistentes de IA del P1 (Cursor y Claude Code), tokens y costo en colones
+- [`docs/prompts-proyecto-1.md`](docs/prompts-proyecto-1.md): secuencia de prompts del P1
 - [`docs/contrato-funcional.md`](docs/contrato-funcional.md) (P2)
 - [`docs/equipo.md`](docs/equipo.md)
 - [`CONTRIBUTING.md`](CONTRIBUTING.md)

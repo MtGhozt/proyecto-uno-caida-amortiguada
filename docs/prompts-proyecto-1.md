@@ -5,17 +5,24 @@ de prompts suministrados, ya sea para programar o para corregir el resultado de 
 
 ## Cómo se armó este archivo
 
-- Los prompts están **textuales**, copiados del registro del chat con el asistente, sin corregir
-  ortografía ni muletillas. Gran parte se dictó por voz, por eso suenan hablados.
+- Los prompts están **textuales**, copiados de los registros de los chats con los asistentes, sin
+  corregir ortografía ni muletillas. Gran parte se dictó por voz, por eso suenan hablados.
 - Fechas y horas en UTC-6 (Costa Rica).
 - Los mensajes marcados **automático** no los escribió el autor: los genera el editor (botón
   «Build» de un plan, o aviso de que terminó una tarea).
 - Las respuestas del asistente no se incluyen, solo un renglón de **Resultado** por prompt.
-- **Alcance:** solo el chat del 9 al 10 de noviembre que se conserva. El chat donde se creó el plan
-  inicial del P1 y cualquier otro chat que no esté en el registro local no se pudieron recuperar. Si
-  alguien del grupo conserva más prompts (con este u otro asistente), debe agregarlos aquí.
-- **Pendiente del grupo:** los prompts con los que se armó el scaffold inicial (commit `e5b23e2`) y
-  los de DiegoBS07 (commits `d9a45ff` y `679ea5c`) no están en el registro local. Los aporta el grupo.
+- **Asistentes:** los prompts 1 a 10 son del chat de Cursor de Matias (9 y 10 de noviembre); el
+  registro C y el prompt 11 son de Claude Code (Diego). La nota técnica está en
+  [`nota-tecnica-ia-p1.md`](nota-tecnica-ia-p1.md).
+- **Por qué faltan prompts:** el enunciado original del P1 (`docs/enunciado.md`, «Condiciones de
+  elaboración y entrega») no pedía registrar los prompts; el requisito llegó con el enunciado oficial.
+  Para entonces dos sesiones ya no tenían registro: la del scaffold (registro A) y la del 9 de noviembre
+  (registro B). En esos casos se describe lo que se hizo, a partir del commit, **sin inventar el texto
+  del prompt**. La sesión del 10 de noviembre (registro C) sí se recuperó del registro local de Claude
+  Code.
+- **Registros A, B y C:** se agregaron después de numerar los prompts 1 a 11; se usan letras para no
+  cambiar los números que ya se citan en otros documentos. Van en su lugar cronológico.
+- Si alguien del grupo conserva más prompts (con este u otro asistente), debe agregarlos aquí.
 - Los prompts del 17 de noviembre, donde se pidió el prompt grande del Proyecto 2, están en
   [`prompt-proyecto-2.md`](prompt-proyecto-2.md) (prompts 1 y 2).
 
@@ -23,6 +30,8 @@ de prompts suministrados, ya sea para programar o para corregir el resultado de 
 
 | # | Fecha | Tipo | Resumen |
 |---|---|---|---|
+| A | 7 nov | programar | Scaffold del repositorio con Cursor (Matias); **prompt no conservado** |
+| B | 9 nov, antes de las 10:30 | documentar | Conceptos de programación estructurada con Claude Code (Diego); **prompt no conservado** |
 | 1 | 9 nov, 19:32 | programar | Revisar el plan y avanzar |
 | 2 | 9 nov, 19:35 | corregir | «No» |
 | 3 | 9 nov, 19:35 | programar | Planear primero qué hacer |
@@ -32,8 +41,33 @@ de prompts suministrados, ya sea para programar o para corregir el resultado de 
 | 7 | 9 nov, 21:15 | decisión | Diseño y C completo |
 | 8 | 9 nov, 21:16 | programar | Ejecutar el plan: diseño NS y C completo como referencia |
 | 9 | 9 nov, 21:23 | programar | Hacer los otros dos lenguajes y subir todo para que el equipo revise |
+| C | 10 nov, 01:25 | revisar | Verificar el proyecto con los criterios de revisión del grupo (Claude Code, Diego) |
 | 10 | 10 nov, 19:20 | operar | Traer los cambios (pull) |
 | 11 | 4 dic | corregir | Corregir los seis errores confirmados del P1 (Claude Code) |
+
+## Registro A — 7 nov 2026 — programar (Cursor, Matias) — prompt no conservado
+
+**El texto del prompt no se conserva.** El chat de Cursor donde se armó el scaffold no está en el
+registro local, y en ese momento el enunciado del P1 no pedía guardar los prompts. Lo que sigue
+describe el resultado a partir del commit; no es el prompt.
+
+- Commit: `e5b23e2` (7 nov 2026, 18:34), autor Matias, con Cursor como coautor en el mensaje del commit.
+- Qué se pidió, en términos generales (reconstruido a partir del resultado, no textual): preparar el
+  repositorio del proyecto para el equipo a partir del enunciado en Word.
+- Resultado: el enunciado pasado a Markdown (`docs/enunciado.md`) con sus figuras, `README.md`,
+  `CONTRIBUTING.md`, `docs/equipo.md`, una primera versión de `docs/algoritmo.md` y de
+  `docs/modelo-matematico.md`, el índice de los diagramas NS y esqueletos vacíos de C, Pascal y Fortran.
+
+## Registro B — 9 nov 2026 — documentar (Claude Code, Diego) — prompt no conservado
+
+**El texto del prompt no se conserva.** Según el grupo, Diego usó Claude Code, pero en su computadora no
+hay ningún registro de Claude Code anterior al 10 de noviembre. Lo que sigue describe el resultado a
+partir del commit; no es el prompt.
+
+- Commit: `d9a45ff` (9 nov 2026, 10:30), autor DiegoBS07.
+- Qué se pidió, en términos generales (reconstruido a partir del resultado, no textual): resumir los
+  conceptos de programación estructurada vistos en el curso, para usarlos como referencia del diseño.
+- Resultado: `docs/ProgramacionEstructurada.md` (modularidad, coupling y binding).
 
 ## Prompt 1 — 9 nov 2026, 19:32 — programar
 
@@ -111,6 +145,22 @@ hazle a los 2 mas y pusheamos todo para que el equipo revise y confirme todo
 ~~~
 
 Resultado: versiones en Pascal y Fortran alineadas con C, commit `2e309ac` y push a `main`.
+
+## Registro C — 10 nov 2026, 01:25 — revisar (Claude Code, Diego)
+
+Recuperado del registro local de Claude Code de Diego (sesión del 10 de noviembre, de 01:17 a 01:43).
+Antes hubo un `/effort` que se canceló; no es un prompt.
+
+~~~text
+Quiero que verifiques el proyecto presente en la ubicacion ".\proyecto-uno-caida-amortiguada" utilizando las indicaciones en el documento: ".\CriteriosDeRevision\CriteriosDeRevision.md", contiene los datos para la revision del proyecto y su completacion.
+~~~
+
+El documento que cita el prompt, con las instrucciones detalladas (escrito por Diego), está copiado
+textual en [`planes/p1-criterios-de-revision.md`](planes/p1-criterios-de-revision.md).
+
+Resultado: revisión del diseño contra el enunciado y los criterios, diagramas en Markdown ajustados,
+código de Structorizer para cada módulo y los tres programas comentados (funcionalidad, entradas y
+salidas). Commit `679ea5c` (10 nov 2026, 01:49). Consumo en la nota técnica.
 
 ## Prompt 10 — 10 nov 2026, 19:20 — operar
 

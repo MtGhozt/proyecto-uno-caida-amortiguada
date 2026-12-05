@@ -1,6 +1,8 @@
 # Equipo (4 personas)
 
-Asignen nombres cuando los tengan. Los roles son una propuesta para no pisarse en el trabajo.
+Integrantes: **Diego, Matias, Andres y Mathias**. Los cuatro diseñaron los diagramas Nassi-Shneiderman.
+
+Los roles de la tabla son una propuesta para no pisarse en el trabajo; falta asignar quién es cada persona.
 
 | ID | Nombre | Rol propuesto | Responsabilidad |
 |----|--------|---------------|-----------------|
