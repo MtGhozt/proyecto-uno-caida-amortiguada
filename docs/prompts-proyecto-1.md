@@ -44,6 +44,7 @@ de prompts suministrados, ya sea para programar o para corregir el resultado de 
 | C | 10 nov, 01:25 | revisar | Verificar el proyecto con los criterios de revisión del grupo (Claude Code, Diego) |
 | 10 | 10 nov, 19:20 | operar | Traer los cambios (pull) |
 | 11 | 4 dic | corregir | Corregir los seis errores confirmados del P1 (Claude Code) |
+| 12 | 5 dic | documentar | Preparar las fórmulas matemáticas de `algoritmo.md` para renderizarse en GitHub |
 
 ## Registro A — 7 nov 2026 — programar (Cursor, Matias) — prompt no conservado
 
@@ -271,3 +272,11 @@ altura, modo, beta; `formatear_real` como política de redondeo común (valor bi
 al par, cero inicial) y Fortran 2018 por `stop 1, quiet=.true.`. Diagramas NS (`.md` y `.nsd`),
 `algoritmo.md` y `modelo-matematico.md` actualizados. Nueva prueba `tests/proyecto1.ps1`: 16/16
 casos, texto idéntico en los tres. Sin commits.
+
+## Prompt 12 — 5 dic 2026 — documentar
+
+~~~text
+[algoritmo.md](file:///c%3A/Users/corde/OneDrive/Documentos/TEC/IV%20Semestre/Lenguajes%20de%20Programaci%C3%B3n/Proyecto/proyecto-uno-caida-amortiguada/docs/algoritmo.md) Analiza el documento [algoritmo.md](file:///c%3A/Users/corde/OneDrive/Documentos/TEC/IV%20Semestre/Lenguajes%20de%20Programaci%C3%B3n/Proyecto/proyecto-uno-caida-amortiguada/docs/algoritmo.md) y las partes que corresponden a formulas matematicas deben estar con $$, u algun otro metodo para que pueda ser reconocido, por ejemplo en github no se muestra la formula matematica, solo algunos visualizadores lo muestran, entonces debe quedar para todos.
+~~~
+
+Resultado: los delimitadores matemáticos se ajustaron a los compatibles con GitHub.
