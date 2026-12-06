@@ -1,6 +1,6 @@
 # NS — `main (programa principal)`
 
-Orquesta el flujo según el modo. No conoce la fórmula de \(f\) ni el esquema RK4; sólo llama módulos. Ningún resultado inválido se muestra como éxito: un \(\beta\) mayor que `beta_hi` (modo 1) o una búsqueda sin bracket (modo 2) terminan con código 1 y un mensaje en la salida de errores.
+Orquesta el flujo según el modo. No conoce la fórmula de $f$ ni el esquema RK4; sólo llama módulos. Ningún resultado inválido se muestra como éxito: un $\beta$ mayor que `beta_hi` (modo 1) o una búsqueda sin bracket (modo 2) terminan con código 1 y un mensaje en la salida de errores.
 
 | | |
 |---|---|

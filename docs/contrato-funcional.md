@@ -32,19 +32,19 @@ que describen los programas está en `funcion-matematica.md`.
 | `vMeta` | `v-meta` | `20/9` | m/s (8 km/h) |
 | `tolV` | `tol-v` | `0.05` | m/s |
 | `betaLo` | `beta-lo` | `1.0` | N·s/m |
-| `zEstable` | `z-estable` | `2.0` | `beta_hi = zEstable * W / (g * h)` |
+| `zEstable` | `z-estable` | `2.0` | $\beta_{hi} = z_{\mathrm{Estable}} \cdot W / (g \cdot h)$ |
 | `maxIterBeta` | `max-iter-beta` | `60` | |
 | `imprimirCada` | `imprimir-cada` | `50` | |
 | `maxPasos` | `max-pasos` | `200000` | |
 | `kmhPorMs` | `kmh-por-ms` | `3.6` | conversión m/s a km/h |
 
-`beta_hi` **no** es constante: `betaHi w g h = zEstable * w / (g * h)` (2600.0 para W = 1275.3).
+$\beta_{hi}$ **no** es constante: `betaHi w g h` implementa $\beta_{hi} = z_{\mathrm{Estable}} \cdot W / (g \cdot h)$ (2600.0 para $W = 1275.3$).
 
 ## Tipos
 
 | Tipo | Campos |
 |---|---|
-| `Modo` | `Simular beta` (con `0 < beta <= beta_hi`) o `BuscarBeta`. Haskell: `data Modo`. Racket: `(simular beta)` o el símbolo `'buscar`. |
+| `Modo` | `Simular beta` (con $0 < \beta \le \beta_{hi}$) o `BuscarBeta`. Haskell: `data Modo`. Racket: `(simular beta)` o el símbolo `'buscar`. |
 | `Entrada` | `masaParacaidista`, `masaImpedimenta`, `altura`, `modo` |
 | `Fila` | `t`, `v`, `x` |
 | `ResultadoCaida` | `aterrizo`, `tSuelo`, `vSuelo`, `xSuelo`, `pasos`, `filas` (lista) |
@@ -59,39 +59,41 @@ Decisiones de tipos:
   evaluó": sin bracket no hay beta.
 - `ResultadoCaida` conserva el `Bool` `aterrizo`. En los dos casos `tSuelo`, `vSuelo` y `xSuelo`
   son el último estado calculado y tienen sentido; `aterrizo` es `True` solo si se llegó a
-  `x = H` con `v >= 0`. Una caída que diverge (beta inestable) o que agota `maxPasos` no aterriza.
+  $x = H$ con $v \ge 0$. Una caída que diverge (beta inestable) o que agota `maxPasos` no aterriza.
 
 ## Funciones del núcleo (puras)
 
 | Haskell | Racket | Firma (Haskell) | Responsabilidad |
 |---|---|---|---|
-| `pesoTotal` | `peso-total` | `Double -> Double -> Double -> Double` (`mp mi g`) | W = (mp + mi)·g |
-| `fVelocidad` | `f-velocidad` | `Double -> Double -> Double -> Double -> Double` (`v g beta w`) | dv/dt = g − (beta·g/W)·v |
+| `pesoTotal` | `peso-total` | `Double -> Double -> Double -> Double` (`mp mi g`) | $W = (m_p + m_i)\cdot g$ |
+| `fVelocidad` | `f-velocidad` | `Double -> Double -> Double -> Double -> Double` (`v g beta w`) | $dv/dt = g - (\beta\cdot g/W)\cdot v$ |
 | `pasoRk4` | `paso-rk4` | `Double -> Double -> Double -> Double -> Double -> Double -> (Double, Double)` (`h v x g beta w`) | Un paso RK4 acoplado, devuelve `(vSig, xSig)` |
-| `integrarCaida` | `integrar-caida` | `Double -> Double -> Double -> Double -> Double -> ResultadoCaida` (`w beta altura g h`) | Integra hasta x ≥ H, recorta el último paso, construye la tabla |
+| `integrarCaida` | `integrar-caida` | `Double -> Double -> Double -> Double -> Double -> ResultadoCaida` (`w beta altura g h`) | Integra hasta $x \ge H$, recorta el último paso, construye la tabla |
 | `betaHi` | `beta-hi` | `Double -> Double -> Double -> Double` (`w g h`) | Extremo superior estable de la bisección |
 | `buscarBeta` | `buscar-beta` | `Double -> Double -> Double -> Double -> Double -> Double -> BusquedaBeta` (`w altura g h vMeta tolV`) | Bisección pura de beta |
-| `vAnalitica` | `v-analitica` | `Double -> Double -> Double -> Double -> Double` (`t w beta g`) | v(t) cerrada |
-| `xAnalitica` | `x-analitica` | igual | x(t) cerrada |
+| `vAnalitica` | `v-analitica` | `Double -> Double -> Double -> Double -> Double` (`t w beta g`) | $v(t)$ cerrada |
+| `xAnalitica` | `x-analitica` | igual | $x(t)$ cerrada |
 | `resolverCaida` | `resolver-caida` | `Entrada -> Either String Simulacion` | Compone W, beta (dado o buscado) e integración final; error si `beta > beta_hi` o no hay bracket |
 
 Reglas numéricas (idénticas a P1):
 
-- `xAnalitica t w beta g = (w/beta) * (t + tau * exp(-beta*g*t/w) - tau)` con `tau = w/(beta*g)`,
-  la forma del enunciado oficial (cumple dx/dt = v).
+- $x_{\mathrm{Analitica}}(t) = \frac{w}{\beta}\left(t + \tau e^{-\beta g t/w} - \tau\right)$, con
+  $\tau = w/(\beta g)$, es la forma del enunciado oficial (cumple $dx/dt = v$).
 
-- `pasoRk4`: `k1v = h f(v)`, `k1x = h v`, `k2v = h f(v + k1v/2)`, `k2x = h (v + k1v/2)`,
-  `k3v = h f(v + k2v/2)`, `k3x = h (v + k2v/2)`, `k4v = h f(v + k3v)`, `k4x = h (v + k3v)`;
-  `vSig = v + (k1v + 2 k2v + 2 k3v + k4v)/6`, `xSig = x + (k1x + 2 k2x + 2 k3x + k4x)/6`.
-- `integrarCaida`: fila inicial `(0, 0, 0)`; mientras no aterrice y `i < maxPasos`: paso completo;
-  si `xSig >= altura`, `frac = (altura − x)/(xSig − x)` y se **rehace** el paso con `h·frac` desde
+- `pasoRk4`: $k_1^v = hf(v)$, $k_1^x = hv$, $k_2^v = hf(v + k_1^v/2)$,
+  $k_2^x = h(v + k_1^v/2)$, $k_3^v = hf(v + k_2^v/2)$, $k_3^x = h(v + k_2^v/2)$,
+  $k_4^v = hf(v + k_3^v)$, $k_4^x = h(v + k_3^v)$;
+  $v_{\mathrm{sig}} = v + (k_1^v + 2k_2^v + 2k_3^v + k_4^v)/6$,
+  $x_{\mathrm{sig}} = x + (k_1^x + 2k_2^x + 2k_3^x + k_4^x)/6$.
+- `integrarCaida`: fila inicial $(0, 0, 0)$; mientras no aterrice y `i < maxPasos`: paso completo;
+  si $x_{\mathrm{sig}} \ge H$, $\mathrm{frac} = (H - x)/(x_{\mathrm{sig}} - x)$ y se **rehace** el paso con $h\cdot\mathrm{frac}$ desde
   el mismo `(v, x)`, sumando `h·frac` al tiempo; se registra fila si aterrizó o `i mod imprimirCada == 0`
   (con `i` ya incrementado). `pasos` cuenta también el paso recortado. El resultado solo cuenta
-  como aterrizaje si el estado recortado tiene `v >= 0`: con un beta fuera de la zona estable de
+  como aterrizaje si el estado recortado tiene $v \ge 0$: con un beta fuera de la zona estable de
   RK4 la velocidad diverge y el recorte daría un suelo falso (beta = 5000 daba `v = −6572 m/s`).
 - `buscarBeta`: `lo = betaLo`, `hi = betaHi`; se evalúa `vSuelo` en `lo` y `hi`; solo si
-  `(vLo − vMeta)(vHi − vMeta) <= 0` se bisecta (máx. `maxIterBeta`); se acepta si
-  `|vSuelo − vMeta| <= tolV`; si `vSuelo > vMeta` sube `lo`, si no baja `hi`. Resultado:
+  $(v_{lo} - v_{\mathrm{meta}})(v_{hi} - v_{\mathrm{meta}}) \le 0$ se bisecta (máx. `maxIterBeta`); se acepta si
+  $|v_{\mathrm{suelo}} - v_{\mathrm{meta}}| \le \mathrm{tol}_v$; si $v_{\mathrm{suelo}} > v_{\mathrm{meta}}$ sube `lo`, si no baja `hi`. Resultado:
   `BetaEncontrada beta` si cumple la tolerancia; `BetaAproximada beta` si se agotan las
   iteraciones (`beta` es el último punto medio evaluado); `SinBracket` si no hay bracket.
 - `resolverCaida`: con `Simular beta` rechaza `beta > beta_hi` (`Left`); con `BuscarBeta` busca
@@ -176,5 +178,6 @@ coinciden entre sí y con `printf` de C.
 
 ## Resultado de referencia (buscar beta, 80 kg + 50 kg, 1500 m)
 
-W = 1275.3 N; beta_hi = 2600.0; beta ≈ 569.53 N·s/m; v_suelo ≈ 2.2392 m/s ≈ 8.061 km/h;
-t_suelo ≈ 670.11 s; 6702 pasos RK4 (`revision-grupo.md`).
+$W = 1275.3$ N; $\beta_{hi} = 2600.0$; $\beta \approx 569.53$ N·s/m;
+$v_{\mathrm{suelo}} \approx 2.2392$ m/s $\approx 8.061$ km/h; $t_{\mathrm{suelo}} \approx 670.11$ s;
+6702 pasos RK4 (`revision-grupo.md`).

@@ -42,7 +42,7 @@ flowchart TD
 En [`docs/algoritmo.md`](docs/algoritmo.md):
 
 - Fijar defaults: `g=9.81`, `h=0.1`, `v_meta=20/9`, `tol_v=0.05`, intervalo/iters de bisección, frecuencia de tabla.
-- Dejar explícito el sistema acoplado \(v'=f(t,v)\), \(x'=v\) con RK4, e interpolación al cruzar \(x=H\).
+- Dejar explícito el sistema acoplado $v'=f(t,v)$, $x'=v$ con RK4, e interpolación al cruzar $x=H$.
 - Mantener módulos del contrato (una responsabilidad, paso por parámetros): `leer_entrada`, `peso_total`, `f_velocidad`, `paso_rk4`, `integrar_caida`, `v_analitica`/`x_analitica`, `buscar_beta`, `mostrar_salida`.
 
 ## Paso 2 — Diseño NS (entregable de revisión)
@@ -57,9 +57,9 @@ En [`docs/nassi-schneiderman/`](docs/nassi-schneiderman/):
 
 En [`src/c/main.c`](src/c/main.c), programación estructurada (no un solo bloque):
 
-- Modo 1: simular con \(\beta\) dado; modo 2: buscar \(\beta\) (bisección) para 8 km/h.
-- Entrada: masas + altura (+ \(\beta\) en modo 1).
-- Integración hasta el suelo; tabla + \(v_{\mathrm{suelo}}\) en m/s y km/h; en modo 2, \(\beta\) encontrado.
+- Modo 1: simular con $\beta$ dado; modo 2: buscar $\beta$ (bisección) para 8 km/h.
+- Entrada: masas + altura (+ $\beta$ en modo 1).
+- Integración hasta el suelo; tabla + $v_{\mathrm{suelo}}$ en m/s y km/h; en modo 2, $\beta$ encontrado.
 - Verificación opcional vs analítica en la tabla (refuerza el entregable científico).
 - Compilar/probar con el caso del enunciado: 80 / 50 / 1500.
 
@@ -70,7 +70,7 @@ Mensaje/PR corto con:
 1. Contrato congelado (`algoritmo.md`)
 2. Diagramas NS
 3. C de referencia + comando de build
-4. Una corrida ejemplo (entrada → \(\beta\) o \(v_{\mathrm{suelo}}\))
+4. Una corrida ejemplo (entrada → $\beta$ o $v_{\mathrm{suelo}}$)
 
 Pregunta explícita al grupo: ¿OK de módulos y flujo? Sin ese OK, no se congela Pascal/Fortran.
 

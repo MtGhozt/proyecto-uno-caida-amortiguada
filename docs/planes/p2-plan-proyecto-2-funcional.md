@@ -102,7 +102,7 @@ cd src/haskell; ghc -O2 -o caida Main.hs; ./caida
 ## Documentos
 
 - [docs/contrato-funcional.md](docs/contrato-funcional.md): constantes, tipos (`Entrada`, `Fila`, `ResultadoCaida`, `BusquedaBeta`), firmas Haskell/Racket, reglas de acoplamiento, formato de salida idéntico a P1.
-- [docs/funcion-matematica.md](docs/funcion-matematica.md): notación de libro de texto: v(t), x(t), sistema (v,x), paso RK4 como función \(\Phi_h\), tiempo/velocidad de aterrizaje como función de \(\beta\), \(\beta^* = \arg\{\,|v_{suelo}(\beta)-v_{meta}|\le tol\}\) por bisección, \(\beta_{hi}=2W/(gh)\).
+- [docs/funcion-matematica.md](docs/funcion-matematica.md): notación de libro de texto: v(t), x(t), sistema (v,x), paso RK4 como función $\Phi_h$, tiempo/velocidad de aterrizaje como función de $\beta$, $\beta^* = \arg\{\,|v_{suelo}(\beta)-v_{meta}|\le tol\}$ por bisección, $\beta_{hi}=2W/(gh)$.
 - [docs/nota-tecnica-ia.md](docs/nota-tecnica-ia.md): plantilla con asistente usado (Cursor, modelo), tipo de plan, tokens y costo en colones, justificación; los datos de uso reales los llena Matias.
 - [docs/prompt-proyecto-2.md](docs/prompt-proyecto-2.md): el prompt original **textual**, más una sección "Enmiendas por enunciado oficial" (Python → Scheme/Racket, harness TDD de Ankar, documentación extra) y la secuencia de prompts de seguimiento.
 

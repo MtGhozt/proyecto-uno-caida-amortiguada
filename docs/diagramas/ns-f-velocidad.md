@@ -1,11 +1,11 @@
 # NS — `f_velocidad`
 
-Lado derecho de la EDO \(dv/dt = g - (\beta g / W)\,v\). Es el **único** módulo que conoce el modelo de fuerzas. La EDO es autónoma, por eso no recibe \(t\).
+Lado derecho de la EDO $dv/dt = g - (\beta g / W)\,v$. Es el **único** módulo que conoce el modelo de fuerzas. La EDO es autónoma, por eso no recibe $t$.
 
 | | |
 |---|---|
 | **Entradas** | `v` (m/s), `g`, `beta` (N·s/m), `W` (N) |
-| **Salidas** | \(dv/dt\) (m/s²) |
+| **Salidas** | $dv/dt$ (m/s²) |
 | **Llama a** | — |
 | **Structorizer** | [`structorizer/f_velocidad.nsd`](structorizer/f_velocidad.nsd) |
 

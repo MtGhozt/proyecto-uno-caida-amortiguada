@@ -11,12 +11,12 @@ Equipo de **4 personas**. Repo privado: [MtGhozt/proyecto-uno-caida-amortiguada]
 
 ## De qué trata
 
-Un paracaidista cae desde el reposo con resistencia del aire \(R = \beta v\). Hay que:
+Un paracaidista cae desde el reposo con resistencia del aire $R = \beta v$. Hay que:
 
 1. Modelar la EDO y conocer la solución analítica (verificación).
 2. Resolver numéricamente con **RK4**.
 3. Implementar el **mismo** algoritmo en **C, Pascal y Fortran**.
-4. Hallar experimentalmente \(\beta\) para: altura **1500 m**, masas **80 kg + 50 kg**, velocidad al suelo ≈ **8 km/h**.
+4. Hallar experimentalmente $\beta$ para: altura **1500 m**, masas **80 kg + 50 kg**, velocidad al suelo ≈ **8 km/h**.
 5. Entregar diagramas **Nassi-Shneiderman** (plantilla única) con buen coupling y cohesión.
 
 Enunciado del Proyecto 1 en Markdown: [`docs/instrucciones/enunciado.md`](docs/instrucciones/enunciado.md).
@@ -115,11 +115,12 @@ ghc -O2 -o caida Main.hs
 ```
 
 Opcional: `--beta X` simula con un beta dado en lugar de buscarlo (`racket proyecto2/scheme/main.rkt --beta 569.53`).
-Se rechaza un `X` mayor que `beta_hi = 2W/(g·h)` (2600 para este caso), porque RK4 diverge y daría un
+Se rechaza un $X$ mayor que $\beta_{hi} = 2W/(g\cdot h)$ (2600 para este caso), porque RK4 diverge y daría un
 aterrizaje falso.
 
-Con la entrada anterior: W = 1275.3 N, beta_hi = 2600, beta ≈ 569.53 N·s/m, v_suelo ≈ 2.2392 m/s ≈
-8.061 km/h, t_suelo ≈ 670.11 s, 6702 pasos. Estos números coinciden con los documentados del P1
+Con la entrada anterior: $W = 1275.3$ N, $\beta_{hi} = 2600$, $\beta \approx 569.53$ N·s/m,
+$v_{\mathrm{suelo}} \approx 2.2392$ m/s $\approx 8.061$ km/h, $t_{\mathrm{suelo}} \approx 670.11$ s,
+6702 pasos. Estos números coinciden con los documentados del P1
 (`docs/revision-grupo.md`); **no se verificó ejecutando el código del P1** en esta máquina.
 
 ### Tests
@@ -134,7 +135,7 @@ powershell -ExecutionPolicy Bypass -File tests/paridad.ps1       # Test D: Haske
 |---|---|
 | A | RK4 contra la solución analítica en cada fila de la tabla |
 | B | Buscar beta, 80/50/1500: `abs(v_suelo - 20/9) <= 0.05`, beta en 500..650, `t_suelo` ≈ 670 s; sin bracket y sin convergencia |
-| C | `beta_hi` ≈ 2600 para W = 1275.3, la integración con `beta_hi` no diverge y un beta mayor se rechaza |
+| C | $\beta_{hi} \approx 2600$ para $W = 1275.3$, la integración con `beta_hi` no diverge y un beta mayor se rechaza |
 | D | Haskell y Racket dan el **texto completo idéntico** y el mismo código de salida (18 casos, incluidas entradas inválidas y el redondeo de 80.125, 80.675, 1.015, `-0` y `-0.0`) |
 | E | Validación de entrada (masas, altura, beta, texto no numérico, argumentos) |
 | F | Coincidencia con los valores documentados del Proyecto 1 (`docs/revision-grupo.md`); no ejecuta el P1 |
@@ -153,8 +154,8 @@ git no muestra el orden: el trabajo se subió en pocos commits.
 - [`docs/prompts-proyecto-1.md`](docs/prompts-proyecto-1.md): secuencia de prompts del Proyecto 1.
 - [`docs/harness/`](docs/harness/): gate, tolerancias y lecciones aprendidas.
 
-> **Nota:** el Proyecto 1 y el Proyecto 2 usan la misma `x(t)` analítica, la forma del enunciado oficial
-> (el factor `W/β` multiplica todo el paréntesis, así `dx/dt = v`). Hasta el 4 de diciembre el P1 tenía
+> **Nota:** el Proyecto 1 y el Proyecto 2 usan la misma $x(t)$ analítica, la forma del enunciado oficial
+> (el factor $W/\beta$ multiplica todo el paréntesis, así $dx/dt = v$). Hasta el 4 de diciembre el P1 tenía
 > una variante sin ese factor; detalle en [`docs/harness/LESSONS.md`](docs/harness/LESSONS.md).
 
 ## Documentación clave

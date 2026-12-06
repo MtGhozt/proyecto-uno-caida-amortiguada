@@ -1,6 +1,6 @@
 # NS — `leer_entrada`
 
-Pide y valida, en este orden, los tres datos del enunciado (masa del paracaidista, masa de la impedimenta y altura), después el modo y, en modo 1, \(\beta\). No calcula física. Una sola salida: los bloques siguientes se ejecutan sólo mientras `ok` siga verdadero.
+Pide y valida, en este orden, los tres datos del enunciado (masa del paracaidista, masa de la impedimenta y altura), después el modo y, en modo 1, $\beta$. No calcula física. Una sola salida: los bloques siguientes se ejecutan sólo mientras `ok` siga verdadero.
 
 | | |
 |---|---|
@@ -59,4 +59,4 @@ Firma: `leer_entrada(e: Entrada, ok: boolean)`
 └─────────────────────────────────────────────────────┴──────────────────┘
 ```
 
-**No hace:** peso, RK4, búsqueda de \(\beta\). El límite superior de \(\beta\) (`beta_hi`) depende de \(W\), así que lo comprueba `main`, no este módulo.
+**No hace:** peso, RK4, búsqueda de $\beta$. El límite superior de $\beta$ (`beta_hi`) depende de $W$, así que lo comprueba `main`, no este módulo.

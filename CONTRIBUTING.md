@@ -25,6 +25,6 @@ Misma entrada de referencia (propuesta):
 - masa paracaidista = 80
 - masa impedimenta = 50
 - altura = 1500
-- un \(\beta\) de prueba fijo
+- un $\beta$ de prueba fijo
 
-Comparar \(v\) y \(x\) en algunos \(t\) entre lenguajes (tolerancia numérica razonable).
+Comparar $v$ y $x$ en algunos $t$ entre lenguajes (tolerancia numérica razonable).

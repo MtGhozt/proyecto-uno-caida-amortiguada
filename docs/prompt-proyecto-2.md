@@ -630,7 +630,7 @@ Resultado: se hizo la interfaz de tres datos y todo el orden propuesto.
 Ok, el precio de mi plan en Colones, joder, ¿la fuente a qué te refieres? Ok, mi plan me costó 30 dólares, en Colones di que son 15 mil más o menos, un CCB del nuevo uso. Joder, está bien, ya te repaso. Eh. Es que también el problema es que he usado, he hecho varias cosas. Entonces no sé. Sí. Di, funcionará. Ajá. Descargado, abrir. Date el ladrillo. Ok, aquí está. Aquí está. Ok, aquí está el nuevo cosito. @C:\Users\Matias\Downloads\personal-unified-usage-2026-12-01 (1).csv Luego, eh, borra el doc, o sea, es que creo que no nos va a servir. El profe no, no me ha dicho nada, eh, lo vemos, di, no sé, ahí lo harán mis compas o algo así, me imagino. Eh, los prompts, di, sí hay que aportarlo al grupo. Y listo, con eso creo que ya podemos subirlo todo, sí.
 ~~~
 
-Resultado: nota técnica con el CSV nuevo (ventana hasta las 06:10:57 UTC), plan a US$30 (≈ ₡15 000),
+Resultado: nota técnica con el CSV nuevo (ventana hasta las 06:10:57 UTC), plan a US\$30 (≈ ₡15 000),
 se borró el `.docx` obsoleto y se subió todo a `origin/main`.
 
 ## Prompt 21 — 1 dic 2026, 00:32 — verificar (ejecutar el Proyecto 1 y cerrar el costo)
@@ -641,7 +641,7 @@ Ok, hay que probar la ejecución del proyecto uno. Instala lo que tengas que ins
 
 Resultado: los tres programas del Proyecto 1 compilaron y corrieron (el caso del enunciado da
 beta 569.531250, t_suelo 670.1074 s, v_suelo 2.239210 m/s en C, Fortran, Pascal, Haskell y Racket).
-La nota técnica quedó con el plan a US$30 (₡13 321.50) y el costo atribuido solo a este chat.
+La nota técnica quedó con el plan a US\$30 (₡13 321.50) y el costo atribuido solo a este chat.
 
 ## Prompt 22 — 4 dic 2026 — verificar (otro asistente: Claude Code)
 

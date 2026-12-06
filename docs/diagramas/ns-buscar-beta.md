@@ -1,6 +1,6 @@
 # NS — `buscar_beta`
 
-Bisección de \(\beta\) hasta \(|v_{suelo}(\beta) - v_{meta}| \le tol_v\). Más \(\beta\) ⇒ más resistencia ⇒ menor \(v_{suelo}\). El extremo superior `beta_hi(W, g, h)` mantiene RK4 en su región de estabilidad para cualquier masa. Sólo biseca si \([\beta_{lo}, \beta_{hi}]\) encierra la meta (**hay bracket**); si no, no hay solución y `beta` no tiene significado.
+Bisección de $\beta$ hasta $|v_{suelo}(\beta) - v_{meta}| \le tol_v$. Más $\beta$ ⇒ más resistencia ⇒ menor $v_{suelo}$. El extremo superior `beta_hi(W, g, h)` mantiene RK4 en su región de estabilidad para cualquier masa. Sólo biseca si $[\beta_{lo}, \beta_{hi}]$ encierra la meta (**hay bracket**); si no, no hay solución y `beta` no tiene significado.
 
 | | |
 |---|---|
@@ -49,4 +49,4 @@ Firma: `buscar_beta(W: double, altura: double, g: double, h: double, v_meta: dou
 └───┴───────────────────────────────────────────────────────────────────┴────────────┘
 ```
 
-**Coupling:** sólo llama a `beta_hi` e `integrar_caida` (no reimplementa RK4, no hace E/S). Si el intervalo no encierra la meta devuelve `hay_bracket = falso` y `main` informa que no hay solución; nunca se presenta como encontrado un \(\beta\) que no se evaluó. Si hay bracket pero se agotan las iteraciones, `beta` es el último punto medio evaluado y `encontrado = falso`.
+**Coupling:** sólo llama a `beta_hi` e `integrar_caida` (no reimplementa RK4, no hace E/S). Si el intervalo no encierra la meta devuelve `hay_bracket = falso` y `main` informa que no hay solución; nunca se presenta como encontrado un $\beta$ que no se evaluó. Si hay bracket pero se agotan las iteraciones, `beta` es el último punto medio evaluado y `encontrado = falso`.

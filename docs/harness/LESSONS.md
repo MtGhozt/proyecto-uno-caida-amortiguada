@@ -4,10 +4,11 @@ Una entrada por error que costó tiempo: síntoma, causa raíz, fix, guard.
 
 ## P1 — `beta_hi = 5000` fijo divergía
 Síntoma: la integración daba v ≈ -6572 m/s y un aterrizaje falso a los 0.84 s.
-Causa raíz: con m = 130 kg, h·beta·g/W = 3.85, fuera de la zona estable de RK4 explícito
-(|hλ| ≲ 2.785).
-Fix: `beta_hi = Z_ESTABLE * W / (g * h)` con `Z_ESTABLE = 2` (2600 para W = 1275.3).
-Guard: Test C (beta_hi ≈ 2600 y la integración con beta_hi aterriza con v_suelo > 0).
+Causa raíz: con $m = 130$ kg, $h\beta g/W = 3.85$, fuera de la zona estable de RK4 explícito
+($|h\lambda| \lesssim 2.785$).
+Fix: $\beta_{hi} = Z_{\mathrm{ESTABLE}} \cdot W / (g \cdot h)$ con $Z_{\mathrm{ESTABLE}} = 2$
+(2600 para $W = 1275.3$).
+Guard: Test C ($\beta_{hi} \approx 2600$ y la integración con `beta_hi` aterriza con $v_{\mathrm{suelo}} > 0$).
 
 ## P2 — El modo 1 aceptaba un beta inestable y reportaba un aterrizaje falso
 Síntoma: con `beta = 5000` el programa imprimía `v_suelo: -6572.416867 m/s`, `x_suelo = 171 m`
@@ -20,7 +21,7 @@ Guard: tests en `test-beta-hi.rkt` y `TestMain.hs`, y casos inválidos de `tests
 Regla: un test que *documenta* un comportamiento malo no lo arregla; hay que cerrar el camino.
 
 ## P2 — Una "búsqueda sin bracket" devolvía un beta que nunca se evaluó
-Síntoma: con altura 0.2 m el programa decía `beta encontrado: 1300.5` con `v_suelo = 0.93 m/s`.
+Síntoma: con altura 0.2 m el programa decía `beta encontrado: 1300.5` con $v_{\mathrm{suelo}} = 0.93$ m/s.
 Causa raíz: sin bracket se devolvía el punto medio de `[betaLo, betaHi]`, que no se evaluó.
 Fix: `BusquedaBeta` es un tipo suma (`BetaEncontrada`, `BetaAproximada`, `SinBracket`); sin
 bracket es un error (`Sin solucion: ...`).
@@ -62,15 +63,15 @@ Guard: ediciones primero, compilar y probar después; un archivo por tanda de ed
 ## P1/P2 — La `x(t)` analítica del repo no cumple dx/dt = v
 Síntoma: en el primer test A, `x` de RK4 era 0.0427 en t = 0.1 y la "analítica" daba 0.1429.
 Causa raíz: `docs/modelo-matematico.md` (y `x_analitica` en C, Pascal y Fortran) escribe
-`x = (W/β)t + (W/(βg))e^(-βgt/W) - W/(βg)`: falta el factor W/β en los dos últimos términos.
-Su derivada numérica en t = 0.1 es 1.594, no v = 0.794. La forma del PDF oficial,
-`x = (W/β)(t + (W/(βg))e^(-βgt/W) - W/(βg))`, sí cumple dx/dt = v. La física (RK4, beta, t_suelo)
+$x = (W/\beta)t + (W/(\beta g))e^{-\beta gt/W} - W/(\beta g)$: falta el factor $W/\beta$ en los dos últimos términos.
+Su derivada numérica en $t = 0.1$ es 1.594, no $v = 0.794$. La forma del PDF oficial,
+$x = (W/\beta)(t + (W/(\beta g))e^{-\beta gt/W} - W/(\beta g))$, sí cumple $dx/dt = v$. La física (RK4, beta, t_suelo)
 no cambia; solo la columna `x_anal` de la tabla y su verificación.
 Fix: P2 usa la forma del PDF (`x-analitica` / `xAnalitica`). El 4 de diciembre se corrigieron
 también `docs/modelo-matematico.md`, el diagrama NS y las tres `x_analitica` del P1.
-Guard: test A compara la derivada numérica de `x-analitica` con `v-analitica` (t = 0.1, 1, 10, 100)
+Guard: test A compara la derivada numérica de `x-analitica` con `v-analitica` ($t = 0.1, 1, 10, 100$)
 y cada fila de la tabla de RK4 contra la analítica; `tests/proyecto1.ps1` hace lo mismo con las
-tablas de C, Pascal y Fortran (incluido beta = 50, donde el error era de 63.7 m).
+tablas de C, Pascal y Fortran (incluido $\beta = 50$, donde el error era de 63.7 m).
 
 ## P1 — Cada lenguaje redondeaba a su manera
 Síntoma: con 80.125 y 80.675, C y Fortran imprimían 80.12 y 80.67, Pascal 80.13 y 80.68; Fortran

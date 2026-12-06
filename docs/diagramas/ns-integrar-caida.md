@@ -1,6 +1,6 @@
 # NS — `integrar_caida`
 
-Avanza el sistema con `paso_rk4` desde \(t=0, v=0, x=0\) hasta que \(x \ge H\). El último paso se **recorta** a \(h\cdot frac\) para estimar el instante y la velocidad de aterrizaje. Guarda la tabla (fila inicial, cada `IMPRIMIR_CADA` pasos y la de aterrizaje).
+Avanza el sistema con `paso_rk4` desde $t=0, v=0, x=0$ hasta que $x \ge H$. El último paso se **recorta** a $h\cdot frac$ para estimar el instante y la velocidad de aterrizaje. Guarda la tabla (fila inicial, cada `IMPRIMIR_CADA` pasos y la de aterrizaje).
 
 | | |
 |---|---|
@@ -53,4 +53,4 @@ Firma: `integrar_caida(W: double, beta: double, altura: double, g: double, h: do
 └────────────────────────────────────────────────────────────────────────────────┘
 ```
 
-**No hace:** E/S, ni buscar \(\beta\). Siempre guarda la tabla, así no necesita una bandera `verbose` (se evita el acoplamiento de control). Si no aterriza en `MAX_PASOS`, `r.aterrizo` es falso y `r` contiene el último estado.
+**No hace:** E/S, ni buscar $\beta$. Siempre guarda la tabla, así no necesita una bandera `verbose` (se evita el acoplamiento de control). Si no aterriza en `MAX_PASOS`, `r.aterrizo` es falso y `r` contiene el último estado.

@@ -45,6 +45,7 @@ de prompts suministrados, ya sea para programar o para corregir el resultado de 
 | 10 | 10 nov, 19:20 | operar | Traer los cambios (pull) |
 | 11 | 4 dic | corregir | Corregir los seis errores confirmados del P1 (Claude Code) |
 | 12 | 5 dic | documentar | Preparar las fórmulas matemáticas de `algoritmo.md` para renderizarse en GitHub |
+| 13 | 5 dic | documentar | Normalizar las fórmulas matemáticas de los documentos Markdown |
 
 ## Registro A — 7 nov 2026 — programar (Cursor, Matias) — prompt no conservado
 
@@ -280,3 +281,11 @@ casos, texto idéntico en los tres. Sin commits.
 ~~~
 
 Resultado: los delimitadores matemáticos se ajustaron a los compatibles con GitHub.
+
+## Prompt 13 — 5 dic 2026 — documentar
+
+~~~text
+Analiza los documentos mark down, las partes que corresponden a formulas matematicas deben estar con $$, u algun otro metodo para que pueda ser reconocido por la mayoría de visualizadores, por ejemplo en github no se muestra la formula matematica, solo algunos visualizadores lo muestran, entonces debe quedar visible para todos.
+~~~
+
+Resultado: los documentos Markdown se ajustaron a delimitadores matemáticos compatibles con GitHub y otros visualizadores comunes.

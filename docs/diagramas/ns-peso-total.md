@@ -1,6 +1,6 @@
 # NS — `peso_total`
 
-Calcula el peso combinado \(W = (m_p + m_i)\,g\).
+Calcula el peso combinado $W = (m_p + m_i)\,g$.
 
 | | |
 |---|---|

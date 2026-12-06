@@ -1,6 +1,6 @@
 # NS — `registrar_fila`
 
-Agrega la fila \((t, v, x)\) a la tabla del resultado (si hay capacidad).
+Agrega la fila $(t, v, x)$ a la tabla del resultado (si hay capacidad).
 
 | | |
 |---|---|

@@ -1,6 +1,6 @@
 # NS — `mostrar_salida`
 
-Imprime el resumen de resultados. El texto de \(\beta\) depende de `e.modo` (dato de la entrada, no una bandera extra). Cada número pasa por `formatear_real(x, decimales)`; abajo se abrevia `fr`.
+Imprime el resumen de resultados. El texto de $\beta$ depende de `e.modo` (dato de la entrada, no una bandera extra). Cada número pasa por `formatear_real(x, decimales)`; abajo se abrevia `fr`.
 
 | | |
 |---|---|
@@ -34,4 +34,4 @@ Firma: `mostrar_salida(e: Entrada, W: double, beta: double, r: ResultadoCaida, h
 └──────────────────────────────────────────────────────────────────────────────┘
 ```
 
-**No hace:** integrar, buscar \(\beta\) ni validar entrada (la conversión ×3.6 a km/h es sólo de formato).
+**No hace:** integrar, buscar $\beta$ ni validar entrada (la conversión ×3.6 a km/h es sólo de formato).

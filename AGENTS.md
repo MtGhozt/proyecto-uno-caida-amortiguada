@@ -36,7 +36,7 @@ Harness ligero tomado de Ankar (MtGhozt/Ankar): leer, probar primero, gate, lecc
 - **No tocar el Proyecto 1** desde el trabajo del P2: `proyecto1/`, `docs/algoritmo.md`,
   `docs/modelo-matematico.md`, `docs/instrucciones/enunciado.md`, `docs/diagramas/`. Solo se
   actualizan `README.md` y `.gitignore`.
-- La física no cambia: mismas constantes que `docs/algoritmo.md`; `beta_hi = 2*W/(g*h)`,
+- La física no cambia: mismas constantes que `docs/algoritmo.md`; $\beta_{hi} = 2W/(gh)$,
   nunca un valor fijo (5000 diverge, ver LESSONS).
 - Núcleo puro: ninguna función de cálculo hace E/S ni recibe banderas tipo `verbose`; la tabla se
   construye siempre. La E/S vive solo en `leerEntrada`, `mostrarTabla`, `mostrarSalida`, `main`.
@@ -45,7 +45,7 @@ Harness ligero tomado de Ankar (MtGhozt/Ankar): leer, probar primero, gate, lecc
   mágicos (constantes con nombre).
 - Haskell y Racket deben dar exactamente la misma salida de texto (Test D).
 - Solo los tres datos del enunciado (peso, impedimenta, altura); `--beta X` es opcional y se
-  rechaza si `X > beta_hi`. Un aterrizaje exige `v >= 0`.
+  rechaza si $X > \beta_{hi}$. Un aterrizaje exige $v \ge 0$.
 - Archivos UTF-8 sin BOM y LF. No escribirlos con `Set-Content`, `Out-File` ni `>` de PowerShell
   (escriben UTF-16 o BOM); usar las herramientas del editor.
 - Nunca afirmar que algo funciona si no se ejecutó; lo no verificado se reporta como

@@ -2,11 +2,11 @@
 
 Escribe un real con `decimales` decimales (0 a 6). Es la **política de redondeo común** de C, Pascal y Fortran, para no depender de las reglas distintas de `printf`, `Format` y los formatos `F` de Fortran:
 
-- se redondea el **valor binario exacto** de \(x\) al más cercano (80.675 se guarda como 80.67499999…, así que da `80.67`);
+- se redondea el **valor binario exacto** de $x$ al más cercano (80.675 se guarda como 80.67499999…, así que da `80.67`);
 - en un empate exacto gana el último dígito **par** (80.125 da `80.12`);
-- siempre se escribe el cero antes del punto (`0.50`, no `.50`); \(-0\) se escribe sin signo.
+- siempre se escribe el cero antes del punto (`0.50`, no `.50`); $-0$ se escribe sin signo.
 
-Coincide con `printf` de C en todos los valores que no son \(-0\) (comprobado en 4.5 millones de valores). La parte fraccionaria escalada se calcula sin error con el producto exacto de Dekker: `fraccion * escala = p + e`. Límite: \(|x| < 9.2\cdot 10^{18}\) (la parte entera se guarda en un entero de 64 bits).
+Coincide con `printf` de C en todos los valores que no son $-0$ (comprobado en 4.5 millones de valores). La parte fraccionaria escalada se calcula sin error con el producto exacto de Dekker: `fraccion * escala = p + e`. Límite: $|x| < 9.2\cdot 10^{18}$ (la parte entera se guarda en un entero de 64 bits).
 
 | | |
 |---|---|

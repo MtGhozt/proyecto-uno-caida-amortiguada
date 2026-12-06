@@ -24,8 +24,8 @@ gcc -std=c11 -Wall -Wextra -O2 -o caida.exe main.c -lm
 
 El programa pide primero los tres datos del enunciado (masa del paracaidista, masa de la impedimenta y altura) y después el modo:
 
-1. Modo `1`: simular con \(\beta\) dado (pide además \(\beta\)). Se rechaza un \(\beta\) mayor que `beta_hi = 2W/(g·h)` porque RK4 diverge.
-2. Modo `2`: buscar \(\beta\) para aterrizar ≈ 8 km/h. Si ningún \(\beta\) en \([1, \beta_{hi}]\) alcanza la meta, informa que no hay solución.
+1. Modo `1`: simular con $\beta$ dado (pide además $\beta$). Se rechaza un $\beta$ mayor que `beta_hi = 2W/(g·h)` porque RK4 diverge.
+2. Modo `2`: buscar $\beta$ para aterrizar ≈ 8 km/h. Si ningún $\beta$ en $[1, \beta_{hi}]$ alcanza la meta, informa que no hay solución.
 
 Caso del enunciado: `80`, `50`, `1500`, `2`. Los errores van a la salida de errores con código 1.
 

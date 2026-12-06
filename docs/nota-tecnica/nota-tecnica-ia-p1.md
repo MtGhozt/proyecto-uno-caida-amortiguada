@@ -13,8 +13,8 @@ justificación del uso de asistentes diferentes. La nota del Proyecto 2 está en
 | Quién lo usó | Matias | Diego |
 | Producto | Cursor (agente de código integrado al editor) | Claude Code (asistente de Anthropic; aplicación de escritorio) |
 | Modelo | Auto (selección automática de Cursor); modos Plan y Agent | Claude Opus 5.5 (`claude-opus-5-5`), según los registros locales |
-| Condición de uso | Suscripción: plan Cursor Premium, US$30 al mes (ver la nota del P2) | Suscripción: plan Claude Pro (así figura en la aplicación el 4 de diciembre de 2026) |
-| Precio del plan en colones | ₡13 321.50 (US$30 × 444.05) | ₡8 881.00 (US$20 al mes, facturación mensual) o ₡7 548.85 (US$17 al mes, facturación anual), sin impuestos|
+| Condición de uso | Suscripción: plan Cursor Premium, US\$30 al mes (ver la nota del P2) | Suscripción: plan Claude Pro (así figura en la aplicación el 4 de diciembre de 2026) |
+| Precio del plan en colones | ₡13 321.50 (US\$30 × 444.05) | ₡8 881.00 (US\$20 al mes, facturación mensual) o ₡7 548.85 (US\$17 al mes, facturación anual), sin impuestos|
 | Cuándo | 7 de noviembre (scaffold) y 9 a 10 de noviembre (diseño y las tres versiones) | 9 y 10 de noviembre (revisión, Structorizer, comentarios) y 4 de diciembre (verificación y correcciones) |
 
 ## Qué hizo el equipo y qué hicieron los asistentes
@@ -65,10 +65,10 @@ caché); se tomaron las tres ventanas que coinciden con los commits y con el cha
 | **Total** | | **183** | **371,556** | **20,892,672** | **0** | **101,154** |
 
 Costo a precio de lista (tarifas de Composer 2.5, `cursor.com/docs/models-and-pricing`, consultado el
-1 de diciembre de 2026: entrada 0.50, caché de lectura 0.20, caché de escritura 0.50, salida 2.50 US$
+1 de diciembre de 2026: entrada 0.50, caché de lectura 0.20, caché de escritura 0.50, salida 2.50 US\$
 por millón), al tipo de cambio de 444.05 colones por dólar:
 
-| Categoría | Tokens | US$ | Colones |
+| Categoría | Tokens | US\$ | Colones |
 |---|---|---|---|
 | Entrada (sin caché) | 371,556 | 0.1858 | ₡82.49 |
 | Caché (lectura) | 20,892,672 | 4.1785 | ₡1,855.48 |
@@ -76,8 +76,8 @@ por millón), al tipo de cambio de 444.05 colones por dólar:
 | Salida | 101,154 | 0.2529 | ₡112.29 |
 | **Total (cota baja)** | | **4.6172** | **₡2,050.27** |
 
-Cota alta (Auto cobrado a la tarifa de Grok 4.7: entrada 2, caché de lectura 0.50, salida 6 US$ por
-millón): US$11.7964 (₡5,238.18).
+Cota alta (Auto cobrado a la tarifa de Grok 4.7: entrada 2, caché de lectura 0.50, salida 6 US\$ por
+millón): US\$11.7964 (₡5,238.18).
 
 - **Atribución:** no hay registro del chat del scaffold (registro A de `prompts-proyecto-1.md`); se
   atribuye por la ventana que termina en el commit `e5b23e2` (18:34 del 7 de noviembre). El chat de
@@ -105,10 +105,10 @@ aparezca en varios archivos (una conversación retomada copia lo anterior).
 | Tokens en caché (lectura) | 5,266,766 | 37,895,724 |
 | Tokens de salida | 78,963 | 204,196 |
 
-Costo a precio de lista de la API de Claude Opus 5.5 (US$ por millón de tokens: entrada 4, escritura de
+Costo a precio de lista de la API de Claude Opus 5.5 (US\$ por millón de tokens: entrada 4, escritura de
 caché de 1 hora 8, lectura de caché 0.20, salida 20), al tipo de cambio de 444.05 colones por dólar:
 
-| Categoría | 10 nov (US$) | 10 nov (₡) | 4–5 dic (US$) | 4–5 dic (₡) |
+| Categoría | 10 nov (US\$) | 10 nov (₡) | 4–5 dic (US\$) | 4–5 dic (₡) |
 |---|---|---|---|---|
 | Entrada | 0.0003 | 0.15 | 0.0011 | 0.49 |
 | Caché (escritura) | 1.1630 | 516.45 | 5.6089 | 2,490.63 |
@@ -121,7 +121,7 @@ caché de 1 hora 8, lectura de caché 0.20, salida 20), al tipo de cambio de 444
 **Costo de Claude Code atribuido al P1: ₡304.34** con facturación mensual (₡258.69 con facturación
 anual). A precio de lista de la API, el mismo consumo valdría ₡9,524.27.
 
-| Sesión | Origen | Fracción del límite semanal | Suscripción, mensual (US$20) | Suscripción, anual (US$17) | Precio de lista |
+| Sesión | Origen | Fracción del límite semanal | Suscripción, mensual (US\$20) | Suscripción, anual (US\$17) | Precio de lista |
 |---|---|---|---|---|---|
 | 9 nov (`d9a45ff`) | estimado | ≈ 0.26 % | ₡5.39 | ₡4.58 | ₡168.56 |
 | 10 nov (`679ea5c`) | medido (tokens) | ≈ 2.6 % | ₡53.86 | ₡45.78 | ₡1,685.61 |

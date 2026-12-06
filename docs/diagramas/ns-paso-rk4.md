@@ -1,10 +1,10 @@
 # NS — `paso_rk4`
 
-Un paso de Runge-Kutta de 4.º orden [Burden85, p. 248] para el sistema acoplado \(v' = f(v)\), \(x' = v\). Las pendientes de \(x\) usan las velocidades intermedias del RK4 de \(v\).
+Un paso de Runge-Kutta de 4.º orden [Burden85, p. 248] para el sistema acoplado $v' = f(v)$, $x' = v$. Las pendientes de $x$ usan las velocidades intermedias del RK4 de $v$.
 
 | | |
 |---|---|
-| **Entradas** | `h` (s), `v`, `x` (estado actual), `g`, `beta`, `W` (parámetros de \(f\)) |
+| **Entradas** | `h` (s), `v`, `x` (estado actual), `g`, `beta`, `W` (parámetros de $f$) |
 | **Salidas** | `v_sig`, `x_sig` (por referencia) |
 | **Llama a** | `f_velocidad` |
 | **Structorizer** | [`structorizer/paso_rk4.nsd`](structorizer/paso_rk4.nsd) |

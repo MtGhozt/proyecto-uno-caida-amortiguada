@@ -45,11 +45,11 @@ Resultado esperado (calculado con el algoritmo corregido; las tres versiones deb
 
 | Magnitud | Valor |
 |----------|-------|
-| \(W\) | 1275.3 N |
-| \(\beta\) encontrado | ≈ 569.53 N·s/m (5 iteraciones de bisección en [1, 2600]) |
-| \(v_{\mathrm{meta}}\) | 2.222… m/s (8 km/h) |
-| \(v_{\mathrm{suelo}}\) | ≈ 2.2392 m/s (≈ 8.061 km/h) |
-| \(t_{\mathrm{suelo}}\) | ≈ 670.11 s (6702 pasos) |
+| $W$ | 1275.3 N |
+| $\beta$ encontrado | ≈ 569.53 N·s/m (5 iteraciones de bisección en [1, 2600]) |
+| $v_{\mathrm{meta}}$ | 2.222… m/s (8 km/h) |
+| $v_{\mathrm{suelo}}$ | ≈ 2.2392 m/s (≈ 8.061 km/h) |
+| $t_{\mathrm{suelo}}$ | ≈ 670.11 s (6702 pasos) |
 | Dentro de `tol_v=0.05` | sí |
 
 La tabla imprime columnas analíticas para verificar el RK4.

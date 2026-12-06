@@ -1,11 +1,11 @@
 # NS — `x_analitica`
 
-Solución cerrada \(x(t) = \frac{W}{\beta}\left(t + \frac{W}{\beta g}e^{-\beta g t/W} - \frac{W}{\beta g}\right)\) [Spiegel83], usada sólo para verificar el RK4. Cumple \(dx/dt = v(t)\) y \(x(0) = 0\).
+Solución cerrada $x(t) = \frac{W}{\beta}\left(t + \frac{W}{\beta g}e^{-\beta g t/W} - \frac{W}{\beta g}\right)$ [Spiegel83], usada sólo para verificar el RK4. Cumple $dx/dt = v(t)$ y $x(0) = 0$.
 
 | | |
 |---|---|
 | **Entradas** | `t`, `W`, `beta`, `g` |
-| **Salidas** | \(x(t)\) (m) |
+| **Salidas** | $x(t)$ (m) |
 | **Llama a** | — |
 | **Structorizer** | [`structorizer/x_analitica.nsd`](structorizer/x_analitica.nsd) |
 

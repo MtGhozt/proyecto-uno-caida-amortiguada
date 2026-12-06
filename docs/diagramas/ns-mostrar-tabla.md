@@ -1,6 +1,6 @@
 # NS — `mostrar_tabla`
 
-Imprime la tabla numérica \((t, v, x)\) junto a la solución analítica para verificar el RK4. Marca la fila de aterrizaje. Cada número pasa por `formatear_real` (\(t\) con 2 decimales, el resto con 6) y se alinea a la derecha en 10 o 12 columnas.
+Imprime la tabla numérica $(t, v, x)$ junto a la solución analítica para verificar el RK4. Marca la fila de aterrizaje. Cada número pasa por `formatear_real` ($t$ con 2 decimales, el resto con 6) y se alinea a la derecha en 10 o 12 columnas.
 
 | | |
 |---|---|
