@@ -3,14 +3,13 @@
 Documento exigido por el enunciado oficial para el Proyecto 1: nombre de la IA usada como asistente
 de programación, condición de uso (libre o suscripción), desglose de tokens y costo en colones, y
 justificación del uso de asistentes diferentes. La nota del Proyecto 2 está en
-[`nota-tecnica-ia.md`](nota-tecnica-ia.md). El prorrateo del plan de Cursor al P1 sigue
-**pendiente** (decisión del equipo).
+[`nota-tecnica-ia-p2.md`](nota-tecnica-ia-p2.md).
 
 ## Asistentes usados
 
 | Campo | Cursor | Claude Code |
 |---|---|---|
-| Quién lo usó | Matias | Diego |
+| Quién lo usó | Matias | Diego, Mathias y Andrés (los tres usan la misma cuenta de Claude Code) |
 | Producto | Cursor (agente de código integrado al editor) | Claude Code (asistente de Anthropic; aplicación de escritorio) |
 | Modelo | Auto (selección automática de Cursor); modos Plan y Agent | Claude Opus 5.5 (`claude-opus-5-5`), según los registros locales |
 | Condición de uso | Suscripción: plan Cursor Premium, US\$30 al mes (ver la nota del P2) | Suscripción: plan Claude Pro (así figura en la aplicación el 4 de diciembre de 2026) |
@@ -29,7 +28,7 @@ justificación del uso de asistentes diferentes. La nota del Proyecto 2 está en
 - **Cursor** (Matias) armó el scaffold del repositorio (enunciado en Markdown, documentos y
   esqueletos), congeló el contrato (`docs/algoritmo.md`), escribió la versión en C como referencia y
   después las de Pascal y Fortran (commits `e5b23e2` y `2e309ac`).
-- **Claude Code** (Diego):
+- **Claude Code** (Diego, Mathias y Andrés, con la misma cuenta):
   - 10 de noviembre: revisó el proyecto contra los criterios de revisión, ajustó los diagramas en
     Markdown, generó el código de Structorizer y comentó cada módulo de los tres programas (funcionalidad,
     entradas y salidas) (commit `679ea5c`).
@@ -40,8 +39,8 @@ justificación del uso de asistentes diferentes. La nota del Proyecto 2 está en
 
 ## Justificación del uso de dos asistentes
 
-Cada integrante trabajó con el asistente de su propia suscripción: Matias con Cursor y Diego con
-Claude Code. Además, usar un asistente distinto para revisar dio una segunda lectura independiente: el
+Cada integrante trabajó con el asistente de su suscripción: Matias con Cursor, y Diego, Mathias y
+Andrés con Claude Code (los tres comparten la misma cuenta). Además, usar un asistente distinto para revisar dio una segunda lectura independiente: el
 chat que escribió el código no fue el mismo que lo revisó contra los criterios del grupo y contra el
 enunciado. La revisión del 4 de diciembre ejecutó los tres programas, confirmó errores del P1 que
 seguían sin corregir (la `x(t)` analítica sin el factor W/β y el aterrizaje falso con un beta
@@ -85,8 +84,7 @@ millón): US\$11.7964 (₡5,238.18).
   de caché llega a 237,440 tokens. Las 2 peticiones del 10 de noviembre coinciden con el prompt
   «pulea todo». En esas ventanas no hubo Composer 2.5.
 - **Costo real:** el uso aparece incluido en el plan (₡13 321.50 al mes), compartido con el P2 y con
-  otros proyectos de la misma cuenta. El prorrateo al P1 está **pendiente**; las cifras de arriba son
-  precio de lista, no un cargo real.
+  otros proyectos de la misma cuenta. Las cifras de arriba son precio de lista, no un cargo real.
 - **No incluye:** otros usos de Cursor de esos días (otros proyectos), ni trabajo de Claude Code
   (está en la sección siguiente).
 
@@ -144,7 +142,8 @@ publicados en `claude.com/pricing` (consultado el 5 de diciembre de 2026), sin i
 - **Alcance de la conversación del 4–5 dic:** incluye trabajo de los dos proyectos (la revisión de P1 y
   P2, el arreglo de `tests/paridad.ps1` del P2 y las correcciones del P1). No se puede separar por
   proyecto con precisión, así que se declara completa aquí. Corta a las 05:26 UTC del 5 de diciembre;
-  lo posterior no está incluido.
+  lo posterior (5 al 7 de diciembre, también de los dos proyectos) está en la
+  [nota del Proyecto 2](nota-tecnica-ia-p2.md), sin repetirse aquí.
 - **Sesión del 9 de noviembre:** según el grupo, el commit `d9a45ff` también se hizo con Claude Code,
   pero en esa computadora no hay ningún registro de Claude Code anterior al 10 de noviembre. Por eso
   su fila es estimada y no tiene desglose de tokens.

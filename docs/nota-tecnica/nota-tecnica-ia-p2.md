@@ -1,10 +1,14 @@
-# Nota técnica: asistente de programación (Proyecto 2)
+# Nota técnica: asistentes de programación (Proyecto 2)
 
 Documento exigido por el enunciado del Proyecto 2: nombre del asistente, condición de uso
 (libre o suscripción), desglose de tokens y costo en colones, y justificación si hubo más de un
-asistente. Los datos que solo conoce Matias están marcados **pendiente**.
+asistente. Se usaron dos: **Cursor** (Matias), que escribió el Proyecto 2, y **Claude Code**
+(Diego, Mathias y Andrés, con la misma cuenta), que lo verificó y corrigió. Los datos que solo
+conoce Matias están marcados **pendiente**.
 
-## Asistente usado
+## Asistentes usados
+
+### Cursor
 
 | Campo | Valor |
 |---|---|
@@ -14,9 +18,18 @@ asistente. Los datos que solo conoce Matias están marcados **pendiente**.
 | Herramientas del entorno | Herramientas de archivos y terminal de Cursor, `gh` para leer el harness de Ankar |
 | Versión libre o suscripción | Con suscripción: plan Cursor Premium (ahora llamado Grok Build Premium); el uso aparece como incluido en el plan |
 | Precio del plan en colones | US\$30 al mes, ₡13 321.50 al tipo de cambio de esta nota. Fecha de cobro: **pendiente** |
-| Prorrateo al proyecto | **pendiente** (decisión del equipo; ver «Costo real») |
 
-## Consumo y costo
+### Claude Code
+
+| Campo | Valor |
+|---|---|
+| Quién lo usó | Diego, Mathias y Andrés (los tres usan la misma cuenta de Claude Code) |
+| Producto | Claude Code (asistente de Anthropic; aplicación de escritorio) |
+| Modelo | Claude Opus 5.5 (`claude-opus-5-5`); un subagente de consulta web con Claude Haiku 5.5 |
+| Versión libre o suscripción | Con suscripción: plan Claude Pro |
+| Precio del plan en colones | ₡8 881.00 (US\$20 al mes, facturación mensual) o ₡7 548.85 (US\$17 al mes, facturación anual), sin impuestos |
+
+## Consumo y costo de Cursor
 
 Cifras del chat que produjo este proyecto. Fuente: exportación de uso de Cursor
 (`personal-unified-usage-2026-12-01 (1).csv`, eventos del 1 de diciembre de 2026 desde las 00:01 UTC
@@ -73,8 +86,7 @@ Las tarifas son las de Composer 2.5 (listadas en `cursor.com/docs/models-and-pri
   a la tarifa de entrada de Grok 4.7).
 - **Costo real:** lo que el enunciado llama «el costo que representó» es el precio de la
   suscripción, no la tarifa de lista. El plan cuesta US\$30 al mes, ₡13 321.50 a este tipo de cambio.
-  El prorrateo a este proyecto está **pendiente**; mientras tanto las cifras de arriba son una
-  estimación a precio de lista y no un cargo real.
+  Las cifras de arriba son una estimación a precio de lista y no un cargo real.
 - **Tipo de cambio:** 444.05 colones por dólar, dado por Matias el 30 de noviembre de 2026. Fuente
   oficial: tipo de cambio de referencia del BCCR del 30 de noviembre de 2026 (compra ₡440.18, venta
   ₡447.41). El 444.05 queda entre compra y venta.
@@ -83,13 +95,59 @@ Las tarifas son las de Composer 2.5 (listadas en `cursor.com/docs/models-and-pri
   para la ventana de 03:44 a 04:55 UTC (160 peticiones, US\$5.1823 y US\$13.78), así que el método es
   el mismo.
 
+## Consumo y costo de Claude Code
+
+El uso de Claude Code del 4 de diciembre hasta las 05:26 UTC del 5 de diciembre (verificación de los
+dos proyectos, arreglo de `tests/paridad.ps1` y correcciones del P1) está declarado en la
+[nota del Proyecto 1](nota-tecnica-ia-p1.md), porque esa conversación mezcla los dos proyectos. Aquí
+va el resto de la misma conversación, del 5 al 7 de diciembre: la política de redondeo común de
+Haskell y Racket, la reparación de las rutas del gate del P2, el bloque Markdown del prompt 18, las
+verificaciones de los dos proyectos, las notas técnicas y la exportación de los diagramas del P1.
+También mezcla los dos proyectos y se declara completa aquí, sin repetir lo de la nota del P1.
+
+Fuente: los registros locales de Claude Code (un archivo por sesión en `.claude/projects/`); cada
+respuesta del modelo trae su consumo y se cuenta una sola vez.
+
+| Concepto | Valor |
+|---|---|
+| Período (UTC) | 5 dic, 05:26 – 7 dic, 20:10 |
+| Peticiones a Claude Opus 5.5 | 135 |
+| Tokens de entrada (sin caché) | 302 |
+| Tokens en caché (escritura, 1 hora) | 948,030 |
+| Tokens en caché (lectura) | 89,319,885 |
+| Tokens de salida | 156,677 |
+| Subagente de consulta de precios (Claude Haiku 5.5) | 2 peticiones, menos de US\$0.01 |
+
+Costo a precio de lista de la API de Claude Opus 5.5 (US\$ por millón de tokens: entrada 4, escritura de
+caché de 1 hora 8, lectura de caché 0.20, salida 20), al tipo de cambio de 444.05:
+
+| Categoría | US\$ | Colones |
+|---|---|---|
+| Entrada | 0.0012 | ₡0.53 |
+| Caché (escritura) | 7.5842 | ₡3,367.76 |
+| Caché (lectura) | 17.8640 | ₡7,932.51 |
+| Salida | 3.1335 | ₡1,391.43 |
+| **Total** | **28.5830** | **₡12,692.28** |
+
+**Costo de Claude Code atribuido (suscripción): ₡405.58** con facturación mensual (₡344.74 con
+facturación anual). Con Claude Pro el uso está incluido en el plan; el costo real es la parte de la
+suscripción que corresponde a este uso. El plan limita el uso por semana, pero esa semana también
+trabajaron otros proyectos en la misma cuenta, así que su porcentaje no se puede atribuir. Se estima
+en proporción al costo de lista, con el mismo método de la nota del P1: 12 % de la semana para
+US\$17.2730 de lista (4–5 dic), por lo tanto 12 % × 28.5830 / 17.2730 ≈ 19.86 % de una semana; fórmula
+precio mensual × (7 / 30.4375 días) × 0.1986 × 444.05. Corta a las 20:10 UTC del 7 de diciembre.
+
 ## Justificación del uso de asistentes
 
-Se usó un solo asistente (Cursor) para diseño, implementación y pruebas. Los subagentes de
-exploración de Cursor se usaron para leer el código del Proyecto 1 (contrato, C, Pascal, Fortran)
-sin saturar el contexto principal; no son un asistente distinto, sino instancias del mismo. La
-revisión crítica de solo lectura se hizo en otro chat del mismo asistente, para tener una segunda
-lectura sin el contexto del chat que escribió el código.
+Se usaron dos asistentes. **Cursor** (Matias) diseñó, implementó y probó el Proyecto 2; sus
+subagentes de exploración leyeron el código del Proyecto 1 sin saturar el contexto principal (no son
+un asistente distinto, sino instancias del mismo), y la revisión crítica de solo lectura se hizo en
+otro chat de Cursor. **Claude Code** (Diego, Mathias y Andrés, con la misma cuenta) se usó después
+para verificar los dos proyectos contra el enunciado oficial y corregir lo que encontró. Cada
+integrante trabajó con la suscripción que tenía, y un asistente distinto dio una revisión
+independiente del que escribió el código: encontró, por ejemplo, que Haskell y Racket redondeaban
+distinto (80.675 daba `80.68` en Haskell y `80.67` en Racket) y que el Test D fallaba en una carpeta
+con espacios.
 
 ## Qué hizo el asistente y qué hizo el equipo
 
@@ -102,15 +160,18 @@ lectura sin el contexto del chat que escribió el código.
 - La revisión crítica encontró un error del asistente (un beta inestable aceptado en el modo
   simular, con un aterrizaje falso) y huecos de tests y documentación; se corrigieron y quedaron
   registrados en `docs/harness/LESSONS.md`.
-- Todo el código se verificó ejecutándolo: tests rackunit, tests de Haskell, comparación de la
-  salida de texto entre ambos lenguajes y comparación con la referencia documentada del Proyecto 1.
-  El Proyecto 1 no se ejecutó en esta máquina (faltan bibliotecas de `gcc` y `gfortran`).
+- Claude Code reparó el Test D para rutas con espacios, las rutas del gate tras la reorganización
+  del repositorio, y la política de redondeo común (`Formato.hs` / `formato.rkt`) con sus pruebas.
+- Todo el código se verificó ejecutándolo: tests rackunit, tests de Haskell y comparación de la
+  salida de texto entre ambos lenguajes (Test D). Desde el 4 de diciembre el Proyecto 1 también se
+  compila y se ejecuta (`tests/proyecto1.ps1`), y la salida del P2 coincide línea por línea con la de
+  la versión en C del P1 en el caso del enunciado y en los casos de redondeo.
 
 ## Alcance de esta nota
 
-Cubre el Proyecto 2. La nota del Proyecto 1 está en [`nota-tecnica-ia-p1.md`](nota-tecnica-ia-p1.md);
-allí se declara también Claude Code, el segundo asistente, que se usó el 4 de diciembre para verificar
-los dos proyectos.
+Cubre el Proyecto 2 y el uso de Claude Code posterior al 5 de diciembre a las 05:26 UTC. La nota del
+Proyecto 1 está en [`nota-tecnica-ia-p1.md`](nota-tecnica-ia-p1.md), con el uso de Cursor del P1 y el
+de Claude Code hasta ese corte.
 
 ## Secuencia de prompts
 

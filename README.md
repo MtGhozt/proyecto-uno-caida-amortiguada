@@ -137,8 +137,9 @@ aterrizaje falso.
 
 Con la entrada anterior: $W = 1275.3$ N, $\beta_{hi} = 2600$, $\beta \approx 569.53$ N·s/m,
 $v_{\mathrm{suelo}} \approx 2.2392$ m/s $\approx 8.061$ km/h, $t_{\mathrm{suelo}} \approx 670.11$ s,
-6702 pasos. Estos números coinciden con los documentados del P1
-(`docs/revision-grupo.md`); **no se verificó ejecutando el código del P1** en esta máquina.
+6702 pasos. Es el mismo resultado del P1: ejecutados los dos, la salida de Racket coincide línea por
+línea con la de la versión en C del P1 (tabla y resumen; solo cambian el título y la línea donde el P1
+pide el modo), también en los casos de redondeo 80.675, 1.015, `-0` y 80.125.
 
 ### Tests
 
@@ -166,7 +167,7 @@ git no muestra el orden: el trabajo se subió en pocos commits.
 
 - [`docs/contrato-funcional.md`](docs/contrato-funcional.md): tipos, firmas y reglas.
 - [`docs/funcion-matematica.md`](docs/funcion-matematica.md): la función matemática, en notación de libro.
-- [`docs/nota-tecnica/nota-tecnica-ia.md`](docs/nota-tecnica/nota-tecnica-ia.md): asistente de IA usado, tokens y costo en colones.
+- [`docs/nota-tecnica/nota-tecnica-ia-p2.md`](docs/nota-tecnica/nota-tecnica-ia-p2.md): asistente de IA usado, tokens y costo en colones.
 - [`docs/prompt-proyecto-2.md`](docs/prompt-proyecto-2.md): secuencia de prompts del Proyecto 2.
 - [`docs/prompts-proyecto-1.md`](docs/prompts-proyecto-1.md): secuencia de prompts del Proyecto 1.
 - [`docs/harness/`](docs/harness/): gate, tolerancias y lecciones aprendidas.
