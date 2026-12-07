@@ -26,7 +26,9 @@ Enunciado del Proyecto 1 en Markdown: [`docs/instrucciones/enunciado.md`](docs/i
 ```
 docs/
   instrucciones/            # enunciado oficial (PDF), enunciado del P1 en Markdown y sus figuras
-  diagramas/                # diagramas NS: ns-*.md y structorizer/*.nsd
+  diagramas/                # diagramas NS del P1: <módulo>.png y diagramas-ns.pdf (para ver)
+    markdown/               #   índice (README.md) y diagramas en texto ns-*.md
+    structorizer/           #   código de Structorizer *.nsd (fuente de las imágenes)
   nota-tecnica/             # notas técnicas de IA del P1 y del P2
   planes/                   # planes y criterios de revisión ejecutados (textuales)
   harness/                  # gate, tolerancias y lecciones (P2)
@@ -57,7 +59,22 @@ README.md
 1. Leer [`docs/instrucciones/enunciado.md`](docs/instrucciones/enunciado.md) y [`docs/modelo-matematico.md`](docs/modelo-matematico.md).
 2. Revisar y confirmar el paquete: [`docs/revision-grupo.md`](docs/revision-grupo.md) (contrato + NS + C/Pascal/Fortran).
 3. Validar las tres versiones con la misma entrada y contra la solución analítica.
-4. Exportar diagramas NS a PNG/SVG para la entrega.
+4. Revisar los diagramas NS en [`docs/diagramas/diagramas-ns.pdf`](docs/diagramas/diagramas-ns.pdf).
+
+## Diseño del Proyecto 1: diagramas Nassi-Shneiderman
+
+El algoritmo está diseñado sin especificar lenguaje, con **un diagrama por módulo** (15 en total);
+C, Pascal y Fortran tienen un procedimiento o función por diagrama, con el mismo nombre y parámetros.
+Los diagramas los diseñaron Diego, Matias, Andres y Mathias.
+
+- **Todos juntos:** [`docs/diagramas/diagramas-ns.pdf`](docs/diagramas/diagramas-ns.pdf) (portada y un diagrama por página).
+- **Uno por módulo:** imágenes `docs/diagramas/<módulo>.png`; el índice con los tres formatos de cada
+  módulo (imagen, texto y Structorizer) está en [`docs/diagramas/markdown/README.md`](docs/diagramas/markdown/README.md).
+- **Fuente editable:** [`docs/diagramas/structorizer/`](docs/diagramas/structorizer/) (archivos `.nsd` de Structorizer).
+
+Programa principal (`main`):
+
+![Diagrama Nassi-Shneiderman del programa principal](docs/diagramas/main.png)
 
 ## Compilación del Proyecto 1
 
@@ -163,7 +180,7 @@ git no muestra el orden: el trabajo se subió en pocos commits.
 - [`docs/instrucciones/enunciado.md`](docs/instrucciones/enunciado.md)
 - [`docs/modelo-matematico.md`](docs/modelo-matematico.md)
 - [`docs/algoritmo.md`](docs/algoritmo.md)
-- [`docs/diagramas/`](docs/diagramas/): diagramas NS, diseñados por los miembros del equipo.
+- [`docs/diagramas/diagramas-ns.pdf`](docs/diagramas/diagramas-ns.pdf) e [índice de diagramas](docs/diagramas/markdown/README.md): diagramas NS, diseñados por los miembros del equipo.
 - [`docs/nota-tecnica/nota-tecnica-ia-p1.md`](docs/nota-tecnica/nota-tecnica-ia-p1.md): asistentes de IA del P1 (Cursor y Claude Code), tokens y costo en colones
 - [`docs/prompts-proyecto-1.md`](docs/prompts-proyecto-1.md): secuencia de prompts del P1
 - [`docs/contrato-funcional.md`](docs/contrato-funcional.md) (P2)

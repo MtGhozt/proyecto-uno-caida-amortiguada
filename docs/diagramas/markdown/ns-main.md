@@ -7,7 +7,7 @@ Orquesta el flujo según el modo. No conoce la fórmula de $f$ ni el esquema RK4
 | **Entradas** | — (los datos los obtiene `leer_entrada`) |
 | **Salidas** | código de salida (0 = éxito, 1 = error) |
 | **Llama a** | `leer_entrada`, `peso_total`, `beta_hi`, `buscar_beta`, `integrar_caida`, `mostrar_tabla`, `mostrar_salida`, `formatear_real` |
-| **Structorizer** | [`structorizer/main.nsd`](structorizer/main.nsd) |
+| **Structorizer** | [`structorizer/main.nsd`](../structorizer/main.nsd) |
 
 Firma: `caida_amortiguada`
 

@@ -7,7 +7,7 @@ Solución cerrada $v(t) = \frac{W}{\beta}(1 - e^{-\beta g t / W})$ [Spiegel83], 
 | **Entradas** | `t`, `W`, `beta`, `g` |
 | **Salidas** | $v(t)$ (m/s) |
 | **Llama a** | — |
-| **Structorizer** | [`structorizer/v_analitica.nsd`](structorizer/v_analitica.nsd) |
+| **Structorizer** | [`structorizer/v_analitica.nsd`](../structorizer/v_analitica.nsd) |
 
 Firma: `v_analitica(t: double, W: double, beta: double, g: double): double`
 

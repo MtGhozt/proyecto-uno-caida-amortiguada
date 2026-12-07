@@ -7,7 +7,7 @@ Imprime el resumen de resultados. El texto de $\beta$ depende de `e.modo` (dato 
 | **Entradas** | `e`, `W`, `beta`, `r`, `h`, `v_meta` |
 | **Salidas** | — (pantalla) |
 | **Llama a** | `formatear_real` |
-| **Structorizer** | [`structorizer/mostrar_salida.nsd`](structorizer/mostrar_salida.nsd) |
+| **Structorizer** | [`structorizer/mostrar_salida.nsd`](../structorizer/mostrar_salida.nsd) |
 
 Firma: `mostrar_salida(e: Entrada, W: double, beta: double, r: ResultadoCaida, h: double, v_meta: double)`
 

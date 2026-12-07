@@ -13,7 +13,7 @@ Coincide con `printf` de C en todos los valores que no son $-0$ (comprobado en 4
 | **Entradas** | `x`, `decimales` |
 | **Salidas** | el texto |
 | **Llama a** | — |
-| **Structorizer** | [`structorizer/formatear_real.nsd`](structorizer/formatear_real.nsd) |
+| **Structorizer** | [`structorizer/formatear_real.nsd`](../structorizer/formatear_real.nsd) |
 
 Firma: `formatear_real(x: double, decimales: int): string` (en C el texto se devuelve en un arreglo por referencia).
 

@@ -7,7 +7,7 @@ Imprime la tabla numérica $(t, v, x)$ junto a la solución analítica para veri
 | **Entradas** | `r`, `W`, `beta`, `g` |
 | **Salidas** | — (pantalla) |
 | **Llama a** | `v_analitica`, `x_analitica`, `formatear_real` |
-| **Structorizer** | [`structorizer/mostrar_tabla.nsd`](structorizer/mostrar_tabla.nsd) |
+| **Structorizer** | [`structorizer/mostrar_tabla.nsd`](../structorizer/mostrar_tabla.nsd) |
 
 Firma: `mostrar_tabla(r: ResultadoCaida, W: double, beta: double, g: double)`
 

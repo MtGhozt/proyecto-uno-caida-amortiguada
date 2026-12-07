@@ -143,7 +143,7 @@ Valor teórico (velocidad límite $W/\beta = v_{\mathrm{meta}}$): $\beta^* = 127
 
 ## Estado
 
-- [x] Diagramas NS por módulo (`docs/diagramas/*.md`) + código Structorizer (`docs/diagramas/structorizer/*.nsd`)
+- [x] Diagramas NS por módulo (`docs/diagramas/markdown/*.md`) + código Structorizer (`docs/diagramas/structorizer/*.nsd`) + imágenes (`docs/diagramas/*.png` y `docs/diagramas/diagramas-ns.pdf`)
 - [x] Parámetros congelados (con `beta_hi` derivado de la estabilidad de RK4)
 - [x] Implementaciones C, Pascal y Fortran alineadas a este contrato
 - [x] Validación cruzada compilando las tres versiones (mismos inputs → mismas salidas): `tests/proyecto1.ps1` (16 casos, texto completo)

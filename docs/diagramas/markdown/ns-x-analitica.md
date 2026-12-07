@@ -7,7 +7,7 @@ Solución cerrada $x(t) = \frac{W}{\beta}\left(t + \frac{W}{\beta g}e^{-\beta g 
 | **Entradas** | `t`, `W`, `beta`, `g` |
 | **Salidas** | $x(t)$ (m) |
 | **Llama a** | — |
-| **Structorizer** | [`structorizer/x_analitica.nsd`](structorizer/x_analitica.nsd) |
+| **Structorizer** | [`structorizer/x_analitica.nsd`](../structorizer/x_analitica.nsd) |
 
 Firma: `x_analitica(t: double, W: double, beta: double, g: double): double`
 

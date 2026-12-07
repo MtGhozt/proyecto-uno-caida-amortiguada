@@ -7,7 +7,7 @@ Un paso de Runge-Kutta de 4.º orden [Burden85, p. 248] para el sistema acoplado
 | **Entradas** | `h` (s), `v`, `x` (estado actual), `g`, `beta`, `W` (parámetros de $f$) |
 | **Salidas** | `v_sig`, `x_sig` (por referencia) |
 | **Llama a** | `f_velocidad` |
-| **Structorizer** | [`structorizer/paso_rk4.nsd`](structorizer/paso_rk4.nsd) |
+| **Structorizer** | [`structorizer/paso_rk4.nsd`](../structorizer/paso_rk4.nsd) |
 
 Firma: `paso_rk4(h: double, v: double, x: double, g: double, beta: double, W: double, v_sig: double, x_sig: double)`
 

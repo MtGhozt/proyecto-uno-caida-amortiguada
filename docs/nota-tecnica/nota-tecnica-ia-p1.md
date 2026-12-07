@@ -21,7 +21,7 @@ justificación del uso de asistentes diferentes. La nota del Proyecto 2 está en
 
 - **Diseño de los diagramas Nassi-Shneiderman:** lo hicieron los integrantes del grupo, Diego,
   Matias, Andres y Mathias. Los asistentes ayudaron a escribirlos: los borradores en texto
-  (`docs/diagramas/ns-*.md`) se generaron con Cursor y su versión en código de Structorizer
+  (`docs/diagramas/markdown/ns-*.md`) se generaron con Cursor y su versión en código de Structorizer
   (`structorizer/*.nsd`) con Claude Code, y el grupo los revisó y corrigió.
 - **El equipo** definió los requisitos, el reparto de trabajo, los criterios de revisión
   ([`planes/p1-criterios-de-revision.md`](../planes/p1-criterios-de-revision.md), escrito por Diego) y

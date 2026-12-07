@@ -7,7 +7,7 @@ Pide y valida, en este orden, los tres datos del enunciado (masa del paracaidist
 | **Entradas** | — (teclado) |
 | **Salidas** | `e: Entrada` (por referencia), `ok: lógico` (por referencia) |
 | **Llama a** | — |
-| **Structorizer** | [`structorizer/leer_entrada.nsd`](structorizer/leer_entrada.nsd) |
+| **Structorizer** | [`structorizer/leer_entrada.nsd`](../structorizer/leer_entrada.nsd) |
 
 Firma: `leer_entrada(e: Entrada, ok: boolean)`
 

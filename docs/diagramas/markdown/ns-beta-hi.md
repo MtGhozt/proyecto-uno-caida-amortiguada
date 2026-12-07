@@ -7,7 +7,7 @@ Mayor $\beta$ admitido: $\beta_{hi} = Z_{ESTABLE}\,W/(g\,h)$. Con él $|h\lambda
 | **Entradas** | `W`, `g`, `h` |
 | **Salidas** | $\beta_{hi}$ (N·s/m) |
 | **Llama a** | — |
-| **Structorizer** | [`structorizer/beta_hi.nsd`](structorizer/beta_hi.nsd) |
+| **Structorizer** | [`structorizer/beta_hi.nsd`](../structorizer/beta_hi.nsd) |
 
 Firma: `beta_hi(W: double, g: double, h: double): double`
 

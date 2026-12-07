@@ -7,7 +7,7 @@ Agrega la fila $(t, v, x)$ a la tabla del resultado (si hay capacidad).
 | **Entradas** | `r` (por referencia), `t`, `v`, `x` |
 | **Salidas** | `r.n_filas`, `r.filas` actualizados |
 | **Llama a** | — |
-| **Structorizer** | [`structorizer/registrar_fila.nsd`](structorizer/registrar_fila.nsd) |
+| **Structorizer** | [`structorizer/registrar_fila.nsd`](../structorizer/registrar_fila.nsd) |
 
 Firma: `registrar_fila(r: ResultadoCaida, t: double, v: double, x: double)`
 

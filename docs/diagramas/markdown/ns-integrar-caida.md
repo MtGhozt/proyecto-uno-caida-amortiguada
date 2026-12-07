@@ -7,7 +7,7 @@ Avanza el sistema con `paso_rk4` desde $t=0, v=0, x=0$ hasta que $x \ge H$. El Ã
 | **Entradas** | `W`, `beta`, `altura`, `g`, `h` |
 | **Salidas** | `r: ResultadoCaida` (por referencia) |
 | **Llama a** | `paso_rk4`, `registrar_fila` |
-| **Structorizer** | [`structorizer/integrar_caida.nsd`](structorizer/integrar_caida.nsd) |
+| **Structorizer** | [`structorizer/integrar_caida.nsd`](../structorizer/integrar_caida.nsd) |
 
 Firma: `integrar_caida(W: double, beta: double, altura: double, g: double, h: double, r: ResultadoCaida)`
 

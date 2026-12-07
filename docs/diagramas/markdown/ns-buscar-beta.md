@@ -7,7 +7,7 @@ Bisección de $\beta$ hasta $|v_{suelo}(\beta) - v_{meta}| \le tol_v$. Más $\be
 | **Entradas** | `W`, `altura`, `g`, `h`, `v_meta`, `tol_v` |
 | **Salidas** | `beta`, `hay_bracket`, `encontrado` (por referencia) |
 | **Llama a** | `beta_hi`, `integrar_caida` |
-| **Structorizer** | [`structorizer/buscar_beta.nsd`](structorizer/buscar_beta.nsd) |
+| **Structorizer** | [`structorizer/buscar_beta.nsd`](../structorizer/buscar_beta.nsd) |
 
 Firma: `buscar_beta(W: double, altura: double, g: double, h: double, v_meta: double, tol_v: double, beta: double, hay_bracket: boolean, encontrado: boolean)`
 
