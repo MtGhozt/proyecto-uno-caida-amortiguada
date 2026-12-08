@@ -71,12 +71,4 @@ Buscar $\beta > 0$ (p. ej. **bisección** o búsqueda por intervalos) tal que la
 
 ## Runge-Kutta 4 (recordatorio)
 
-$$
-\begin{aligned}
-k_1 &= h f(t_i, w_i)\\
-k_2 &= h f(t_i+h/2, w_i+k_1/2)\\
-k_3 &= h f(t_i+h/2, w_i+k_2/2)\\
-k_4 &= h f(t_i+h, w_i+k_3)\\
-w_{i+1} &= w_i + (k_1+2k_2+2k_3+k_4)/6
-\end{aligned}
-$$
+[`Rounge-Kutta-Orden4/Metodo-Runge-Kutta-Orden4.md`](../Rounge-Kutta-Orden4/Metodo-Runge-Kutta-Orden4.md)
