@@ -99,7 +99,7 @@ Briefly inform the user about the task result and perform any follow-up actions 
 ~~~text
 Analiza la carpeta Rounge-Kutta-Orden4, el archivo Metodo-Runge-Kutta-Orden4.md posee la implementación del método de Runge-Kutta de orden 4 tomada desde un libro oficial de metodos numericos de mi universidad, las capturas de la fuente original se encuentran en Capturas-Metodo-Runge-Kutta-Orden4.md, sin embargo prefiero que veas el documento Metodo-Runge-Kutta-Orden4.md porque está todo en formato markdown y es más fácil y barato en tokens de analizar, debes basarte en este algoritmo para este proyecto, existe una implementación en código R que sirve como ejemplificación, sin embargo este lenguaje no
 será el que se utilizará, se debe utilizar C, Fortran y Pascal. Debe de realizarse con correcta modularidad, desacoplamiento y enlace de funciones, además de que debe de ser estructurado. Se debe poder tener separado las impresiones del cálculo, porque permite cambiar la forma en que se presenta el programa
-al usuario sin modificar el cálculo, además de que permite cambiar la forma en que se presenta el programa al usuario sin modificar el cálculo. Se debe de tener un contrato para cada módulo, además de que se debe de tener un diagrama Nassi-Schneiderman para cada módulo.
+al usuario sin modificar el cálculo. Se debe de tener un contrato para cada módulo, además de que se debe de tener un diagrama Nassi-Schneiderman para cada módulo.
 ~~~
 
 Resultado: el asistente dio su opinión (diagrama, revisión del grupo y luego código) y preguntó el
