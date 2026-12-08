@@ -2,8 +2,15 @@
 
 Repositorio de los **Proyectos programados 1 y 2** (IC4700 Lenguajes de Programación) sobre la caída amortiguada de un paracaidista con Runge-Kutta 4:
 
-- **Proyecto 1** (paradigma imperativo, programación estructurada): **C**, **Pascal** y **Fortran**.
-- **Proyecto 2** (paradigma funcional): **Haskell** y **Scheme**, este en dos versiones: **Racket Scheme** y **Scheme estándar (R7RS)**. Ver [Proyecto 2](#proyecto-2-paradigma-funcional).
+## Estudiantes:
+
+  - Diego Bonilla Solano - Carné: 2025083948 
+  - Andrés Esteban Cordero Mata - Carné: 2025075733 
+  - Matias Benavides Sandoval - Carné: 2025102376 
+  - Mathias Viquez Leiva - Carné: 2025088534
+
+**Proyecto 1** (paradigma imperativo, programación estructurada): **C**, **Pascal** y **Fortran**.
+**Proyecto 2** (paradigma funcional): **Haskell** y **Scheme**, este en dos versiones: **Racket Scheme** y **Scheme estándar (R7RS)**. Ver [Proyecto 2](#proyecto-2-paradigma-funcional).
 
 Enunciado oficial de ambos: [`docs/instrucciones/Proyectos_Proyecto_2026-2-1.pdf`](docs/instrucciones/Proyectos_Proyecto_2026-2-1.pdf).
 
