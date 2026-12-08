@@ -39,6 +39,4 @@ El diseño de los diagramas lo hicieron los integrantes del grupo: Diego, Matias
 - **Programación estructurada estricta**: sólo secuencia, selección e iteración; una entrada y una salida por módulo (sin `return`/`exit`/`break` intermedios).
 - Los archivos `.nsd` declaran las palabras clave en español (`mientras`, `para … hasta`, `LEER`, `ESCRIBIR`, `devolver`) en sus atributos de raíz; los subprogramas incluyen `tipos_y_constantes`.
 
-## Exportación para la entrega
 
-Los 15 diagramas ya exportados están en `docs/diagramas/`:
