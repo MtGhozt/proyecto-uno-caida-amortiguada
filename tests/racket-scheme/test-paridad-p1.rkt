@@ -1,6 +1,6 @@
 #lang racket/base
-;; Test F: coincidencia con los valores del Proyecto 1 documentados en docs/revision-grupo.md
-;; y docs/algoritmo.md (beta ~ 569.53, v_suelo ~ 2.2392, t_suelo ~ 670.11, 6702 pasos).
+;; Test F: coincidencia con los valores del Proyecto 1 documentados en docs/contrato-funcional.md
+;; (resultado de referencia: beta ~ 569.53, v_suelo ~ 2.2392, t_suelo ~ 670.11, 6702 pasos).
 ;; Compara contra numeros documentados; no ejecuta el codigo del Proyecto 1.
 (require rackunit
          "../../proyecto2/racket-scheme/tipos.rkt"

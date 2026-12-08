@@ -64,9 +64,8 @@ README.md
 ## Cómo empezar (equipo)
 
 1. Leer [`docs/instrucciones/enunciado.md`](docs/instrucciones/enunciado.md) y [`docs/modelo-matematico.md`](docs/modelo-matematico.md).
-2. Revisar y confirmar el paquete: [`docs/revision-grupo.md`](docs/revision-grupo.md) (contrato + NS + C/Pascal/Fortran).
-3. Validar las tres versiones con la misma entrada y contra la solución analítica.
-4. Revisar los diagramas NS en [`docs/diagramas/diagramas-ns.pdf`](docs/diagramas/diagramas-ns.pdf).
+2. Validar las tres versiones con la misma entrada y contra la solución analítica.
+3. Revisar los diagramas NS en [`docs/diagramas/diagramas-ns.pdf`](docs/diagramas/diagramas-ns.pdf).
 
 ## Diseño del Proyecto 1: diagramas Nassi-Shneiderman
 
@@ -180,7 +179,7 @@ powershell -ExecutionPolicy Bypass -File tests/paridad.ps1       # Test D: Haske
 | C | $\beta_{hi} \approx 2600$ para $W = 1275.3$, la integración con `beta_hi` no diverge y un beta mayor se rechaza |
 | D | Haskell, Racket Scheme y Scheme R7RS dan el **texto completo idéntico** y el mismo código de salida (18 casos, incluidas entradas inválidas y el redondeo de 80.125, 80.675, 1.015, `-0` y `-0.0`) |
 | E | Validación de entrada (masas, altura, beta, texto no numérico, argumentos) |
-| F | Coincidencia con los valores documentados del Proyecto 1 (`docs/revision-grupo.md`); no ejecuta el P1 |
+| F | Coincidencia con los valores documentados del Proyecto 1 (resultado de referencia en `docs/contrato-funcional.md`); no ejecuta el P1 |
 
 El flujo de trabajo es el de [`AGENTS.md`](AGENTS.md) y `docs/harness/` (test primero, ver que falla,
 cambio mínimo, gate). La versión inicial y las correcciones de Racket se hicieron así; las

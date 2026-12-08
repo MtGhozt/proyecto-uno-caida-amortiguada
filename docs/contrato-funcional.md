@@ -198,4 +198,4 @@ Qué cambia entre las dos versiones de Scheme (el algoritmo y los nombres son lo
 
 $W = 1275.3$ N; $\beta_{hi} = 2600.0$; $\beta \approx 569.53$ N·s/m;
 $v_{\mathrm{suelo}} \approx 2.2392$ m/s $\approx 8.061$ km/h; $t_{\mathrm{suelo}} \approx 670.11$ s;
-6702 pasos RK4 (`revision-grupo.md`).
+6702 pasos RK4, igual que el P1 con la misma entrada.

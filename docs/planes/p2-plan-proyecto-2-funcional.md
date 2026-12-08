@@ -113,7 +113,7 @@ cd src/haskell; ghc -O2 -o caida Main.hs; ./caida
 - **C** `beta_hi≈2600` con `W=1275.3`; integración con `beta_hi` no diverge (`aterrizo`, `v_suelo>0`).
 - **D** paridad Haskell ↔ Racket por `tests/paridad.ps1` (mismo stdin, comparar valores clave a tolerancia 1e-6).
 - **E** validación: modo fuera de {1,2}, masa paracaidista <=0, impedimenta <0, altura <=0, beta <=0 en modo 1, entrada no numérica.
-- **F** paridad con P1: beta≈569.53, v_suelo≈2.2392, t_suelo≈670.11 s, 6702 pasos (valores de [docs/revision-grupo.md](docs/revision-grupo.md)).
+- **F** paridad con P1: beta≈569.53, v_suelo≈2.2392, t_suelo≈670.11 s, 6702 pasos (valores del resultado de referencia de `docs/contrato-funcional.md`).
 
 ## Orden de ejecución
 
