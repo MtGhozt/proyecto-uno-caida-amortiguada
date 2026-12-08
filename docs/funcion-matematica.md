@@ -1,8 +1,9 @@
 # La función matemática que describen los programas
 
 Documento exigido por el enunciado del Proyecto 2: la función que calculan los programas,
-escrita como se escribiría en un libro de texto de matemáticas. Los programas en Haskell y en
-Scheme (Racket) son implementaciones directas de las funciones definidas aquí.
+escrita como se escribiría en un libro de texto de matemáticas. Los programas en Haskell, en
+Racket Scheme y en Scheme estándar (R7RS) son implementaciones directas de las funciones definidas
+aquí.
 
 ## 1. Datos y parámetros
 

@@ -1,8 +1,8 @@
 #lang racket/base
 ;; Test E: validacion de entrada (funciones puras).
 (require rackunit
-         "../../proyecto2/scheme/tipos.rkt"
-         "../../proyecto2/scheme/validacion.rkt")
+         "../../proyecto2/racket-scheme/tipos.rkt"
+         "../../proyecto2/racket-scheme/validacion.rkt")
 
 ;; parsear-numero
 (check-equal? (parsear-numero "80") (valido 80.0))

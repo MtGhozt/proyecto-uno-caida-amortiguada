@@ -1,9 +1,9 @@
 #lang racket/base
 ;; Test B: investigacion, modo 2 (buscar beta) con 80 kg + 50 kg desde 1500 m.
 (require rackunit
-         "../../proyecto2/scheme/constantes.rkt"
-         "../../proyecto2/scheme/tipos.rkt"
-         "../../proyecto2/scheme/nucleo.rkt")
+         "../../proyecto2/racket-scheme/constantes.rkt"
+         "../../proyecto2/racket-scheme/tipos.rkt"
+         "../../proyecto2/racket-scheme/nucleo.rkt")
 
 (define entrada-ref (entrada 80.0 50.0 1500.0 'buscar))
 (define resuelta (resolver-caida entrada-ref))

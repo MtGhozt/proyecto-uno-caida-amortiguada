@@ -2,8 +2,8 @@
 ;; El borde de entrada se prueba con puertos de cadena: sin consola ni archivos.
 (require rackunit
          racket/port
-         "../../proyecto2/scheme/tipos.rkt"
-         "../../proyecto2/scheme/entrada.rkt")
+         "../../proyecto2/racket-scheme/tipos.rkt"
+         "../../proyecto2/racket-scheme/entrada.rkt")
 
 ;; Devuelve (values resultado texto-impreso) al leer `texto` como entrada estandar.
 (define (leer texto modo)

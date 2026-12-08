@@ -1,9 +1,9 @@
 #lang racket/base
 ;; Test C: estabilidad de beta_hi = z_estable * W / (g * h).
 (require rackunit
-         "../../proyecto2/scheme/constantes.rkt"
-         "../../proyecto2/scheme/tipos.rkt"
-         "../../proyecto2/scheme/nucleo.rkt")
+         "../../proyecto2/racket-scheme/constantes.rkt"
+         "../../proyecto2/racket-scheme/tipos.rkt"
+         "../../proyecto2/racket-scheme/nucleo.rkt")
 
 (define w (peso-total 80.0 50.0 gravedad))
 

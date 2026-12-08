@@ -3,8 +3,8 @@
 ;; y docs/algoritmo.md (beta ~ 569.53, v_suelo ~ 2.2392, t_suelo ~ 670.11, 6702 pasos).
 ;; Compara contra numeros documentados; no ejecuta el codigo del Proyecto 1.
 (require rackunit
-         "../../proyecto2/scheme/tipos.rkt"
-         "../../proyecto2/scheme/nucleo.rkt")
+         "../../proyecto2/racket-scheme/tipos.rkt"
+         "../../proyecto2/racket-scheme/nucleo.rkt")
 
 (define sim (valido-valor (resolver-caida (entrada 80.0 50.0 1500.0 'buscar))))
 (define r (simulacion-resultado sim))

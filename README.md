@@ -3,7 +3,7 @@
 Repositorio de los **Proyectos programados 1 y 2** (IC4700 Lenguajes de Programación) sobre la caída amortiguada de un paracaidista con Runge-Kutta 4:
 
 - **Proyecto 1** (paradigma imperativo, programación estructurada): **C**, **Pascal** y **Fortran**.
-- **Proyecto 2** (paradigma funcional): **Haskell** y **Scheme** (Racket). Ver [Proyecto 2](#proyecto-2-paradigma-funcional).
+- **Proyecto 2** (paradigma funcional): **Haskell** y **Scheme**, este en dos versiones: **Racket Scheme** y **Scheme estándar (R7RS)**. Ver [Proyecto 2](#proyecto-2-paradigma-funcional).
 
 Enunciado oficial de ambos: [`docs/instrucciones/Proyectos_Proyecto_2026-2-1.pdf`](docs/instrucciones/Proyectos_Proyecto_2026-2-1.pdf).
 
@@ -44,14 +44,18 @@ proyecto1/
   fortran/                  # P1: implementación Fortran
 proyecto2/
   haskell/                  # P2: implementación Haskell (funcional)
-  scheme/                   # P2: implementación Racket (funcional)
+  racket-scheme/            # P2: implementación Racket Scheme (funcional)
+  scheme/                   # P2: implementación en Scheme estándar R7RS (funcional)
+    caida/                  #   bibliotecas R7RS (*.sld), una por módulo
+    main.scm                #   programa principal
 Rounge-Kutta-Orden4/        # método numérico RK4: descripción y capturas de la fuente
   Metodo-Runge-Kutta-Orden4.md            # descripción del método en Markdown
   Capturas-Metodo-Runge-Kutta-Orden4.md   # imágenes de la fuente oficial del método
 tests/
   proyecto1.ps1             # P1: C, Pascal y Fortran con la misma entrada (16 casos)
-  scheme/                   # P2: tests rackunit (A, B, C, E, F y presentación)
-  paridad.ps1               # P2: Test D, Haskell contra Racket
+  racket-scheme/            # P2: tests rackunit de Racket Scheme (A, B, C, E, F y presentación)
+  scheme/pruebas.scm        # P2: los mismos tests en Scheme R7RS
+  paridad.ps1               # P2: Test D, Haskell, Racket Scheme y Scheme R7RS
 AGENTS.md                   # P2: reglas, gate y bucle TDD
 CONTRIBUTING.md
 README.md
@@ -103,18 +107,29 @@ powershell -ExecutionPolicy Bypass -File tests/proyecto1.ps1
 ## Proyecto 2 (paradigma funcional)
 
 Resuelve **el mismo problema** que el Proyecto 1 (misma física, mismas constantes, mismo caso de
-referencia), pero en **Haskell** y **Scheme (Racket)**, con un **núcleo puro e inmutable**
+referencia), pero en **Haskell** y **Scheme**, con un **núcleo puro e inmutable**
 (`pesoTotal`, `fVelocidad`, `pasoRk4`, `integrarCaida`, `buscarBeta`, `vAnalitica`, `xAnalitica`)
 y la E/S confinada a un borde delgado (`leerEntrada`, `mostrarTabla`, `mostrarSalida`, `main`).
 Contrato: [`docs/contrato-funcional.md`](docs/contrato-funcional.md). La función matemática que
 describen los programas: [`docs/funcion-matematica.md`](docs/funcion-matematica.md).
 
-**Herramientas:** [Racket](https://racket-lang.org/) 9.x y [GHC](https://www.haskell.org/ghc/) 9.x
-(ver [`docs/harness/TESTING.md`](docs/harness/TESTING.md) para el PATH en Windows).
+Scheme está en dos versiones con el mismo algoritmo, los mismos módulos y los mismos nombres de
+funciones (los de los diagramas Nassi-Shneiderman del P1):
+
+- **Racket Scheme** ([`proyecto2/racket-scheme/`](proyecto2/racket-scheme/)): Racket, un dialecto
+  de Scheme; usa comodidades propias de Racket (`struct`, módulos, formato y expresiones regulares).
+- **Scheme estándar R7RS** ([`proyecto2/scheme/`](proyecto2/scheme/)): solo las bibliotecas
+  `(scheme ...)` del estándar R7RS, sin nada de Racket. Se probó con
+  [Gauche](https://practical-scheme.net/gauche/) 0.9.15. Las diferencias con la versión de Racket
+  están en [`docs/contrato-funcional.md`](docs/contrato-funcional.md#mapa-de-módulos).
+
+**Herramientas:** [GHC](https://www.haskell.org/ghc/) 9.x, [Racket](https://racket-lang.org/) 9.x
+y Gauche 0.9.15 (`gosh`) (ver [`docs/harness/TESTING.md`](docs/harness/TESTING.md) para instalarlo
+y para el PATH en Windows).
 
 ### Ejecutar
 
-Ambos programas piden los **tres datos del enunciado**, una línea por dato: `peso del paracaidista`,
+Los tres programas piden los **tres datos del enunciado**, una línea por dato: `peso del paracaidista`,
 `peso de la impedimenta` y `altura`, y **buscan beta** con la bisección. Caso de la pregunta de
 investigación (80 kg + 50 kg, 1500 m):
 
@@ -125,8 +140,11 @@ investigación (80 kg + 50 kg, 1500 m):
 ```
 
 ```powershell
-# Scheme (Racket), desde la raiz del repo
-racket proyecto2/scheme/main.rkt
+# Racket Scheme, desde la raiz del repo
+racket proyecto2/racket-scheme/main.rkt
+
+# Scheme estandar R7RS (Gauche), desde la raiz del repo
+gosh -r7 -I proyecto2/scheme proyecto2/scheme/main.scm
 
 # Haskell
 cd proyecto2/haskell
@@ -134,7 +152,8 @@ ghc -O2 -o caida Main.hs
 ./caida
 ```
 
-Opcional: `--beta X` simula con un beta dado en lugar de buscarlo (`racket proyecto2/scheme/main.rkt --beta 569.53`).
+Opcional: `--beta X` simula con un beta dado en lugar de buscarlo (`racket proyecto2/racket-scheme/main.rkt --beta 569.53`
+o `gosh -r7 -I proyecto2/scheme proyecto2/scheme/main.scm --beta 569.53`).
 Se rechaza un $X$ mayor que $\beta_{hi} = 2W/(g\cdot h)$ (2600 para este caso), porque RK4 diverge y daría un
 aterrizaje falso.
 
@@ -142,14 +161,16 @@ Con la entrada anterior: $W = 1275.3$ N, $\beta_{hi} = 2600$, $\beta \approx 569
 $v_{\mathrm{suelo}} \approx 2.2392$ m/s $\approx 8.061$ km/h, $t_{\mathrm{suelo}} \approx 670.11$ s,
 6702 pasos. Es el mismo resultado del P1: ejecutados los dos, la salida de Racket coincide línea por
 línea con la de la versión en C del P1 (tabla y resumen; solo cambian el título y la línea donde el P1
-pide el modo), también en los casos de redondeo 80.675, 1.015, `-0` y 80.125.
+pide el modo), también en los casos de redondeo 80.675, 1.015, `-0` y 80.125. Las tres versiones
+del P2 dan el mismo texto (Test D).
 
 ### Tests
 
 ```powershell
-raco test tests/scheme                                          # A, B, C, E, F, integración, entrada y presentación
+raco test tests/racket-scheme                                   # Racket Scheme: A, B, C, E, F, integración, entrada y presentación
+gosh -r7 -I proyecto2/scheme tests/scheme/pruebas.scm           # los mismos, en Scheme R7RS
 cd proyecto2/haskell; ghc -O2 -Wall -o test-caida TestMain.hs; ./test-caida; cd ../..  # los mismos, en Haskell
-powershell -ExecutionPolicy Bypass -File tests/paridad.ps1       # Test D: Haskell contra Racket
+powershell -ExecutionPolicy Bypass -File tests/paridad.ps1       # Test D: Haskell, Racket Scheme y Scheme R7RS
 ```
 
 | Test | Qué comprueba |
@@ -157,14 +178,16 @@ powershell -ExecutionPolicy Bypass -File tests/paridad.ps1       # Test D: Haske
 | A | RK4 contra la solución analítica en cada fila de la tabla |
 | B | Buscar beta, 80/50/1500: `abs(v_suelo - 20/9) <= 0.05`, beta en 500..650, `t_suelo` ≈ 670 s; sin bracket y sin convergencia |
 | C | $\beta_{hi} \approx 2600$ para $W = 1275.3$, la integración con `beta_hi` no diverge y un beta mayor se rechaza |
-| D | Haskell y Racket dan el **texto completo idéntico** y el mismo código de salida (18 casos, incluidas entradas inválidas y el redondeo de 80.125, 80.675, 1.015, `-0` y `-0.0`) |
+| D | Haskell, Racket Scheme y Scheme R7RS dan el **texto completo idéntico** y el mismo código de salida (18 casos, incluidas entradas inválidas y el redondeo de 80.125, 80.675, 1.015, `-0` y `-0.0`) |
 | E | Validación de entrada (masas, altura, beta, texto no numérico, argumentos) |
 | F | Coincidencia con los valores documentados del Proyecto 1 (`docs/revision-grupo.md`); no ejecuta el P1 |
 
 El flujo de trabajo es el de [`AGENTS.md`](AGENTS.md) y `docs/harness/` (test primero, ver que falla,
 cambio mínimo, gate). La versión inicial y las correcciones de Racket se hicieron así; las
-correcciones de Haskell de la revisión crítica se escribieron junto con sus tests. El historial de
-git no muestra el orden: el trabajo se subió en pocos commits.
+correcciones de Haskell de la revisión crítica se escribieron junto con sus tests. La versión R7RS
+se tradujo de la de Racket junto con sus pruebas, que son las de `tests/racket-scheme` llevadas a
+R7RS, más las de `flotante->exacto`. El historial de git no muestra el orden: el trabajo se subió en
+pocos commits.
 
 ### Documentación del Proyecto 2
 

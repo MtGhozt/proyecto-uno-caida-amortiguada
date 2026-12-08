@@ -9,6 +9,8 @@
 *.out
 caida
 main
+# ...pero no la carpeta de bibliotecas R7RS (caida/*.sld), que es codigo fuente del P2
+!proyecto2/scheme/caida/
 *.ppu
 *.lib
 *.exp
@@ -25,7 +27,7 @@ link*.res
 ppas.bat
 ppas.sh
 
-# Haskell (GHC) y Racket (Proyecto 2)
+# Haskell (GHC) y Racket Scheme (Proyecto 2)
 *.hi
 *.dyn_hi
 *.dyn_o

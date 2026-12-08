@@ -151,3 +151,29 @@ Fix: instalador oficial de racket-lang.org con aprobación explícita del usuari
 downloads.haskell.org verificando el `SHA256SUMS` publicado.
 Guard: no saltarse la verificación de integridad; verificar con el checksum del propio sitio
 cuando exista.
+
+## P2 — En Gauche, `exact` de un flotante no da su valor binario exacto
+Síntoma: al pasar `formatear-real` a R7RS con `(round (* (exact x) escala))`, 80.675 daba `80.68`
+en Gauche y `80.67` en Racket, Haskell y el P1.
+Causa raíz: R7RS no obliga a que `exact` devuelva el valor binario exacto. Gauche devuelve el
+racional más simple dentro de la precisión del flotante: `(exact 80.675)` = `3227/40`, mientras el
+flotante vale 80.67499...; `(exact 0.1)` = `1/10`. Racket (`inexact->exact`) y Haskell
+(`toRational`) dan el valor exacto.
+Fix: `flotante->exacto` en `proyecto2/scheme/caida/formato.sld`: multiplica (o divide) el flotante
+por 2, que es exacto, hasta que es un entero menor que 2^53, y solo entonces usa `exact`.
+Guard: `tests/scheme/pruebas.scm` compara `flotante->exacto` de 80.675, 0.1, 1e20 y 2^60 contra el
+valor que da Racket, y el Test D incluye 80.675 y 1.015.
+
+## P2 — Gauche se instala sin permisos de administrador
+Síntoma: el `.msi` de Gauche instala para todo el sistema.
+Fix: extraerlo con `msiexec /a <msi> /qn TARGETDIR=%USERPROFILE%\Gauche` (instalación
+administrativa: solo copia los archivos). La firma `.asc` se verificó con `gpg` contra la llave de
+Shiro Kawai (B156 37B1 D597 2758 634E 8B7A 029E B124 FDDC 5F0F).
+Guard: `gosh -V` debe decir `(languages scheme r5rs r7rs)`.
+
+## P2 — `.gitignore` escondía la carpeta `proyecto2/scheme/caida/`
+Síntoma: las pruebas pasaban, pero `git status` no mostraba las bibliotecas `caida/*.sld`.
+Causa raíz: la regla `caida` del `.gitignore` (para el ejecutable del P1) también ignora cualquier
+carpeta llamada `caida`, y R7RS exige que la biblioteca `(caida nucleo)` esté en `caida/nucleo.sld`.
+Fix: excepción `!proyecto2/scheme/caida/` justo después de la regla.
+Guard: tras crear archivos nuevos, `git status --untracked-files=all` y `git check-ignore -v`.

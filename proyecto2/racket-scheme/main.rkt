@@ -1,8 +1,8 @@
 #lang racket/base
-;; Proyecto 2 (Racket): caida amortiguada. `main` solo orquesta la E/S;
-;; la fisica vive en nucleo.rkt (puro).
-;; Ejecutar:  racket proyecto2/scheme/main.rkt              (busca beta; datos 80, 50, 1500)
-;;            racket proyecto2/scheme/main.rkt --beta 569.53  (simula con ese beta)
+;; Proyecto 2 (Racket Scheme): caida amortiguada. `main` solo orquesta la E/S;
+;; la fisica vive en nucleo.rkt (puro). La version en Scheme estandar R7RS esta en proyecto2/scheme.
+;; Ejecutar:  racket proyecto2/racket-scheme/main.rkt              (busca beta; datos 80, 50, 1500)
+;;            racket proyecto2/racket-scheme/main.rkt --beta 569.53  (simula con ese beta)
 (require "constantes.rkt"
          "tipos.rkt"
          "nucleo.rkt"
@@ -34,7 +34,7 @@
 
 ;; args: lista de argumentos de la linea de comandos.
 (define (main args)
-  (displayln "Proyecto dos: caida amortiguada (Racket)")
+  (displayln "Proyecto dos: caida amortiguada (Racket Scheme)")
   (define modo (parsear-argumentos args))
   (cond
     [(invalido? modo) (fallar (invalido-mensaje modo))]

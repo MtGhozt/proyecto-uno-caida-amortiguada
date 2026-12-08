@@ -1,7 +1,7 @@
-# Test D: paridad Haskell <-> Racket (Proyecto 2).
-# Compila el programa Haskell (en una carpeta temporal), ejecuta los dos programas con la misma entrada y compara la salida COMPLETA (texto) y el codigo de salida. 
-#Solo se normalizan los fines de linea (Haskell escribe CRLF en Windows y Racket LF) y el nombre del lenguaje de la primera linea. 
-# Incluye un empate exacto de redondeo (80.125 kg con%.2f): ambos deben dar 80.12, como printf de C.
+# Test D: paridad Haskell <-> Racket Scheme <-> Scheme R7RS (Proyecto 2).
+# Compila el programa Haskell (en una carpeta temporal), ejecuta los tres programas con la misma entrada y compara la salida COMPLETA (texto) y el codigo de salida contra la de Haskell.
+# Solo se normalizan los fines de linea (Haskell escribe CRLF en Windows; Racket y Gauche, LF) y el nombre del lenguaje de la primera linea.
+# Incluye un empate exacto de redondeo (80.125 kg con %.2f): los tres deben dar 80.12, como printf de C.
 # Uso (desde la raiz del repo):
 #   powershell -ExecutionPolicy Bypass -File tests/paridad.ps1
 # Solo ASCII: Windows PowerShell 5.1 lee los .ps1 sin BOM como ANSI.
@@ -13,9 +13,10 @@ $raiz = Split-Path -Parent $PSScriptRoot
 # prueban las rutas de instalacion de Matias, por comodidad.
 $rutasDeRespaldo = @(
     'C:\Users\Matias\ghc\ghc-9.8.2-x86_64-unknown-mingw32\bin',
-    'C:\Users\Matias\Racket'
+    'C:\Users\Matias\Racket',
+    (Join-Path $env:USERPROFILE 'Gauche\Gauche\bin')
 )
-foreach ($herramienta in 'ghc', 'racket', 'raco') {
+foreach ($herramienta in 'ghc', 'racket', 'raco', 'gosh') {
     if (-not (Get-Command $herramienta -ErrorAction SilentlyContinue)) {
         foreach ($ruta in $rutasDeRespaldo) {
             if (Test-Path $ruta) { $env:Path = "$ruta;$env:Path" }
@@ -31,7 +32,11 @@ $tmp = Join-Path $env:TEMP 'caida-paridad'
 New-Item -ItemType Directory -Force $tmp | Out-Null
 $exeHaskell = Join-Path $tmp 'caida.exe'
 $dirHaskell = Join-Path $raiz 'proyecto2\haskell'
-$mainRkt = Join-Path $raiz 'proyecto2\scheme\main.rkt'
+$mainRkt = Join-Path $raiz 'proyecto2\racket-scheme\main.rkt'
+$dirScheme = Join-Path $raiz 'proyecto2\scheme'
+$mainScm = Join-Path $dirScheme 'main.scm'
+# Argumentos de Gauche para la version R7RS: modo R7RS y la carpeta de las bibliotecas caida/.
+$argsScheme = @('-r7', '-I', $dirScheme, $mainScm)
 
 Write-Host 'Compilando Haskell...'
 & ghc -O2 "-i$dirHaskell" -outputdir $tmp -o $exeHaskell (Join-Path $dirHaskell 'Main.hs') | Out-Null
@@ -77,21 +82,31 @@ function Invoke-Programa {
 # Fines de linea a LF y el nombre del lenguaje de la primera linea a "(X)".
 function ConvertTo-Normalizado {
     param([string]$Texto)
-    ($Texto -replace "`r`n", "`n") -replace '^(Proyecto dos: caida amortiguada) \((Haskell|Racket)\)', '$1 (X)'
+    ($Texto -replace "`r`n", "`n") -replace '^(Proyecto dos: caida amortiguada) \((Haskell|Racket Scheme|Scheme)\)', '$1 (X)'
 }
 
 # Primera linea que difiere, para el mensaje de error.
 function Get-PrimeraDiferencia {
-    param([string]$A, [string]$B)
+    param([string]$A, [string]$B, [string]$NombreB)
     $la = $A -split "`n"
     $lb = $B -split "`n"
     $n = [math]::Max($la.Count, $lb.Count)
     for ($i = 0; $i -lt $n; $i++) {
         $x = if ($i -lt $la.Count) { $la[$i] } else { '<falta>' }
         $y = if ($i -lt $lb.Count) { $lb[$i] } else { '<falta>' }
-        if ($x -ne $y) { return "linea $($i + 1): Haskell=[$x] Racket=[$y]" }
+        if ($x -ne $y) { return "linea $($i + 1): Haskell=[$x] $NombreB=[$y]" }
     }
     'sin diferencia de lineas'
+}
+
+# Ejecuta los tres programas con la misma entrada; el primero (Haskell) es la referencia.
+function Invoke-Todos {
+    param([string[]]$Argumentos, [string]$Entrada)
+    @(
+        [pscustomobject]@{ Nombre = 'Haskell';       R = (Invoke-Programa $exeHaskell $Argumentos $Entrada) },
+        [pscustomobject]@{ Nombre = 'Racket Scheme'; R = (Invoke-Programa 'racket' (@($mainRkt) + $Argumentos) $Entrada) },
+        [pscustomobject]@{ Nombre = 'Scheme R7RS';   R = (Invoke-Programa 'gosh' ($argsScheme + $Argumentos) $Entrada) }
+    )
 }
 
 # --- casos ------------------------------------------------------------------------------
@@ -125,22 +140,19 @@ $invalidos = @(
 $fallos = 0
 
 foreach ($caso in $casos) {
-    $hs = Invoke-Programa $exeHaskell $caso.Argumentos $caso.Entrada
-    $rkt = Invoke-Programa 'racket' (@($mainRkt) + $caso.Argumentos) $caso.Entrada
+    $todos = Invoke-Todos $caso.Argumentos $caso.Entrada
+    $referencia = ConvertTo-Normalizado $todos[0].R.Salida
     $problemas = @()
-    if ($hs.Codigo -ne 0) { $problemas += "Haskell salio con codigo $($hs.Codigo): $($hs.Errores)" }
-    if ($rkt.Codigo -ne 0) { $problemas += "Racket salio con codigo $($rkt.Codigo): $($rkt.Errores)" }
-    $a = ConvertTo-Normalizado $hs.Salida
-    $b = ConvertTo-Normalizado $rkt.Salida
-    if ($a -cne $b) { $problemas += "salida distinta, " + (Get-PrimeraDiferencia $a $b) }
-    if ($a.Length -lt 100) { $problemas += 'la salida es demasiado corta: no se comparo nada' }
-    # Ademas de ser iguales, deben seguir la politica de redondeo comun (texto esperado).
-    if ($caso.Contiene) {
-        if (-not $a.Contains($caso.Contiene)) { $problemas += "Haskell no contiene [$($caso.Contiene)]" }
-        if (-not $b.Contains($caso.Contiene)) { $problemas += "Racket no contiene [$($caso.Contiene)]" }
+    foreach ($p in $todos) {
+        $texto = ConvertTo-Normalizado $p.R.Salida
+        if ($p.R.Codigo -ne 0) { $problemas += "$($p.Nombre) salio con codigo $($p.R.Codigo): $($p.R.Errores)" }
+        if ($texto -cne $referencia) { $problemas += "$($p.Nombre): salida distinta, " + (Get-PrimeraDiferencia $referencia $texto $p.Nombre) }
+        # Ademas de ser iguales, deben seguir la politica de redondeo comun (texto esperado).
+        if ($caso.Contiene -and -not $texto.Contains($caso.Contiene)) { $problemas += "$($p.Nombre) no contiene [$($caso.Contiene)]" }
     }
+    if ($referencia.Length -lt 100) { $problemas += 'la salida es demasiado corta: no se comparo nada' }
     if ($problemas.Count -eq 0) {
-        Write-Host ("OK    {0}  ({1} lineas identicas)" -f $caso.Nombre, ($a -split "`n").Count)
+        Write-Host ("OK    {0}  ({1} lineas identicas en los 3)" -f $caso.Nombre, ($referencia -split "`n").Count)
     } else {
         $fallos++
         Write-Host "FALLO $($caso.Nombre)"
@@ -149,23 +161,23 @@ foreach ($caso in $casos) {
 }
 
 foreach ($caso in $invalidos) {
-    $hs = Invoke-Programa $exeHaskell $caso.Argumentos $caso.Entrada
-    $rkt = Invoke-Programa 'racket' (@($mainRkt) + $caso.Argumentos) $caso.Entrada
-    $a = ConvertTo-Normalizado $hs.Salida
-    $b = ConvertTo-Normalizado $rkt.Salida
-    $ok = ($hs.Codigo -eq 1) -and ($rkt.Codigo -eq 1) -and
-          ($hs.Errores -ceq $caso.Mensaje) -and ($rkt.Errores -ceq $caso.Mensaje) -and
-          ($a -ceq $b)
-    if ($ok) {
+    $todos = Invoke-Todos $caso.Argumentos $caso.Entrada
+    $referencia = ConvertTo-Normalizado $todos[0].R.Salida
+    $malos = @($todos | Where-Object {
+        -not (($_.R.Codigo -eq 1) -and ($_.R.Errores -ceq $caso.Mensaje) -and
+              ((ConvertTo-Normalizado $_.R.Salida) -ceq $referencia))
+    })
+    if ($malos.Count -eq 0) {
         Write-Host ("OK    entrada invalida ({0}): codigo 1, stdout igual y '{1}'" -f $caso.Nombre, $caso.Mensaje)
     } else {
         $fallos++
-        Write-Host ("FALLO entrada invalida ({0}): Haskell=[{1}] {2} Racket=[{3}] {4} stdout igual={5}" -f $caso.Nombre, $hs.Codigo, $hs.Errores, $rkt.Codigo, $rkt.Errores, ($a -ceq $b))
+        Write-Host ("FALLO entrada invalida ({0})" -f $caso.Nombre)
+        $malos | ForEach-Object { Write-Host ("      {0}: codigo {1}, error [{2}]" -f $_.Nombre, $_.R.Codigo, $_.R.Errores) }
     }
 }
 
 if ($fallos -eq 0) {
-    Write-Host "`nTest D: paridad Haskell <-> Racket correcta ($($casos.Count + $invalidos.Count) casos, texto completo)."
+    Write-Host "`nTest D: paridad Haskell <-> Racket Scheme <-> Scheme R7RS correcta ($($casos.Count + $invalidos.Count) casos, texto completo)."
     exit 0
 }
 Write-Host "`nTest D: $fallos caso(s) con diferencias."

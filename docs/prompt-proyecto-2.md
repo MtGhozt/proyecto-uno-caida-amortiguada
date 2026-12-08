@@ -49,6 +49,7 @@ de prompts suministrados, ya sea para programar o para corregir el resultado de 
 | 24 | 4 dic | corregir | Comillas en `tests/paridad.ps1` para rutas con espacios (Claude Code) |
 | 25 | 5 dic | corregir | Política de redondeo común en Haskell y Racket y bloque Markdown del prompt 18 (Claude Code) |
 | 26 | 5 dic, 10:04 | documentar | Pull de Diego y completar el consumo de Cursor en la nota del P1 |
+| 27 | 7 dic | programar | Renombrar la versión Racket a Racket Scheme y agregar una versión solo en Scheme (Claude Code) |
 
 ## Prompt 1 — 17 nov 2026, 11:10 — generar prompt
 
@@ -757,11 +758,30 @@ Resultado: pull de los 10 commits de Diego; se completó la sección Cursor de
 `docs/nota-tecnica/nota-tecnica-ia-p1.md` con el CSV de noviembre (183 peticiones, ₡2,050.27 de cota
 baja) y la fuente del tipo de cambio (BCCR, 30 nov 2026) en las dos notas.
 
+## Prompt 27 — 7 dic 2026 — programar (Claude Code)
+
+~~~text
+Utilizando como base el código de Racket que se encuentra en la carpeta `proyecto-uno-caida-amortiguada\proyecto2\scheme`y además utilizando el algoritmo y los diagramas de Nassi Schneider que se encuentran en la ruta `proyecto-uno-caida-amortiguada\docs\diagramas`y en la carpeta `docs`. Manten el codigo en Racket (cambia el nombre a Racket Scheme), pero agrega un adicional con unicamente scheme, ademas edita la documentacion que debas cambiar para incluir estas 2 versiones.
+~~~
+
+Decisiones en el formulario del asistente: Scheme estándar **R7RS** probado con **Gauche 0.9.15**
+(instalador `Gauche-mingw-0.9.15-64bit.msi`, firma verificada), y carpetas
+`proyecto2/racket-scheme` (la versión Racket, con sus pruebas en `tests/racket-scheme`) y
+`proyecto2/scheme` (la nueva).
+
+Resultado: la versión Racket pasó a `proyecto2/racket-scheme` con el título «Racket Scheme». La
+nueva, en `proyecto2/scheme`, tiene los mismos módulos y nombres como bibliotecas R7RS
+(`caida/*.sld` y `main.scm`) y solo usa `(scheme ...)`. En Gauche, `exact` de 80.675 da `3227/40` y
+no el valor binario, así que el redondeo usa `flotante->exacto` (ver LESSONS). Pruebas R7RS en
+`tests/scheme/pruebas.scm` (417/417); Test D con los tres programas: 18/18; Racket Scheme 551,
+Haskell 407/407; P1 intacto. El `.gitignore` necesitó una excepción para la carpeta `caida/`. Sin
+commits.
+
 ## Enmiendas del enunciado oficial al prompt 3
 
 | Prompt 3 | Enunciado oficial / decisión |
 |---|---|
-| Haskell y Scheme | **Haskell y Scheme (Racket)** |
+| Haskell y Scheme | **Haskell y Scheme (Racket)**; desde el prompt 27, también Scheme estándar R7RS |
 | `src/haskell/`, `tests/haskell/`, `ghc` | `src/scheme/`, `tests/scheme/`, `raco test` |
 | Test D: paridad Haskell y Python | Paridad Haskell y Racket (`tests/paridad.ps1`) |
 | Documentación: contrato y prompt | Además nota técnica de IA y función matemática |

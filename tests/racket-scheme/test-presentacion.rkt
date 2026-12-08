@@ -2,10 +2,10 @@
 ;; Formato de salida (funciones puras), identico al de proyecto1/c/main.c.
 (require rackunit
          racket/string
-         "../../proyecto2/scheme/constantes.rkt"
-         "../../proyecto2/scheme/tipos.rkt"
-         "../../proyecto2/scheme/presentacion.rkt"
-         "../../proyecto2/scheme/formato.rkt")
+         "../../proyecto2/racket-scheme/constantes.rkt"
+         "../../proyecto2/racket-scheme/tipos.rkt"
+         "../../proyecto2/racket-scheme/presentacion.rkt"
+         "../../proyecto2/racket-scheme/formato.rkt")
 
 (define w 1275.3)
 (define beta 569.53)

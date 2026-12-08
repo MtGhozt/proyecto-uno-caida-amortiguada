@@ -4,7 +4,8 @@ Repositorio de los Proyectos programados 1 y 2 (IC4700 Lenguajes de Programació
 
 - **Proyecto 1** (imperativo, programación estructurada): `proyecto1/c`, `proyecto1/pascal`,
   `proyecto1/fortran`.
-- **Proyecto 2** (funcional): `proyecto2/haskell` y `proyecto2/scheme` (Racket). Enunciado oficial:
+- **Proyecto 2** (funcional): `proyecto2/haskell`, `proyecto2/racket-scheme` (Racket Scheme) y
+  `proyecto2/scheme` (Scheme estándar R7RS). Enunciado oficial:
   `docs/instrucciones/Proyectos_Proyecto_2026-2-1.pdf`.
 
 Harness ligero tomado de Ankar (MtGhozt/Ankar): leer, probar primero, gate, lecciones.
@@ -21,10 +22,12 @@ Harness ligero tomado de Ankar (MtGhozt/Ankar): leer, probar primero, gate, lecc
 | Ruta | Contenido |
 |---|---|
 | `proyecto1/c`, `proyecto1/pascal`, `proyecto1/fortran` | Proyecto 1. No se tocan. |
-| `proyecto2/scheme/` | P2 en Racket: `constantes.rkt`, `tipos.rkt`, `nucleo.rkt` (puro), `validacion.rkt` (puro), `formato.rkt` (puro), `presentacion.rkt`, `entrada.rkt`, `main.rkt` |
+| `proyecto2/racket-scheme/` | P2 en Racket Scheme: `constantes.rkt`, `tipos.rkt`, `nucleo.rkt` (puro), `validacion.rkt` (puro), `formato.rkt` (puro), `presentacion.rkt`, `entrada.rkt`, `main.rkt` |
+| `proyecto2/scheme/` | P2 en Scheme estándar R7RS (solo bibliotecas `(scheme ...)`): `caida/*.sld` con los mismos módulos y `main.scm` |
 | `proyecto2/haskell/` | P2 en Haskell: `Constants`, `Types`, `Core` (puro), `Validation` (puro), `Formato` (puro), `Presentation`, `Input`, `Main`, `TestMain` |
-| `tests/scheme/` | Tests rackunit A, B, C, E, F y presentación |
-| `tests/paridad.ps1` | Test D: Haskell contra Racket con la misma entrada |
+| `tests/racket-scheme/` | Tests rackunit A, B, C, E, F y presentación (Racket Scheme) |
+| `tests/scheme/pruebas.scm` | Los mismos tests en R7RS, sin rackunit (Scheme estándar) |
+| `tests/paridad.ps1` | Test D: Haskell, Racket Scheme y Scheme R7RS con la misma entrada |
 | `tests/proyecto1.ps1` | Prueba del P1: C, Pascal y Fortran con la misma entrada |
 | `docs/contrato-funcional.md` | Tipos, firmas y reglas del P2 |
 | `docs/funcion-matematica.md` | La función que describen los programas, en notación de libro |
@@ -43,7 +46,10 @@ Harness ligero tomado de Ankar (MtGhozt/Ankar): leer, probar primero, gate, lecc
 - Datos inmutables, sin variables globales mutables, sin OOP como arquitectura.
 - Solo acoplamiento de datos entre funciones; una responsabilidad por función; sin números
   mágicos (constantes con nombre).
-- Haskell y Racket deben dar exactamente la misma salida de texto (Test D).
+- Haskell, Racket Scheme y Scheme R7RS deben dar exactamente la misma salida de texto (Test D).
+- `proyecto2/scheme` solo usa R7RS: nada de Racket ni de extensiones de Gauche. No usar `exact`
+  sobre flotantes con decimales (en Gauche da el racional más simple, no el valor binario; ver
+  LESSONS): para eso está `flotante->exacto`.
 - Solo los tres datos del enunciado (peso, impedimenta, altura); `--beta X` es opcional y se
   rechaza si $X > \beta_{hi}$. Un aterrizaje exige $v \ge 0$.
 - Archivos UTF-8 sin BOM y LF. No escribirlos con `Set-Content`, `Out-File` ni `>` de PowerShell
@@ -55,10 +61,11 @@ Harness ligero tomado de Ankar (MtGhozt/Ankar): leer, probar primero, gate, lecc
 
 ## Gate (antes de cada commit)
 
-Con Racket y GHC en el PATH (ver `docs/harness/TESTING.md`):
+Con Racket, GHC y Gauche (`gosh`) en el PATH (ver `docs/harness/TESTING.md`):
 
 ```powershell
-raco test tests/scheme
+raco test tests/racket-scheme
+gosh -r7 -I proyecto2/scheme tests/scheme/pruebas.scm
 cd proyecto2/haskell; ghc -O2 -Wall -o test-caida TestMain.hs; ./test-caida; cd ../..
 powershell -ExecutionPolicy Bypass -File tests/paridad.ps1
 git diff --stat -- proyecto1 docs/algoritmo.md docs/modelo-matematico.md

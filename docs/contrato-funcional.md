@@ -1,6 +1,8 @@
-# Contrato funcional (Proyecto 2: Haskell y Scheme/Racket)
+# Contrato funcional (Proyecto 2: Haskell, Racket Scheme y Scheme R7RS)
 
-Contrato compartido por `proyecto2/haskell/` y `proyecto2/scheme/` (Racket). Resuelve el **mismo problema**
+Contrato compartido por `proyecto2/haskell/`, `proyecto2/racket-scheme/` (Racket Scheme) y
+`proyecto2/scheme/` (Scheme estándar R7RS: solo bibliotecas `(scheme ...)`, sin nada propio de
+Racket). Las dos versiones de Scheme usan los mismos nombres de funciones. Resuelve el **mismo problema**
 que el Proyecto 1 (ver `modelo-matematico.md` y `algoritmo.md`), pero con el paradigma
 **funcional**: núcleo puro e inmutable, y la E/S confinada a un borde delgado.
 Enunciado oficial: `Proyectos_Proyecto_2026-2-1.pdf` (Haskell y Scheme). La función matemática
@@ -9,15 +11,16 @@ que describen los programas está en `funcion-matematica.md`.
 ## Principios
 
 - **Núcleo puro**: física, RK4, integración y bisección no hacen E/S ni mutación observable.
-- **Datos inmutables**: `data` en Haskell, `struct` sin campos mutables en Racket.
+- **Datos inmutables**: `data` en Haskell, `struct` sin campos mutables en Racket Scheme y
+  `define-record-type` sin modificadores en Scheme R7RS.
 - **Sin banderas de control** (`verbose`): `integrarCaida` siempre construye la tabla.
 - **Solo acoplamiento de datos**: todo entra y sale por argumentos y valores de retorno.
 - **Errores como valores**: la validación devuelve `Either String a` (Haskell) o
-  `valido`/`invalido` (Racket), nunca lanza excepciones.
+  `valido`/`invalido` (los dos Scheme), nunca lanza excepciones.
 - **Borde impuro**: `leerEntrada`, `mostrarTabla`, `mostrarSalida` y `main`. Los textos se
   construyen con funciones puras (`formatearTabla`, `formatearSalida`) y el borde solo los imprime.
 - El bucle de integración es **recursión de cola** (`avanzar` en Haskell, `let` con nombre en
-  Racket) con un acumulador local de filas. Es la misma lógica numérica del `while` del P1
+  los dos Scheme) con un acumulador local de filas. Es la misma lógica numérica del `while` del P1
   expresada sin variables mutables; lo funcional del diseño está en la pureza, la inmutabilidad y
   los errores como valores, no en haber cambiado el algoritmo. Una versión con `iterate` y
   `takeWhile` es posible; no se usó para mantener el mismo recorte del último paso y el mismo
@@ -25,7 +28,7 @@ que describen los programas está en `funcion-matematica.md`.
 
 ## Constantes congeladas (iguales a `algoritmo.md`)
 
-| Haskell | Racket | Valor | Notas |
+| Haskell | Racket Scheme y Scheme R7RS | Valor | Notas |
 |---|---|---|---|
 | `gravedad` | `gravedad` | `9.81` | m/s² |
 | `hPaso` | `h-paso` | `0.1` | s, paso RK4 |
@@ -44,12 +47,12 @@ $\beta_{hi}$ **no** es constante: `betaHi w g h` implementa $\beta_{hi} = z_{\ma
 
 | Tipo | Campos |
 |---|---|
-| `Modo` | `Simular beta` (con $0 < \beta \le \beta_{hi}$) o `BuscarBeta`. Haskell: `data Modo`. Racket: `(simular beta)` o el símbolo `'buscar`. |
+| `Modo` | `Simular beta` (con $0 < \beta \le \beta_{hi}$) o `BuscarBeta`. Haskell: `data Modo`. Scheme: `(simular beta)` o el símbolo `'buscar`. |
 | `Entrada` | `masaParacaidista`, `masaImpedimenta`, `altura`, `modo` |
 | `Fila` | `t`, `v`, `x` |
 | `ResultadoCaida` | `aterrizo`, `tSuelo`, `vSuelo`, `xSuelo`, `pasos`, `filas` (lista) |
-| `BusquedaBeta` | tipo suma: `BetaEncontrada beta`, `BetaAproximada beta` o `SinBracket`. Racket: structs `beta-encontrada`, `beta-aproximada`, `sin-bracket`. |
-| `Ajuste` | `BetaDada`, `BetaEncontrado` o `BetaAproximado`. Racket: los símbolos `'dado`, `'encontrado`, `'aproximado`. |
+| `BusquedaBeta` | tipo suma: `BetaEncontrada beta`, `BetaAproximada beta` o `SinBracket`. Scheme: registros `beta-encontrada`, `beta-aproximada`, `sin-bracket`. |
+| `Ajuste` | `BetaDada`, `BetaEncontrado` o `BetaAproximado`. Scheme: los símbolos `'dado`, `'encontrado`, `'aproximado`. |
 | `Simulacion` | `w`, `beta`, `ajuste`, `resultado` |
 
 Decisiones de tipos:
@@ -63,7 +66,7 @@ Decisiones de tipos:
 
 ## Funciones del núcleo (puras)
 
-| Haskell | Racket | Firma (Haskell) | Responsabilidad |
+| Haskell | Racket Scheme y Scheme R7RS | Firma (Haskell) | Responsabilidad |
 |---|---|---|---|
 | `pesoTotal` | `peso-total` | `Double -> Double -> Double -> Double` (`mp mi g`) | $W = (m_p + m_i)\cdot g$ |
 | `fVelocidad` | `f-velocidad` | `Double -> Double -> Double -> Double -> Double` (`v g beta w`) | $dv/dt = g - (\beta\cdot g/W)\cdot v$ |
@@ -103,7 +106,7 @@ Reglas numéricas (idénticas a P1):
 
 ## Validación (pura)
 
-| Haskell | Racket | Regla |
+| Haskell | Racket Scheme y Scheme R7RS | Regla |
 |---|---|---|
 | `parsearNumero` | `parsear-numero` | texto a real finito; si no, error |
 | `validarMasaParacaidista` | `validar-masa-paracaidista` | número > 0 |
@@ -121,7 +124,7 @@ Mensaje de error: `Valor invalido: <campo>` (campo: `masa del paracaidista`,
 
 ## Borde impuro
 
-| Haskell | Racket | Responsabilidad |
+| Haskell | Racket Scheme y Scheme R7RS | Responsabilidad |
 |---|---|---|
 | `leerEntrada :: Modo -> IO (Either String Entrada)` | `leer-entrada` | Pedir y validar campo por campo (una línea por dato) |
 | `formatearReal :: Double -> Int -> String` (`x decimales`) | `formatear-real` | **Pura**: un número con la política de redondeo común (abajo) |
@@ -141,29 +144,44 @@ Formato de salida idéntico a `proyecto1/c/main.c`: tabla con columnas de 10 y 1
 iteraciones se avisa (`BetaAproximada`) y se imprime igual.
 
 **Política de redondeo (común con el P1):** cada número se escribe con `formatearReal` /
-`formatear-real` (módulos `Formato.hs` y `formato.rkt`), que redondea el **valor binario exacto**
+`formatear-real` (módulos `Formato.hs`, `formato.rkt` y `caida/formato.sld`), que redondea el **valor binario exacto**
 al más cercano, lleva los empates exactos al dígito **par**, siempre escribe el cero antes del punto
 y escribe el **cero negativo sin signo**. Así 80.675 da `80.67` (se guarda como 80.67499…), 1.015
 da `1.01`, 80.125 da `80.12` y `-0` o `-0.0` dan `0.00`; un negativo que redondea a cero conserva el
-signo (`-0.001` da `-0.00`), como `printf` de C. Ambas implementaciones convierten el `Double` a un
-racional exacto (`toRational` / `inexact->exact`) y redondean con `round`, que en los dos lenguajes
-lleva los empates al par. No se usan `printf` de Haskell (redondea los dígitos decimales más cortos:
-80.675 daba `80.68`) ni `real->decimal-string` de Racket (escribe `-0.00`). En 100 063 valores
-coinciden entre sí y con `printf` de C.
+signo (`-0.001` da `-0.00`), como `printf` de C. Las tres implementaciones convierten el `Double` a
+un racional exacto (`toRational`, `inexact->exact` y `flotante->exacto`) y redondean con `round`,
+que en los tres lleva los empates al par. No se usan `printf` de Haskell (redondea los dígitos
+decimales más cortos: 80.675 daba `80.68`), `real->decimal-string` de Racket (escribe `-0.00`) ni
+`exact` de R7RS sobre un flotante con decimales (el estándar permite que devuelva un racional
+cercano: Gauche da `3227/40` para 80.675); `flotante->exacto` multiplica o divide por 2, que es
+exacto, y solo aplica `exact` a enteros menores que $2^{53}$. Haskell y Racket coinciden entre sí
+y con `printf` de C en 100 063 valores; la versión R7RS coincide con las otras dos en el Test D.
 
 ## Mapa de módulos
 
-| Haskell (`proyecto2/haskell/`) | Racket (`proyecto2/scheme/`) | Contenido |
-|---|---|---|
-| `Constants.hs` | `constantes.rkt` | constantes |
-| `Types.hs` | `tipos.rkt` | tipos |
-| `Core.hs` | `nucleo.rkt` | núcleo puro |
-| `Validation.hs` | `validacion.rkt` | validación pura |
-| `Formato.hs` | `formato.rkt` | política de redondeo común (`formatearReal`) |
-| `Presentation.hs` | `presentacion.rkt` | formato y E/S de salida |
-| `Input.hs` | `entrada.rkt` | `leerEntrada` |
-| `Main.hs` | `main.rkt` | orquestación |
-| `TestMain.hs` | `tests/scheme/*.rkt` | tests |
+| Haskell (`proyecto2/haskell/`) | Racket Scheme (`proyecto2/racket-scheme/`) | Scheme R7RS (`proyecto2/scheme/`) | Contenido |
+|---|---|---|---|
+| `Constants.hs` | `constantes.rkt` | `caida/constantes.sld` | constantes |
+| `Types.hs` | `tipos.rkt` | `caida/tipos.sld` | tipos |
+| `Core.hs` | `nucleo.rkt` | `caida/nucleo.sld` | núcleo puro |
+| `Validation.hs` | `validacion.rkt` | `caida/validacion.sld` | validación pura |
+| `Formato.hs` | `formato.rkt` | `caida/formato.sld` | política de redondeo común (`formatearReal`) |
+| `Presentation.hs` | `presentacion.rkt` | `caida/presentacion.sld` | formato y E/S de salida |
+| `Input.hs` | `entrada.rkt` | `caida/entrada.sld` | `leerEntrada` |
+| `Main.hs` | `main.rkt` | `main.scm` | orquestación |
+| `TestMain.hs` | `tests/racket-scheme/*.rkt` | `tests/scheme/pruebas.scm` | tests |
+
+Qué cambia entre las dos versiones de Scheme (el algoritmo y los nombres son los mismos):
+
+| Racket Scheme | Scheme R7RS |
+|---|---|
+| `#lang racket/base`, `require`, `provide` | `define-library`, `import`, `export` |
+| `struct ... #:transparent` | `define-record-type` |
+| `~a` con `#:min-width`, `string-join`, `for/list` | funciones propias (`texto`, `unir`) y recursión |
+| expresión regular `#px"..."` en `parsear-numero` | reconocedor a mano del mismo formato |
+| `string-trim`, `read-line` con `'any` | `recortar` propio, `read-line` estándar |
+| `eprintf`, `displayln`, `current-command-line-arguments` | `display` sobre `current-error-port`, `newline`, `command-line` |
+| `inexact->exact` y `quotient/remainder` en `formatear-real` | `flotante->exacto`, `quotient` y `remainder` |
 
 ## Límites conocidos del diseño
 

@@ -162,6 +162,10 @@ con espacios.
   registrados en `docs/harness/LESSONS.md`.
 - Claude Code reparó el Test D para rutas con espacios, las rutas del gate tras la reorganización
   del repositorio, y la política de redondeo común (`Formato.hs` / `formato.rkt`) con sus pruebas.
+- A pedido del equipo, Claude Code renombró la versión Racket a «Racket Scheme»
+  (`proyecto2/racket-scheme`) y escribió una segunda versión en Scheme estándar R7RS
+  (`proyecto2/scheme`), traducida de la de Racket y de los diagramas, con sus pruebas y el Test D
+  ampliado a los tres programas. Instaló Gauche 0.9.15 para ejecutarla, con aprobación del usuario.
 - Todo el código se verificó ejecutándolo: tests rackunit, tests de Haskell y comparación de la
   salida de texto entre ambos lenguajes (Test D). Desde el 4 de diciembre el Proyecto 1 también se
   compila y se ejecuta (`tests/proyecto1.ps1`), y la salida del P2 coincide línea por línea con la de
