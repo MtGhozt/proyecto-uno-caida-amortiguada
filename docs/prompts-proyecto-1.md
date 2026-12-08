@@ -94,7 +94,7 @@ Resultado: el asistente paró y revisó qué había tocado y pasó a modo plan y
 Briefly inform the user about the task result and perform any follow-up actions (if needed). If there's no follow-ups needed, don't explicitly say that.
 ~~~
 
-## Prompt 6 — 9 nov 2026, 21:05 — programar
+## Prompt 4 — 9 nov 2026, 21:05 — programar
 
 ~~~text
 Analiza la carpeta Rounge-Kutta-Orden4, el archivo Metodo-Runge-Kutta-Orden4.md posee la implementación del método de Runge-Kutta de orden 4 tomada desde un libro oficial de metodos numericos de mi universidad, las capturas de la fuente original se encuentran en Capturas-Metodo-Runge-Kutta-Orden4.md, sin embargo prefiero que veas el documento Metodo-Runge-Kutta-Orden4.md porque está todo en formato markdown y es más fácil y barato en tokens de analizar, debes basarte en este algoritmo para este proyecto, existe una implementación en código R que sirve como ejemplificación, sin embargo este lenguaje no
@@ -105,13 +105,13 @@ al usuario sin modificar el cálculo. Se debe de tener un contrato para cada mó
 Resultado: el asistente dio su opinión (diagrama, revisión del grupo y luego código) y preguntó el
 rol y qué tipo de código base se quería.
 
-## Prompt 7 — 9 nov 2026, 21:15 — decisión tomada
+## Prompt 5 — 9 nov 2026, 21:15 — decisión tomada
 
 ~~~text
 Me parece la decisión correcta, primero se hace el diseño y la versión en C como referencia, luego se hacen las versiones en Pascal y Fortran. Esto permite que el equipo pueda revisar el diseño y la versión en C antes de hacer las otras dos versiones.
 ~~~
 
-## Prompt 8 — 9 nov 2026, 21:16 — programar (automático al pulsar Build)
+## Prompt 6 — 9 nov 2026, 21:16 — programar (automático al pulsar Build)
 
 ~~~text
 Diseño NS + C completo como referencia
@@ -124,7 +124,7 @@ To-do's from the plan have already been created. Do not create them again. Mark 
 Resultado: contrato con defaults congelados, borradores de los diagramas Nassi-Schneiderman y la
 versión en C como referencia.
 
-## Prompt 9 — 9 nov 2026, 21:23 — programar
+## Prompt 7 — 9 nov 2026, 21:23 — programar
 
 ~~~text
 Realiza las versiones en Pascal y Fortran alineadas con la versión en C, asegurando que el comportamiento y los resultados sean equivalentes. Una vez completadas, realiza un commit con el titulo "Implementar caida amortiguada en C, Pascal y Fortran con contrato y borradores NS." y la descripcion "Deja un paquete revisable para que el equipo confirme diseno, modulos y resultados del caso 80/50/1500." y haz push a la rama `main`.
@@ -145,7 +145,7 @@ Resultado: revisión del diseño contra el enunciado y los criterios, diagramas 
 código de Structorizer para cada módulo y los tres programas comentados (funcionalidad, entradas y
 salidas). Commit `679ea5c` (10 nov 2026, 01:49). Consumo en la nota técnica.
 
-## Prompt 10 — 10 nov 2026, 19:20 — operar
+## Prompt 8 — 10 nov 2026, 19:20 — operar
 
 ~~~text
 Realiza un pull de los cambios del equipo en el repositorio remoto y actualiza tu copia local. Asegúrate de que tu rama principal esté sincronizada con la rama remota correspondiente.
@@ -154,7 +154,7 @@ Realiza un pull de los cambios del equipo en el repositorio remoto y actualiza t
 Resultado: `main` quedó en `679ea5c` con los cambios del equipo (diagramas Structorizer y código
 más comentado).
 
-## Prompt 11 — 4 dic 2026 — corregir (otro asistente: Claude Code)
+## Prompt 9 — 4 dic 2026 — corregir (otro asistente: Claude Code)
 
 Se envió a Claude Code (aplicación de escritorio), no a Cursor, desde la cuenta de DiegoBS07.
 
@@ -255,7 +255,7 @@ al par, cero inicial) y Fortran 2018 por `stop 1, quiet=.true.`. Diagramas NS (`
 `algoritmo.md` y `modelo-matematico.md` actualizados. Nueva prueba `tests/proyecto1.ps1`: 16/16
 casos, texto idéntico en los tres. Sin commits.
 
-## Prompt 12 — 5 dic 2026 — documentar
+## Prompt 10 — 5 dic 2026 — documentar
 
 ~~~text
 [algoritmo.md](file:///c%3A/Users/corde/OneDrive/Documentos/TEC/IV%20Semestre/Lenguajes%20de%20Programaci%C3%B3n/Proyecto/proyecto-uno-caida-amortiguada/docs/algoritmo.md) Analiza el documento [algoritmo.md](file:///c%3A/Users/corde/OneDrive/Documentos/TEC/IV%20Semestre/Lenguajes%20de%20Programaci%C3%B3n/Proyecto/proyecto-uno-caida-amortiguada/docs/algoritmo.md) y las partes que corresponden a formulas matematicas deben estar con $$, u algun otro metodo para que pueda ser reconocido, por ejemplo en github no se muestra la formula matematica, solo algunos visualizadores lo muestran, entonces debe quedar para todos.
@@ -263,7 +263,7 @@ casos, texto idéntico en los tres. Sin commits.
 
 Resultado: los delimitadores matemáticos se ajustaron a los compatibles con GitHub.
 
-## Prompt 13 — 5 dic 2026 — documentar
+## Prompt 11 — 5 dic 2026 — documentar
 
 ~~~text
 Analiza los documentos mark down, las partes que corresponden a formulas matematicas deben estar con $$, u algun otro metodo para que pueda ser reconocido por la mayoría de visualizadores, por ejemplo en github no se muestra la formula matematica, solo algunos visualizadores lo muestran, entonces debe quedar visible para todos.
