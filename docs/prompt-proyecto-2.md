@@ -47,7 +47,6 @@ de prompts suministrados, ya sea para programar o para corregir el resultado de 
 | 25 | 5 dic | corregir | Política de redondeo común en Haskell y Racket y bloque Markdown del prompt 18 (Claude Code) |
 | 26 | 5 dic, 10:04 | documentar | Pull de Diego y completar el consumo de Cursor en la nota del P1 |
 | 27 | 7 dic | programar | Renombrar la versión Racket a Racket Scheme y agregar una versión solo en Scheme (Claude Code) |
-| 28 | 7 dic | documentar | Quitar las menciones de la carpeta `planes` y sus archivos (Claude Code) |
 
 ## Prompt 1 — 17 nov 2026, 11:10 — generar prompt
 
