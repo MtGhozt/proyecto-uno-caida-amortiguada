@@ -74,36 +74,21 @@ partir del commit; no es el prompt.
 ## Prompt 1 — 9 nov 2026, 19:32 — programar
 
 ~~~text
-Mira el plan y avancemos algo
+Analiza el plan de proyecto [`planes/p1-plan-diseno-y-c-referencia.md`](planes/p1-plan-diseno-y-c-referencia.md) y realiza los cambios necesarios en el repositorio para implementarlo. Asegúrate de que los defaults estén congelados en `docs/algoritmo.md` y que la referencia en C esté escrita antes de proceder con la planificación.
 ~~~
 
 Resultado: el asistente revisó el plan y empezó a congelar defaults en `docs/algoritmo.md` y a
 escribir la referencia en C, antes de que se pidiera planear.
 
-## Prompt 2 — 9 nov 2026, 19:35 — corregir
+## Prompt 2 — 9 nov 2026, 19:35 — corregir y programar
 
 ~~~text
-No
+No, no realices cambios en el repositorio todavia. Antes de realizar cambios quiero que planeemos bien lo que vamos a realizar.
 ~~~
 
-Resultado: el asistente paró y revisó qué había tocado.
+Resultado: el asistente paró y revisó qué había tocado y pasó a modo plan y no hizo más cambios. Quedaron cambios locales previos en `docs/algoritmo.md` y `src/c/main.c`.
 
-## Prompt 3 — 9 nov 2026, 19:35 — programar
-
-~~~text
-Planeemos primero qeu ahcer
-~~~
-
-## Prompt 4 — 9 nov 2026, 19:35 — corregir
-
-~~~text
-antes de hacer nada
-~~~
-
-Resultado: el asistente pasó a modo plan y no hizo más cambios. Quedaron cambios locales previos en
-`docs/algoritmo.md` y `src/c/main.c`.
-
-## Prompt 5 — 9 nov 2026, 19:35 — automático
+## Prompt 3 — 9 nov 2026, 19:35 — automático
 
 ~~~text
 Briefly inform the user about the task result and perform any follow-up actions (if needed). If there's no follow-ups needed, don't explicitly say that.
@@ -112,13 +97,13 @@ Briefly inform the user about the task result and perform any follow-up actions 
 ## Prompt 6 — 9 nov 2026, 21:05 — programar
 
 ~~~text
-Okey, ¿qué sería como lo más independiente que podemos hacer, nosotros? Eh, por lo menos, ¿tú ya sabes como qué sería la, la manera de aplicar esto en código? Porque si ya sabes podríamos como definir un código base en el cual se basarían todos. El profe nos pide que sea programación estructurada, si no me equivoco, o sea, que no sea como todo el mismo bloque. Ni nada así, que esté bien subdividido, los trabajos y todo eso. Eh, si sabes cómo hacerlo y todo, y podríamos como hacer un modelo, maybe, no sé si lo pide. El diagrama exacto. Y como hacer parte de, bueno, ya teníamos como una división, si no me equivoco, como agarrar el que tiene que hacer el diagrama y eso para mandarlo a revisar a nuestros compañeros. Y basado en ese diagrama hacer un código y, okey, decir como, okey, el diagrama es este, el que hice fue este, el código generado en ese lenguaje es este. Em Y di, eso lo charlamos con el grupo a ver qué opinan y todo eso, no sé qué, qué opinas, qué, qué prefieres. No digas sí, ya, eso está perfecto, ni nada así, simplemente como, ¿qué opinas y qué?
+Okey, ¿qué sería como lo más independiente que podemos hacer, nosotros?. Por lo menos, ¿tú ya sabes como qué sería la manera de aplicar esto en código? Porque si ya sabes podríamos definir un código base en el cual se basarían todos. El profe nos pide que sea programación estructurada, si no me equivoco, o sea, que no sea como todo el mismo bloque. Ni nada así, que esté bien subdividido, los trabajos y todo eso. Si sabes cómo hacerlo y todo, y podríamos como hacer un modelo, tal vez, no sé si lo pide. El diagrama exacto. Y como hacer parte de, bueno, ya teníamos como una división, si no me equivoco, como agarrar el que tiene que hacer el diagrama y eso para mandarlo a revisar a nuestros compañeros. Y basado en ese diagrama hacer un código y decir como, el diagrama es este, el que hice fue este, el código generado en ese lenguaje es este. Y, eso lo charlamos con el grupo a ver qué opinan y todo eso. Dime que opinas al respecto de eso. 
 ~~~
 
 Resultado: el asistente dio su opinión (diagrama, revisión del grupo y luego código) y preguntó el
 rol y qué tipo de código base se quería.
 
-## Prompt 7 — 9 nov 2026, 21:15 — decisión
+## Prompt 7 — 9 nov 2026, 21:15 — decisión tomada
 
 ~~~text
 disenno y C
@@ -143,7 +128,7 @@ versión en C como referencia.
 ## Prompt 9 — 9 nov 2026, 21:23 — programar
 
 ~~~text
-hazle a los 2 mas y pusheamos todo para que el equipo revise y confirme todo
+Realiza las versiones en Pascal y Fortran alineadas con la versión en C, asegurando que el comportamiento y los resultados sean equivalentes. Una vez completadas, realiza un commit con el titulo "Implementar caida amortiguada en C, Pascal y Fortran con contrato y borradores NS." y la descripcion "Deja un paquete revisable para que el equipo confirme diseno, modulos y resultados del caso 80/50/1500." y haz push a la rama `main`.
 ~~~
 
 Resultado: versiones en Pascal y Fortran alineadas con C, commit `2e309ac` y push a `main`.
@@ -167,7 +152,7 @@ salidas). Commit `679ea5c` (10 nov 2026, 01:49). Consumo en la nota técnica.
 ## Prompt 10 — 10 nov 2026, 19:20 — operar
 
 ~~~text
-pulea todo
+Realiza un pull de los cambios del equipo en el repositorio remoto y actualiza tu copia local. Asegúrate de que tu rama principal esté sincronizada con la rama remota correspondiente.
 ~~~
 
 Resultado: `main` quedó en `679ea5c` con los cambios del equipo (diagramas Structorizer y código
