@@ -627,7 +627,7 @@ Resultado: se hizo la interfaz de tres datos y todo el orden propuesto.
 ## Prompt 20 — 1 dic 2026, 00:13 — documentar (costo del plan, CSV nuevo y cierre)
 
 ~~~text
-Ok, el precio de mi plan en Colones, joder, ¿la fuente a qué te refieres? Ok, mi plan me costó 30 dólares, en Colones di que son 15 mil más o menos, un CCB del nuevo uso. Joder, está bien, ya te repaso. Eh. Es que también el problema es que he usado, he hecho varias cosas. Entonces no sé. Sí. Di, funcionará. Ajá. Descargado, abrir. Date el ladrillo. Ok, aquí está. Aquí está. Ok, aquí está el nuevo cosito. @C:\Users\Matias\Downloads\personal-unified-usage-2026-12-01 (1).csv Luego, eh, borra el doc, o sea, es que creo que no nos va a servir. El profe no, no me ha dicho nada, eh, lo vemos, di, no sé, ahí lo harán mis compas o algo así, me imagino. Eh, los prompts, di, sí hay que aportarlo al grupo. Y listo, con eso creo que ya podemos subirlo todo, sí.
+Ok, el precio de mi plan en Colones, ¿la fuente a qué te refieres? Ok, mi plan me costó 30 dólares, en Colones di que son 15 mil más o menos, un CCB del nuevo uso. Está bien, ya te repaso. Es que también el problema es que he usado, he hecho varias cosas. Di, funcionará. Descargado, abrir. Date el ladrillo. Ok, aquí está. Aquí está. Ok, aquí está el nuevo cosito. @C:\Users\Matias\Downloads\personal-unified-usage-2026-12-01 (1).csv Luego, eh, borra el doc, o sea, es que creo que no nos va a servir. El profe no, no me ha dicho nada, eh, lo vemos, di, no sé, ahí lo harán mis compas o algo así, me imagino. Eh, los prompts, di, sí hay que aportarlo al grupo. Y listo, con eso creo que ya podemos subirlo todo, sí.
 ~~~
 
 Resultado: nota técnica con el CSV nuevo (ventana hasta las 06:10:57 UTC), plan a US\$30 (≈ ₡15 000),
