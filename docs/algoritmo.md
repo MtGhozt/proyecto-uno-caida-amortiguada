@@ -135,15 +135,3 @@ main ─┬─ leer_entrada
 
 Valor teórico (velocidad límite $W/\beta = v_{\mathrm{meta}}$): $\beta^* = 1275.3 / 2.2222 \approx 573.9$ N·s/m. La diferencia se debe a `TOL_V = 0.05` m/s (≈ 0.18 km/h); una tolerancia menor acerca $\beta$ a $\beta^*$.
 
-## Criterios de calidad (evaluación del curso)
-
-- **Cohesión (binding):** cada módulo con un propósito claro (cohesión funcional).
-- **Coupling:** sólo de datos; sin estado global modificable ni banderas de control.
-- Las tres versiones siguen el **mismo** diagrama NS.
-
-## Estado
-
-- [x] Diagramas NS por módulo (`docs/diagramas/markdown/*.md`) + código Structorizer (`docs/diagramas/structorizer/*.nsd`) + imágenes (`docs/diagramas/*.png` y `docs/diagramas/diagramas-ns.pdf`)
-- [x] Parámetros congelados (con `beta_hi` derivado de la estabilidad de RK4)
-- [x] Implementaciones C, Pascal y Fortran alineadas a este contrato
-- [x] Validación cruzada compilando las tres versiones (mismos inputs → mismas salidas): `tests/proyecto1.ps1` (16 casos, texto completo)
