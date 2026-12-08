@@ -97,7 +97,9 @@ Briefly inform the user about the task result and perform any follow-up actions 
 ## Prompt 6 — 9 nov 2026, 21:05 — programar
 
 ~~~text
-Okey, ¿qué sería como lo más independiente que podemos hacer, nosotros?. Por lo menos, ¿tú ya sabes como qué sería la manera de aplicar esto en código? Porque si ya sabes podríamos definir un código base en el cual se basarían todos. El profe nos pide que sea programación estructurada, si no me equivoco, o sea, que no sea como todo el mismo bloque. Ni nada así, que esté bien subdividido, los trabajos y todo eso. Si sabes cómo hacerlo y todo, y podríamos como hacer un modelo, tal vez, no sé si lo pide. El diagrama exacto. Y como hacer parte de, bueno, ya teníamos como una división, si no me equivoco, como agarrar el que tiene que hacer el diagrama y eso para mandarlo a revisar a nuestros compañeros. Y basado en ese diagrama hacer un código y decir como, el diagrama es este, el que hice fue este, el código generado en ese lenguaje es este. Y, eso lo charlamos con el grupo a ver qué opinan y todo eso. Dime que opinas al respecto de eso. 
+Analiza la carpeta Rounge-Kutta-Orden4, el archivo Metodo-Runge-Kutta-Orden4.md posee la implementación del método de Runge-Kutta de orden 4 tomada desde un libro oficial de metodos numericos de mi universidad, las capturas de la fuente original se encuentran en Capturas-Metodo-Runge-Kutta-Orden4.md, sin embargo prefiero que veas el documento Metodo-Runge-Kutta-Orden4.md porque está todo en formato markdown y es más fácil y barato en tokens de analizar, debes basarte en este algoritmo para este proyecto, existe una implementación en código R que sirve como ejemplificación, sin embargo este lenguaje no
+será el que se utilizará, se debe utilizar C, Fortran y Pascal. Debe de realizarse con correcta modularidad, desacoplamiento y enlace de funciones, además de que debe de ser estructurado. Se debe poder tener separado las impresiones del cálculo, porque permite cambiar la forma en que se presenta el programa
+al usuario sin modificar el cálculo, además de que permite cambiar la forma en que se presenta el programa al usuario sin modificar el cálculo. Se debe de tener un contrato para cada módulo, además de que se debe de tener un diagrama Nassi-Schneiderman para cada módulo.
 ~~~
 
 Resultado: el asistente dio su opinión (diagrama, revisión del grupo y luego código) y preguntó el
@@ -106,8 +108,7 @@ rol y qué tipo de código base se quería.
 ## Prompt 7 — 9 nov 2026, 21:15 — decisión tomada
 
 ~~~text
-disenno y C
-C completo
+Me parece la decisión correcta, primero se hace el diseño y la versión en C como referencia, luego se hacen las versiones en Pascal y Fortran. Esto permite que el equipo pueda revisar el diseño y la versión en C antes de hacer las otras dos versiones.
 ~~~
 
 ## Prompt 8 — 9 nov 2026, 21:16 — programar (automático al pulsar Build)
