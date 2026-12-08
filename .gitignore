@@ -55,9 +55,3 @@ desktop.ini
 # Temporales Office / extractos
 ~$*
 *.tmp
-
-# Python / misc por si se usan scripts auxiliares
-__pycache__/
-*.pyc
-.venv/
-venv/

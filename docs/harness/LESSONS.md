@@ -91,12 +91,6 @@ Síntoma: con 80 + 50 kg, `beta_hi` vale 2599.9999999999995, no 2600.
 Causa raíz: 9.81 * 0.1 = 0.9810000000000001 en punto flotante.
 Decisión: se mantiene la comparación exacta `beta <= beta_hi`, igual que el P2; la prueba usa 2599.99.
 
-## P2 — El enunciado oficial pedía Scheme, no Python
-Síntoma: el prompt inicial hablaba de Haskell y Python; el PDF oficial dice Haskell y Scheme.
-Causa raíz: se trabajó con la especificación antes de tener el enunciado.
-Fix: Python fuera de alcance; Racket como dialecto de Scheme (`docs/prompt-proyecto-2.md`).
-Guard: leer el PDF en `docs/` antes de fijar lenguajes.
-
 ## P1/P2 — La secuencia de prompts se resumió en vez de guardarse textual
 Síntoma: `docs/prompt-proyecto-2.md` solo tenía el prompt 1 completo; los demás eran resúmenes, y
 el P1 no tenía ningún registro.

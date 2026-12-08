@@ -151,8 +151,8 @@ con espacios.
 
 ## Qué hizo el asistente y qué hizo el equipo
 
-- El asistente leyó el enunciado oficial y detectó la diferencia con el prompt inicial (Scheme en
-  lugar de Python).
+- El asistente leyó el enunciado oficial y lo comparó con el prompt inicial (documentación
+  obligatoria extra y un solo repositorio).
 - El asistente escribió el contrato, la función matemática, los tests y el código en Haskell y
   Racket; instaló las herramientas necesarias (GHC y Racket) con aprobación del usuario.
 - El equipo definió los requisitos, revisó los resultados contra el Proyecto 1 y decidió las

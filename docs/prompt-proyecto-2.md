@@ -76,7 +76,7 @@ Es el prompt 3.
 Eres un ingeniero de software / programador científico experto en:
 - paradigma **funcional** (puro o predominantemente funcional),
 - Haskell moderno,
-- Python idiomático funcional (sin OOP innecesaria),
+- Scheme moderno,
 - métodos numéricos (RK4, bisección),
 - diseño con alta cohesión y bajo acoplamiento.
 Debes implementar el **Proyecto 2** **dentro de este mismo repositorio** (el del Proyecto 1: caída amortiguada en C/Pascal/Fortran).  
@@ -92,13 +92,13 @@ Este repo YA tiene el Proyecto 1 (imperativo/estructurado). Tu trabajo es agrega
 - `docs/equipo.md`, `CONTRIBUTING.md` (actualizar solo si hace falta)
 ### Agregar
 - `src/haskell/` — implementación funcional
-- `src/python/` — implementación funcional
-- `docs/contrato-funcional.md` — contrato compartido Haskell/Python
+- `src/scheme/` — implementación funcional
+- `docs/contrato-funcional.md` — contrato compartido Haskell/Scheme
 - `docs/prompt-proyecto-2.md` — este prompt (entregable)
-- tests (p.ej. `tests/python/`, y/o tests Haskell)
-- actualizar `README.md` con sección Proyecto 2 (build/run Haskell y Python)
+- tests (p.ej. `tests/scheme/`, y/o tests Haskell)
+- actualizar `README.md` con sección Proyecto 2 (build/run Haskell y Scheme)
 Estructura objetivo (ilustrativa):
-proyecto-uno-caida-amortiguada/ README.md docs/ enunciado.md # P1 modelo-matematico.md # compartido algoritmo.md # contrato estructurado P1 contrato-funcional.md # NUEVO: contrato funcional P2 prompt-proyecto-2.md # NUEVO: prompt usado nassi-schneiderman/ # P1 revision-grupo.md src/ c/ # P1 pascal/ # P1 fortran/ # P1 haskell/ # NUEVO P2 python/ # NUEVO P2 tests/ # NUEVO (recomendado)
+proyecto-uno-caida-amortiguada/ README.md docs/ enunciado.md # P1 modelo-matematico.md # compartido algoritmo.md # contrato estructurado P1 contrato-funcional.md # NUEVO: contrato funcional P2 prompt-proyecto-2.md # NUEVO: prompt usado nassi-schneiderman/ # P1 revision-grupo.md src/ c/ # P1 pascal/ # P1 fortran/ # P1 haskell/ # NUEVO P2 scheme/ # NUEVO P2 tests/ # NUEVO (recomendado)
 
 ---
 ## 1. Contexto del problema (igual que Proyecto 1)
@@ -133,7 +133,7 @@ Hallar \(\beta\) tal que:
 - \(v_{\mathrm{suelo}} \approx 8\) km/h \(= 20/9 \approx 2.2222\) m/s
 Reutiliza `docs/modelo-matematico.md` como fuente matemática compartida.
 ---
-## 2. Constantes congeladas (mismas en Haskell y Python)
+## 2. Constantes congeladas (mismas en Haskell y Scheme)
 Alinearlas con el contrato actual del repo (`docs/algoritmo.md`):
 | Constante | Valor | Notas |
 |-----------|-------|-------|
@@ -170,20 +170,20 @@ Debe alinearse con el Proyecto 1 ya corregido en este repo:
 | v_suelo | ≈ 2.239 m/s ≈ 8.06 km/h |
 | t_suelo | ≈ 670 s |
 | \|v_suelo - v_meta\| | ≤ 0.05 |
-Haskell y Python deben coincidir entre sí y aproximarse a C/Pascal/Fortran del mismo repo.
+Haskell y Scheme deben coincidir entre sí y aproximarse a C/Pascal/Fortran del mismo repo.
 ---
 ## 4. Paradigma: FUNCIONAL (crítico)
-NO traduzcas literalmente C/Pascal/Fortran a Python/Haskell.  
+NO traduzcas literalmente C/Pascal/Fortran a Scheme/Haskell.  
 NO uses estilo estructurado/procedimental disfrazado.
 ### Debe cumplir
 - Núcleo numérico con funciones **puras** (sin I/O, sin mutación observable).
-- Datos inmutables (en Python: `frozen` dataclasses / namedtuples; mutación mínima solo en borde I/O).
+- Datos inmutables (en Scheme: listas y registros inmutables, sin `set!`; mutación mínima solo en borde I/O).
 - Composición, pattern matching (Haskell), orden superior donde aporte claridad.
 - Separación:
   - **núcleo puro**: física + RK4 + integración + bisección
   - **borde impure**: stdin/stdout
 - Haskell: `IO` solo en `main` y presentación.
-- Python: sin arquitectura OOP; `main` delgado solo para I/O.
+- Scheme: sin arquitectura OOP; `main` delgado solo para I/O.
 ### Módulos / funciones (contrato funcional compartido)
 Misma responsabilidad conceptual que P1, pero puro/composable:
 - `pesoTotal`
@@ -203,8 +203,8 @@ Documenta todo en `docs/contrato-funcional.md`.
 ---
 ## 5. Estándares de calidad
 - Correctness numérica (RK4, recorte, bisección estable).
-- Estilo funcional real (no “C en Python”).
-- Tipos explícitos en Haskell; type hints útiles en Python.
+- Estilo funcional real (no “C en Scheme”).
+- Tipos explícitos en Haskell; contratos de tipo documentados en Scheme.
 - Funciones pequeñas, una responsabilidad.
 - Constantes nombradas (nada mágico).
 - Validación de entrada y mensajes claros de fallo.
@@ -220,7 +220,7 @@ Con caso de referencia, errores numéricos vs analítica acotados.
 ### Test C — estabilidad de beta_hi
 - `beta_hi ≈ 2600` para W=1275.3
 - integración con `beta_hi` no diverge
-### Test D — paridad Haskell ↔ Python
+### Test D — paridad Haskell ↔ Scheme
 Mismos resultados clave a tolerancia acordada.
 ### Test E — validación de entrada
 Rechaza datos inválidos.
@@ -228,10 +228,10 @@ Rechaza datos inválidos.
 Comparar beta/v_suelo/t_suelo contra la referencia documentada de C/Pascal/Fortran en este mismo repo.
 ---
 ## 7. Cómo ejecutar (actualizar README del repo actual)
-Python (ejemplo):
+Scheme (ejemplo):
 ```bash
-python -m src.python.main
-pytest
+racket src/scheme/main.rkt
+raco test tests/scheme
 Haskell (ejemplo):
 
 cd src/haskell
@@ -246,7 +246,7 @@ Misma secuencia de entrada que P1:
 8. Proceso de trabajo
 Leer docs/modelo-matematico.md y docs/algoritmo.md (no romper P1).
 Escribir docs/contrato-funcional.md.
-Implementar núcleo puro (Python primero recomendado) + tests.
+Implementar núcleo puro (Scheme primero recomendado) + tests.
 Portar a Haskell con el mismo contrato.
 Actualizar README.md del repo con sección Proyecto 2.
 Guardar este prompt en docs/prompt-proyecto-2.md.
@@ -263,7 +263,7 @@ No cambiar la física del modelo.
 10. Definition of done
 docs/contrato-funcional.md existe
 src/haskell/ ejecutable
-src/python/ ejecutable
+src/scheme/ ejecutable
 Paradigma funcional real en ambos
 Tests A–E pasan
 Caso 80/50/1500 modo 2 reproduce la referencia del repo
@@ -272,7 +272,7 @@ docs/prompt-proyecto-2.md guardado
 Código P1 intacto / no roto
 11. Empieza ahora
 Propón docs/contrato-funcional.md (firmas/tipos).
-Implementa Python + tests en este repo.
+Implementa Scheme + tests en este repo.
 Porta a Haskell.
 Reporta resultados del caso de referencia y evidencia de tests.
 Lista cualquier archivo P1 que hayas tocado y por qué.

@@ -31,7 +31,7 @@ Fuente: [docs/Proyectos_Proyecto_2026-2-1.pdf](docs/Proyectos_Proyecto_2026-2-1.
 
 Diferencias contra el prompt original y decisión tomada (confirmada por Matias):
 
-- **Lenguajes**: oficial = Haskell y **Scheme** (no Python). Decisión: Haskell + **Racket** (dialecto de Scheme). Se elimina Python del alcance.
+- **Lenguajes**: oficial = Haskell y **Scheme**. Decisión: Haskell + **Racket** (dialecto de Scheme).
 - **Un solo repo**: el PDF no dice nada de separar repos. Decisión: todo en este repo.
 - **Documentación obligatoria extra** del P2: nota técnica de IA (nombre, versión libre/suscripción, tokens y costo en colones, justificación si hay varios asistentes), secuencia de prompts, y la **función matemática que describe los programas, escrita como en un libro de texto**.
 - **Fecha de revisión**: lunes 7 de diciembre (el PDF dice "202", typo del año).
@@ -104,7 +104,7 @@ cd src/haskell; ghc -O2 -o caida Main.hs; ./caida
 - [docs/contrato-funcional.md](docs/contrato-funcional.md): constantes, tipos (`Entrada`, `Fila`, `ResultadoCaida`, `BusquedaBeta`), firmas Haskell/Racket, reglas de acoplamiento, formato de salida idéntico a P1.
 - [docs/funcion-matematica.md](docs/funcion-matematica.md): notación de libro de texto: v(t), x(t), sistema (v,x), paso RK4 como función $\Phi_h$, tiempo/velocidad de aterrizaje como función de $\beta$, $\beta^* = \arg\{\,|v_{suelo}(\beta)-v_{meta}|\le tol\}$ por bisección, $\beta_{hi}=2W/(gh)$.
 - [docs/nota-tecnica-ia.md](docs/nota-tecnica-ia.md): plantilla con asistente usado (Cursor, modelo), tipo de plan, tokens y costo en colones, justificación; los datos de uso reales los llena Matias.
-- [docs/prompt-proyecto-2.md](docs/prompt-proyecto-2.md): el prompt original **textual**, más una sección "Enmiendas por enunciado oficial" (Python → Scheme/Racket, harness TDD de Ankar, documentación extra) y la secuencia de prompts de seguimiento.
+- [docs/prompt-proyecto-2.md](docs/prompt-proyecto-2.md): el prompt original **textual**, más una sección "Enmiendas por enunciado oficial" (Racket como Scheme, harness TDD de Ankar, documentación extra) y la secuencia de prompts de seguimiento.
 
 ## Tests (TDD: se escriben primero)
 
