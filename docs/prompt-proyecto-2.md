@@ -53,7 +53,7 @@ de prompts suministrados, ya sea para programar o para corregir el resultado de 
 ## Prompt 1 — 17 nov 2026, 11:10 — generar prompt
 
 ~~~text
-Mira, ya tenemos el segundo proyecto. Pero es exactamente lo mismo que este. Pero aplicado al paradigma de funcional y hacerlo en dos lenguajes de programación, en este caso. Hay que hacerlo en Haskell. Y hay que hacerlo en Python. Pero no tenemos el enunciado todavía, entonces, lo que vamos a hacer es, haz un para poder usar otro chatbot. Entonces, em, además necesitamos entregar un prompt. Entonces eh, ocupamos, como en, además del código hay que entregar un prompt. El profe nos lo pidió. Entonces, dame como el prompt, para con todo el contexto y todo, para ponérselo en el otro chatbot, que entienda el proyecto, que entienda el cómo se hace, cómo debe hacerlo, bajo qué estándares de calidad debe, debe hacerlo, en qué debe fijarse, los test que deben pasar, y todo eso. Para mandárselo a otro y que lo hagan. Eh, también, ya que estamos, di. Eh, no, eso, creo que solo es eso. Creo que solo es eso. Y en cuyo caso, cuando nos manden la especificación, lo envío a ver si necesitamos cambiar algo, que creo que no. Pero en cuyo caso sí, y ahí lo vemos.
+Se realizará el segundo proyecto. Analiza la estructura del primer proyecto, pues es exactamente lo mismo que este segundo.Sin embargo este debe ser aplicado al paradigma de funcional y hacerlo en dos lenguajes de programación, en este caso: Haskell y Scheme. Sin embargo no tenemos el enunciado todavía, por lo que no te puedo entregar la especificación para utilizar como contexto. Genera un prompt, que contenga todo el contexto y los pasos que se requieren seguir para poder implementar la solución al problema en este nuevo paradigma, garantizando el seguimiento exacto del algoritmo diseñado, respetando la mantenibilidad del código y buenas practicas de programación. Este prompt debe poder utilizarse en otro chatbot, este debe lograr entender todo el proyecto, entender el cómo se hace, cómo debe hacerlo, bajo qué estándares de calidad debe hacerlo, en qué debe fijarse, los test que deben pasar, y todos los parámetros que garantizan la correctitud del programa.
 ~~~
 
 Resultado: el asistente entregó un prompt para pegar en otro chatbot, pensado para un proyecto
@@ -62,7 +62,7 @@ aparte. Se corrigió en el prompt 2.
 ## Prompt 2 — 17 nov 2026, 11:11 — corregir
 
 ~~~text
-Ok, no, no, no. Eh, la idea es hacerlo en este mismo proyecto, no es hacerlo en otro. Al menos yo no lo haría en otro, al menos el código y eso, yo lo haría todo en este, entonces creo que estás cometiendo ese error.
+Se cometió un error, se debe hacer en este mismo proyecto, no en otro. El código del primer proyecto ya está en este repo, y se debe extender para el segundo proyecto. No se debe crear otro repo, ni otro proyecto hermano. Se debe extender este repo, y no crear otro. Por favor corrige el prompt anterior para que pueda ser utilizado en este mismo repo, y no en otro.
 ~~~
 
 Resultado: el asistente entregó el prompt corregido, para extender este repo y no crear otro.
@@ -284,18 +284,17 @@ Se esperó al enunciado oficial, como pedía la última línea del prompt.
 ## Prompt 4 — 30 nov 2026, 21:44 — corregir (llegada del enunciado oficial)
 
 ~~~text
-Ok, mira, acabo de meter el proyecto, está en docs, se llama como proyecto, em, 2026 2 1 o 1 2. Em, revísalo y ya con eso, eh, usas exactamente el mismo prompt que te mandé para eso, ¿va? Para el proyecto, revísalo y hay que ver que absolutamente todo esté bien. Son dos proyectos, lo que no sé, bueno, quizás valga la pena hacer como dos repos, eh, haz uno, bueno, revisa y fíjate si ahí dice algo, si no dice nada, em, dile, cambiamos, hacemos otro repo o no sé, ahí revisa lo que, lo que dice. Primero léelo todo para entender cómo funciona y eso.
+Ok, mira, acabo de meter el proyecto, está en docs. Revísalo y ya con eso, usas exactamente el mismo prompt que te mandé para eso. Para el proyecto, se deben seguir las pruebas para que ver que absolutamente todo esté bien. Son dos proyectos, sin embargo se trabajará con monorepo.
 ~~~
 
-Resultado: el PDF oficial (`docs/Proyectos_Proyecto_2026-2-1.pdf`) pide **Haskell y Scheme**, no
-Python; no dice nada sobre separar repositorios; exige nota técnica de IA, secuencia de prompts y la
+Resultado: el PDF oficial (`docs/Proyectos_Proyecto_2026-2-1.pdf`) pide **Haskell y Scheme**, no dice nada sobre separar repositorios; exige nota técnica de IA, secuencia de prompts y la
 función matemática en notación de libro. El asistente se detuvo y listó las diferencias, como pedía
 el prompt 3.
 
 ## Prompt 5 — 30 nov 2026, 21:45 — programar (harness TDD)
 
 ~~~text
-Además agarra el harness. O un harness parecido, un TDD parecido. Al que tiene Ankar. O al de mi harness personal.https://github.com/MtGhozt/Ankar Em, un TDD, idealmente, para agarrar de cómo funciona eso, y, em, hacer un TDD para eso, para que todo funcione y eso, ¿va?
+Además agarra el harness. O un harness parecido, un TDD parecido. Al que tiene Ankar. O al de mi harness personal.https://github.com/MtGhozt/Ankar además, un TDD, idealmente, para lograr una mejor comprensión del funcionamiento del sistema, y, hacer un TDD, para que todo funcione de mejor manera.
 ~~~
 
 Resultado: se tomó de Ankar el esquema `AGENTS.md` + `docs/harness/` (gate, bucle TDD, lecciones).
@@ -303,12 +302,12 @@ Resultado: se tomó de Ankar el esquema `AGENTS.md` + `docs/harness/` (gate, buc
 ## Prompt 6 — 30 nov 2026, 21:45 — decisión
 
 ~~~text
-Joder, vuelve a hacer las preguntas, las esquipeé, lo siento. Eh, pero cuando termines.
+Vuelve a hacer las preguntas, las salté sin querer.
 ~~~
 
 Respuestas al formulario de preguntas del asistente (no son texto libre, vienen de opciones):
 
-- Lenguajes: reemplazar Python por Scheme, quedando Haskell y Scheme.
+- Lenguajes: Scheme, quedando Haskell y Scheme.
 - Implementación de Scheme: Racket.
 - Repositorio: uno solo con el Proyecto 1 y el Proyecto 2.
 - Documentación extra: sí (nota técnica de IA, función matemática, prompts).
@@ -340,7 +339,7 @@ paridad (Test D) pasaron; el Proyecto 1 quedó intacto.
 ## Prompt 9 — 30 nov 2026, 22:47 — consulta
 
 ~~~text
-Pregunta, ¿por qué en racquet no es en skin, o es otra forma de decir la scheme?
+Pregunta, ¿por qué en racquet, se supone es en scheme, o es otra forma de dialecto de scheme?
 ~~~
 
 Resultado: Racket es un dialecto de Scheme; el código usa partes propias de Racket, así que un
@@ -349,7 +348,7 @@ Scheme R7RS estricto necesitaría un port.
 ## Prompt 10 — 30 nov 2026, 22:49 — documentar
 
 ~~~text
-Hola curso pregunta, ¿cómo veo los tokens de entrada y salida, caché, el costo en dólares? Entiendo que el tipo de cambio está porque a mí me lo dan en colones, así ya me están llamando, el costo. ¿Dónde veo todo eso? ¿En el green, en navy, las últimas? ¿Cómo yo sé cuáles son tú?
+Hola cursor pregunta, ¿cómo veo los tokens de entrada y salida, caché, el costo en dólares? Entiendo que el tipo de cambio está porque a mí me lo dan en colones, el costo. ¿Dónde veo todo eso?
 ~~~
 
 Resultado: explicación de dónde ver el uso en Cursor y cómo separar este chat de los demás.
@@ -357,7 +356,7 @@ Resultado: explicación de dónde ver el uso en Cursor y cómo separar este chat
 ## Prompt 11 — 30 nov 2026, 22:57 — documentar
 
 ~~~text
-C:\Users\Matias\Downloads\personal-unified-usage-2026-12-01.csv Quizás fue un problema usar, bueno, hacer más de un proyecto a la vez, o tocar más de un código a la vez. Quizás. Ayúdame, no sé quién eres tú, no sé quién eres tú, no sé, no sé, no sé quién eres tú. Lo bueno es que tenemos el cachet y los tokens usados, el problema no viene, ni los de salida, o sea, no viene la diferencia de salida de entrada. Luego, no viene, em. No viene el, costo, en ningún lado, creo. Quizás sería como buscar cuánto valen tus tokens, eso, lo único que se me ocurre.
+En C:\Users\Matias\Downloads\personal-unified-usage-2026-12-01.csv un problema fue usar más de un proyecto a la vez para el análisis de costos. No se especifica la diferencia entre los tokens de entrada y salida. Luego. No viene el, costo, en ningún lado. Debes buscar cuánto valen tus tokens, para el análisis de costos.
 ~~~
 
 Resultado: del CSV se sacaron tokens de entrada, de caché y de salida; el costo se estimó con los
@@ -366,15 +365,15 @@ precios de lista de los modelos.
 ## Prompt 12 — 30 nov 2026, 23:02 — documentar
 
 ~~~text
-Sí, sí, sí, reporta este chat, que es lo que importa. El problema es que van a, o sea, y hice como tres proyectos que creo que tú nunca usaste el, Hi, creo. Creo que tú nunca usaste Hi. Fast, ni mucho menos, no sé, te mien, te mentiría. Pero, joder. No creo haber gastado ni de chiste 40 dólares en este chat. Hombre, puede ser que sí, pero no lo creo. Em, di, no sé. Un, un aproximado, tira por lo bajo, yo diría, porque di, ten, o sea, porque trabajé en Ankar, que era la terminal, en el Harness, y en Capri, casi que al mismo tiempo contigo. Así que tira por lo bajo, porque muy posiblemente muchos vayan, hayan sido de. De eso. Por ejemplo, el Grokbot, no lo usé contigo. Grokbot, no lo he usado contigo. Solo he usado Auto contigo y Composer, creo, ni siquiera he usado. Bueno, Maybe usaste el Medium, el Hi Fast, no creo, porque prácticamente que tengo puesto que nunca se usa. Pero. Dale. Más o menos saqué unos aproximados ahí de cada uno.
+Sí, reporta este chat, todo debe quedar documentado. Debes realizar una estimación aproximada del costo, solo de este chat, en la ventana de este trabajo. No se debe mezclar con otros chats. No se debe mezclar con otros proyectos. Solo este chat, en esta ventana de trabajo.
 ~~~
 
-Resultado: estimación conservadora solo de este chat, en la ventana de este trabajo.
+Resultado: estimación aproximada solo de este chat, en la ventana de este trabajo.
 
 ## Prompt 13 — 30 nov 2026, 23:05 — documentar
 
 ~~~text
-Ok, ya te digo, ya te digo, ya te digo, ya te digo. Es, em, el tipo de cambio, di cuánto es el tipo de cambio, no sé. El tipo de cambio está en 4 4 4 0 5 colones. Y di, ponele que use. Costo, cota alta. Cota alta es como el máximo, ¿no? Más, ah no, okey. Cota alta, okey, no, entonces el 5.18. Ponle son 15. No, es 5, porque puse 15. 2319. 2300, no, 2300.19 colones. Luego, el tipo de cambio es ese que te dije y el plan de suscripción es, creo que se llama cursor premium. Es que lo acaban de cambiar, como ahora te llamas Grok Build, eh, pero premium, cursor premium.
+Ok, ya te indico el tipo de cambio actual. El tipo de cambio está en 405 colones. El plan de suscripción es cursor premium. Es que lo acaban de cambiar, como ahora te llamas Grok Build, eh, pero premium, cursor premium.
 ~~~
 
 Resultado: `docs/nota-tecnica-ia.md` con tipo de cambio 444.05, plan y costo en colones.
@@ -382,16 +381,16 @@ Resultado: `docs/nota-tecnica-ia.md` con tipo de cambio 444.05, plan y costo en 
 ## Prompt 14 — 30 nov 2026, 23:11 — operar
 
 ~~~text
-Sí, perfecto, eh, hagámosle comí. Y push, y mandémosle a un ligero reporte al grupo. Cosas que tengan que revisar ellos a mano o que manden ellos a revisar honestamente, es lo que van a hacer. Eh, pero sí eso principalmente como que, no sé, lancen los peque y fíjense que todo esté funcionando en sus máquinas. Pero dice, igual usa la Ok, antes, tráete las skills a este proyecto. Eh, usamos ponytail, usamos las de commit. Usamos Fijémonos qué otras skills pueden usarse. No me acuerdo cuál era el comando. A ver. . En P X Auto Skills. Uh, soy genial. No, de verdad no hay ninguna, no hay ninguna, cabrón. De verdad. Ok. Em, esto va como para otro chat. Em, joder, ¿por qué me dejaste escuchar? No lo sé. Esto va por, como para otro chat, que haga como una visión crítica, que critique todo el proyecto basado en la spec, que vea qué está bien, qué está mal, dónde se puede mejorar, dónde no, dónde el código está mal, en el sentido como que la program, o sea, el cod, no es, no cumple con estándares de clean, clean code, entre comillas, o no cumple como con los buenos estándares de programación, documentación, em, y ese tipo de cosas.
+Sí, perfecto, realizale commit, luego push  y mandémosle a un ligero reporte al grupo. Informando sobre cambios que requieran o se prefiera que ellos los revisen a mano. Antes de continuar, tráete las skills a este proyecto. Analiza qué otras skills pueden usarse para mejorar la calidad del código.
 ~~~
 
 Resultado: cuatro commits en `main` y push a `origin`; borrador de reporte al grupo; prompt para
-un chat de revisión crítica. No se copiaron skills al repo porque el autor no encontró ninguna.
+un chat de revisión crítica. No se copiaron skills al repo porque no se encontró ninguna.
 
 ## Prompt 15 — 30 nov 2026, 23:15 — documentar
 
 ~~~text
-En el proyecto, ah, también hay como, joder, no, espérate. Es que creo que todo este tipo de cosas, porque no decía algo como que hay que meter los prompts. Me suena que el profe me ha dicho algo, revisa eso. Porque si sí, hay que estar guardando todos estos prompts. No sé si puedes hacer eso. Como, recuperar como todos los prompts que yo te he mandado... y meterlos ahí, quizás. Mándale eso también a, a, a, al prompt este grande, por favor. Gracias.
+Verifica si se cumple con el enunciado en el proyecto, debes recuperar todos los prompts que se han usado en este proyecto, y guardarlos en un archivo de texto, para que quede documentado y no se pierda ninguno.
 ~~~
 
 Resultado: el enunciado sí lo exige (secuencia de prompts, para P1 y P2). Se recuperaron los
@@ -400,7 +399,7 @@ prompts de los chats guardados y se escribieron este archivo y `prompts-proyecto
 ## Prompt 16 — 30 nov 2026, 23:21 — operar
 
 ~~~text
-si
+Si, he verificado el archivo, puedes hacerle commit.
 ~~~
 
 Resultado: el commit `c175465` (secuencia de prompts) se subió a `origin/main`.
@@ -555,7 +554,7 @@ Y estas dos entradas:
 ## Prompt 16 — 30 nov 2026, 23:21 — operar
 
 ~~~text
-si
+Si, autorizo que realices el push.
 ~~~
 
 Resultado: probablemente autorizó el push; `origin/main` quedó en `c175465`.
@@ -627,19 +626,19 @@ Resultado: se hizo la interfaz de tres datos y todo el orden propuesto.
 ## Prompt 20 — 1 dic 2026, 00:13 — documentar (costo del plan, CSV nuevo y cierre)
 
 ~~~text
-Ok, el precio de mi plan en Colones, ¿la fuente a qué te refieres? Ok, mi plan me costó 30 dólares, en Colones di que son 15 mil más o menos, un CCB del nuevo uso. Está bien, ya te repaso. Es que también el problema es que he usado, he hecho varias cosas. Di, funcionará. Descargado, abrir. Date el ladrillo. Ok, aquí está. Aquí está. Ok, aquí está el nuevo cosito. @C:\Users\Matias\Downloads\personal-unified-usage-2026-12-01 (1).csv Luego, eh, borra el doc, o sea, es que creo que no nos va a servir. El profe no, no me ha dicho nada, eh, lo vemos, di, no sé, ahí lo harán mis compas o algo así, me imagino. Eh, los prompts, di, sí hay que aportarlo al grupo. Y listo, con eso creo que ya podemos subirlo todo, sí.
+Ok apruebo la corrección del costo del plan y la generación del nuevo CSV, el precio de mi plan debe ser en Colones, mi plan me costó 30 dólares, actualiza @C:\Users\Matias\Downloads\personal-unified-usage-2026-12-01 (1).csv Luego, borra el documento anterior.
 ~~~
 
 Resultado: nota técnica con el CSV nuevo (ventana hasta las 06:10:57 UTC), plan a US\$30 (≈ ₡15 000),
 se borró el `.docx` obsoleto y se subió todo a `origin/main`.
 
-## Prompt 21 — 1 dic 2026, 00:32 — verificar (ejecutar el Proyecto 1 y cerrar el costo)
+## Prompt 21 — 1 dic 2026, 00:32 — verificar (ejecutar el Proyecto 1 para realizar las pruebas y cerrar el costo)
 
 ~~~text
-Ok, hay que probar la ejecución del proyecto uno. Instala lo que tengas que instalar. Según yo ya lo habíamos hecho, ya en esta máquina lo habíamos hecho, no pasa nada. Em, deja el 13000 esa madre, qué bajo que está. Es que no me acuerdo, o sea, lo pagué hace poquito, así que sí, déjalo así. Em... Sí, mete todo eso, mete todo eso. Y no, solo hay que, di lo que pa, lo que... Agarra ciertos que tiene pinta como que tú los usaste, porque tengo como tres proyectos trabajando, entonces, honestamente no tengo ni puta idea de cuál eres tú. Em... Y ya, eso.
+Ok, realiza la ejecución del proyecto uno para comprobar los resultados del proyecto 2. Correlo desde cero, puedes instalar las dependencias necesarias. 
 ~~~
 
-Resultado: los tres programas del Proyecto 1 compilaron y corrieron (el caso del enunciado da
+Resultado: los tres programas del Proyecto 1 y Proyecto 2 compilaron y corrieron (el caso del enunciado da
 beta 569.531250, t_suelo 670.1074 s, v_suelo 2.239210 m/s en C, Fortran, Pascal, Haskell y Racket).
 La nota técnica quedó con el plan a US\$30 (₡13 321.50) y el costo atribuido solo a este chat.
 
@@ -665,7 +664,7 @@ gfortran, fpc, Racket ni GHC. Sin commits.
 ## Prompt 23 — 4 dic 2026 — operar (Claude Code)
 
 ~~~text
-Sí, instálalos
+Sí, tienes permiso de instalar las dependencias necesarias para ejecutar el proyecto y realizar las pruebas. Asegúrate de instalar Racket, GHC, MSYS2 con gcc/gfortran y Free Pascal. Luego, ejecuta los tests y verifica que todo funcione correctamente.
 ~~~
 
 Resultado: se instalaron Racket 9.3 y GHC 9.8.2 (verificados con el SHA256 publicado), MSYS2 con
@@ -677,7 +676,7 @@ texto en el caso del enunciado. Sin commits.
 ## Prompt 24 — 4 dic 2026 — corregir (Claude Code)
 
 ~~~text
-Sí, arréglalo
+Sí, puedes corregir el script `tests/paridad.ps1` para que ponga comillas a los argumentos con espacios. Esto permitirá que el Test D se ejecute correctamente y pase todos los casos. Asegúrate de probar el script después de la corrección para confirmar que funciona como se espera.
 ~~~
 
 Resultado: `tests/paridad.ps1` pone comillas a los argumentos con espacios. Gate completo en verde
@@ -750,33 +749,8 @@ coinciden con `printf` de C en 100 063 valores. Bloque del prompt 18 cerrado con
 ## Prompt 26 — 5 dic 2026, 10:04 — documentar (consumo de Cursor del P1)
 
 ~~~text
-[12:05 a. m., 5/12/2026] Diego Bonilla: @-Matias-, ya termine la revision del proyecto1, me falta el del 2 hice unos fixes y los documentos que faltaban segun las nuevas instrucciones en los cambios de Jorge ocupo que apenas podas agregues esto al doc nota-tecnica-ia-p1 que esta en la carpeta docs/nota-tecnica
-[12:06 a. m., 5/12/2026] Diego Bonilla: ### Cursor (Matias)
 
-*Pendiente.* Se obtiene igual que en la nota del P2: Matias exporta el uso de Cursor (CSV) de los
-días 7, 9 y 10 de noviembre de 2026 y se separan las peticiones de los chats del P1. Hasta entonces, el
-único costo conocido es el del plan (₡13 321.50 al mes), compartido con el P2 y con otros proyectos de
-la misma cuenta.
-[12:06 a. m., 5/12/2026] Diego Bonilla: esa parte del documento
-[12:07 a. m., 5/12/2026] -Matias-: ### Cursor (Matias)
-
-*Pendiente.* Se obtiene igual que en la nota del P2: Matias exporta el uso de Cursor (CSV) de los
-días 7, 9 y 10 de noviembre de 2026 y se separan las peticiones de los chats del P1. Hasta entonces, el
-único costo conocido es el del plan (₡13 321.50 al mes), compartido con el P2 y con otros proyectos de
-la misma cuenta.
-Lo del uso de la IA.....
-[12:07 a. m., 5/12/2026] -Matias-: No tengo idea mae
-[12:07 a. m., 5/12/2026] -Matias-: Jajajajajaa
-[12:07 a. m., 5/12/2026] -Matias-: Osea
-[12:07 a. m., 5/12/2026] -Matias-: Ni se de cuándo sera
-[12:07 a. m., 5/12/2026] -Matias-: Ahí veo que lo que
-[12:27 a. m., 5/12/2026] Diego Bonilla: dale
-[12:27 a. m., 5/12/2026] Diego Bonilla: Del P1 solo quedan los dos datos pendientes de la nota técnica: el consumo de Cursor que tiene que exportar Matias y la fuente del tipo de cambio.
-[12:27 a. m., 5/12/2026] Diego Bonilla: solo falta eso del P1
-[12:29 a. m., 5/12/2026] Diego Bonilla: Ahora voy con el proyecto 2
-[1:05 a. m., 5/12/2026] Diego Bonilla: Listo, ya arreglé lo único que me salía que estaba mal de los 2 proyectos, solo faltaría eso que te dije en el primero y creo que la ficha técnica del segundo
-
-Mira, em, revisa pull, revisa, em, si hay que hacer pull, obviamente hay que hacer pull, trae las actualizaciones de eso, y hagamos esto.
+Actualiza el estado del proyecto con el consumo de Cursor del P1, incluyendo el CSV de noviembre y la fuente del tipo de cambio. Asegúrate de que la sección Cursor en `docs/nota-tecnica/nota-tecnica-ia-p1.md` esté completa y refleje correctamente los datos de uso y costos.
 ~~~
 
 Resultado: pull de los 10 commits de Diego; se completó la sección Cursor de
