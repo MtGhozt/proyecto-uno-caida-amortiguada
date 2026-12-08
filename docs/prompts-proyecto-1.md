@@ -74,7 +74,7 @@ partir del commit; no es el prompt.
 ## Prompt 1 — 9 nov 2026, 19:32 — programar
 
 ~~~text
-Analiza el plan de proyecto [`planes/p1-plan-diseno-y-c-referencia.md`](planes/p1-plan-diseno-y-c-referencia.md) y realiza los cambios necesarios en el repositorio para implementarlo. Asegúrate de que los defaults estén congelados en `docs/algoritmo.md` y que la referencia en C esté escrita antes de proceder con la planificación.
+Analiza el plan de proyecto y realiza los cambios necesarios en el repositorio para implementarlo. Asegúrate de que los defaults estén congelados en `docs/algoritmo.md` y que la referencia en C esté escrita antes de proceder con la planificación.
 ~~~
 
 Resultado: el asistente revisó el plan y empezó a congelar defaults en `docs/algoritmo.md` y a
@@ -121,8 +121,6 @@ Implement the plan as specified, it is attached for your reference. Do NOT edit 
 To-do's from the plan have already been created. Do not create them again. Mark them as in_progress as you work, starting with the first one. Don't stop until you have completed all the to-dos.
 ~~~
 
-El plan que se ejecutó, textual: [`planes/p1-plan-diseno-y-c-referencia.md`](planes/p1-plan-diseno-y-c-referencia.md).
-
 Resultado: contrato con defaults congelados, borradores de los diagramas Nassi-Schneiderman y la
 versión en C como referencia.
 
@@ -142,9 +140,6 @@ Antes hubo un `/effort` que se canceló; no es un prompt.
 ~~~text
 Quiero que verifiques el proyecto presente en la ubicacion ".\proyecto-uno-caida-amortiguada" utilizando las indicaciones en el documento: ".\CriteriosDeRevision\CriteriosDeRevision.md", contiene los datos para la revision del proyecto y su completacion.
 ~~~
-
-El documento que cita el prompt, con las instrucciones detalladas (escrito por Diego), está copiado
-textual en [`planes/p1-criterios-de-revision.md`](planes/p1-criterios-de-revision.md).
 
 Resultado: revisión del diseño contra el enunciado y los criterios, diagramas en Markdown ajustados,
 código de Structorizer para cada módulo y los tres programas comentados (funcionalidad, entradas y

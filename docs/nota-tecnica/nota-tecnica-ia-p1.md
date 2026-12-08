@@ -22,9 +22,8 @@ justificación del uso de asistentes diferentes. La nota del Proyecto 2 está en
   Matias, Andres y Mathias. Los asistentes ayudaron a escribirlos: los borradores en texto
   (`docs/diagramas/markdown/ns-*.md`) se generaron con Cursor y su versión en código de Structorizer
   (`structorizer/*.nsd`) con Claude Code, y el grupo los revisó y corrigió.
-- **El equipo** definió los requisitos, el reparto de trabajo, los criterios de revisión
-  ([`planes/p1-criterios-de-revision.md`](../planes/p1-criterios-de-revision.md), escrito por Diego) y
-  revisó los resultados.
+- **El equipo** definió los requisitos, el reparto de trabajo, los criterios de revisión (escritos
+  por Diego) y revisó los resultados.
 - **Cursor** (Matias) armó el scaffold del repositorio (enunciado en Markdown, documentos y
   esqueletos), congeló el contrato (`docs/algoritmo.md`), escribió la versión en C como referencia y
   después las de Pascal y Fortran (commits `e5b23e2` y `2e309ac`).

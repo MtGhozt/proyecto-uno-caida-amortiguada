@@ -37,7 +37,6 @@ docs/
     markdown/               #   índice (README.md) y diagramas en texto ns-*.md
     structorizer/           #   código de Structorizer *.nsd (fuente de las imágenes)
   nota-tecnica/             # notas técnicas de IA del P1 y del P2
-  planes/                   # planes y criterios de revisión ejecutados (textuales)
   harness/                  # gate, tolerancias y lecciones (P2)
   algoritmo.md              # contrato del P1 (fuente de verdad)
   modelo-matematico.md      # EDO, analítica, RK4, unidades

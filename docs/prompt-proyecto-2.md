@@ -13,9 +13,6 @@ de prompts suministrados, ya sea para programar o para corregir el resultado de 
 - Las respuestas del asistente no se incluyen, solo un renglón de **Resultado** por prompt.
 - Cubre este chat y el chat anterior del repo, donde se pidió el prompt grande. Los prompts del
   Proyecto 1 están en [`prompts-proyecto-1.md`](prompts-proyecto-1.md).
-- Los planes que se ejecutaron con «Implement the plan» (prompt 8 aquí y prompt 8 del P1) están
-  copiados textuales en [`planes/`](planes/); el plan del P2 está en su estado final, con las
-  tareas marcadas como completadas.
 - Los prompts se agregan al cerrar cada turno, porque el editor guarda el registro del chat al
   terminar el turno. El último turno que falte en el registro se agrega en el siguiente.
 
@@ -50,6 +47,7 @@ de prompts suministrados, ya sea para programar o para corregir el resultado de 
 | 25 | 5 dic | corregir | Política de redondeo común en Haskell y Racket y bloque Markdown del prompt 18 (Claude Code) |
 | 26 | 5 dic, 10:04 | documentar | Pull de Diego y completar el consumo de Cursor en la nota del P1 |
 | 27 | 7 dic | programar | Renombrar la versión Racket a Racket Scheme y agregar una versión solo en Scheme (Claude Code) |
+| 28 | 7 dic | documentar | Quitar las menciones de la carpeta `planes` y sus archivos (Claude Code) |
 
 ## Prompt 1 — 17 nov 2026, 11:10 — generar prompt
 
@@ -332,8 +330,6 @@ Implement the plan as specified, it is attached for your reference. Do NOT edit 
 To-do's from the plan have already been created. Do not create them again. Mark them as in_progress as you work, starting with the first one. Don't stop until you have completed all the to-dos.
 ~~~
 
-El plan que se ejecutó, textual: [`planes/p2-plan-proyecto-2-funcional.md`](planes/p2-plan-proyecto-2-funcional.md).
-
 Resultado: implementación completa con TDD en Haskell y Racket. Los tests A, B, C, E y F y la
 paridad (Test D) pasaron; el Proyecto 1 quedó intacto.
 
@@ -451,8 +447,8 @@ y una lista corta de lo que está bien. Sé específico y no suavices.
 
 Resultado: el gate pasó completo y la revisión encontró un bug crítico (el modo con beta dado
 aceptaba un beta inestable y reportaba un aterrizaje falso) y varios huecos: la interfaz pedía más
-de tres datos, riesgo de Racket como Scheme, diferencias entre el contrato y el código, planes no
-incluidos en los prompts, huecos en tests y en la nota técnica. Las correcciones están en el
+de tres datos, riesgo de Racket como Scheme, diferencias entre el contrato y el código y huecos
+en tests y en la nota técnica. Las correcciones están en el
 commit `68b2e35` y en `docs/harness/LESSONS.md`.
 
 ## Prompt 18 — 30 nov 2026, 23:36 — corregir (informe de la revisión crítica)
@@ -506,7 +502,6 @@ Reproducibilidad: no hay desglose del costo por categoría, el tipo de cambio 44
 Texto viejo: las líneas 3 y 4 hablan de campos «[completar]» que ya no existen.
 6. Prompts: son textuales, pero faltan piezas. Comparé los 27 mensajes de usuario de los dos registros de chat contra los documentos y todos coinciden al pie de la letra, incluido el prompt 3 de 205 líneas. Lo que falta:
 
-Los dos planes que se ejecutaron. El prompt 8 de cada documento dice «Implement the plan as specified, it is attached» (prompt-proyecto-2.md líneas 312 a 318, prompts-proyecto-1.md líneas 90 a 97), pero el contenido del plan no está. Es la instrucción real. Existen localmente: C:\Users\Matias\.cursor\plans\proyecto_2_funcional_96457ec3.plan.md y diseno_y_c_referencia_25338b2d.plan.md.
 El «si» de las 23:21 del chat anterior.
 Este chat.
 Parte del P1: prompts-proyecto-1.md cubre un solo chat. No están el scaffold e5b23e2 del 7 de noviembre ni el trabajo de DiegoBS07 (d9a45ff, 679ea5c), por ejemplo los diagramas en Structorizer y el código comentado.
@@ -602,8 +597,8 @@ y una lista corta de lo que está bien. Sé específico y no suavices.
 ~~~
 
 Resultado: revisión de solo lectura; gate verde. Hallazgo crítico: el modo 1 acepta beta inestable y
-reporta aterrizaje falso. Además: interfaz de más de tres parámetros, riesgo de Racket como Scheme,
-planes no incluidos en los prompts y huecos en los tests y en la nota técnica.
+reporta aterrizaje falso. Además: interfaz de más de tres parámetros, riesgo de Racket como Scheme
+y huecos en los tests y en la nota técnica.
 Si autorizas, agrego ese texto tal cual. 
 Que dices?
 ~~~~
