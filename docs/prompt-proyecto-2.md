@@ -776,17 +776,3 @@ no el valor binario, así que el redondeo usa `flotante->exacto` (ver LESSONS). 
 `tests/scheme/pruebas.scm` (417/417); Test D con los tres programas: 18/18; Racket Scheme 551,
 Haskell 407/407; P1 intacto. El `.gitignore` necesitó una excepción para la carpeta `caida/`. Sin
 commits.
-
-## Enmiendas del enunciado oficial al prompt 3
-
-| Prompt 3 | Enunciado oficial / decisión |
-|---|---|
-| Haskell y Scheme | **Haskell y Scheme (Racket)**; desde el prompt 27, también Scheme estándar R7RS |
-| `src/haskell/`, `tests/haskell/`, `ghc` | `src/scheme/`, `tests/scheme/`, `raco test` |
-| Test D: paridad Haskell y Python | Paridad Haskell y Racket (`tests/paridad.ps1`) |
-| Documentación: contrato y prompt | Además nota técnica de IA y función matemática |
-| Un solo repo | Confirmado: el enunciado no pide repos separados |
-| Sin harness | Harness ligero tomado de Ankar |
-
-Todo lo demás (física, constantes congeladas, `beta_hi = 2W/(g h)`, núcleo puro, tests A, B, C, E, F,
-referencia 80/50/1500) se mantiene sin cambios.
