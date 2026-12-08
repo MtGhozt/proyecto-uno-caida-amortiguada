@@ -14,7 +14,7 @@ Equipo de **4 personas**. Repo privado: [MtGhozt/proyecto-uno-caida-amortiguada]
 Un paracaidista cae desde el reposo con resistencia del aire $R = \beta v$. Hay que:
 
 1. Modelar la EDO y conocer la solución analítica (verificación).
-2. Resolver numéricamente con **RK4**.
+2. Resolver numéricamente con **RK4** (descripción del método en [`Rounge-Kutta-Orden4/`](Rounge-Kutta-Orden4/Metodo-Runge-Kutta-Orden4.md)).
 3. Implementar el **mismo** algoritmo en **C, Pascal y Fortran**.
 4. Hallar experimentalmente $\beta$ para: altura **1500 m**, masas **80 kg + 50 kg**, velocidad al suelo ≈ **8 km/h**.
 5. Entregar diagramas **Nassi-Shneiderman** (plantilla única) con buen coupling y cohesión.
@@ -45,6 +45,9 @@ proyecto1/
 proyecto2/
   haskell/                  # P2: implementación Haskell (funcional)
   scheme/                   # P2: implementación Racket (funcional)
+Rounge-Kutta-Orden4/        # método numérico RK4: descripción y capturas de la fuente
+  Metodo-Runge-Kutta-Orden4.md            # descripción del método en Markdown
+  Capturas-Metodo-Runge-Kutta-Orden4.md   # imágenes de la fuente oficial del método
 tests/
   proyecto1.ps1             # P1: C, Pascal y Fortran con la misma entrada (16 casos)
   scheme/                   # P2: tests rackunit (A, B, C, E, F y presentación)
@@ -180,6 +183,8 @@ git no muestra el orden: el trabajo se subió en pocos commits.
 
 - [`docs/instrucciones/enunciado.md`](docs/instrucciones/enunciado.md)
 - [`docs/modelo-matematico.md`](docs/modelo-matematico.md)
+- [`Rounge-Kutta-Orden4/Metodo-Runge-Kutta-Orden4.md`](Rounge-Kutta-Orden4/Metodo-Runge-Kutta-Orden4.md): descripción del método numérico de Runge-Kutta de orden 4 en Markdown.
+- [`Rounge-Kutta-Orden4/Capturas-Metodo-Runge-Kutta-Orden4.md`](Rounge-Kutta-Orden4/Capturas-Metodo-Runge-Kutta-Orden4.md): capturas de la fuente oficial de donde se tomó el método numérico.
 - [`docs/algoritmo.md`](docs/algoritmo.md)
 - [`docs/diagramas/diagramas-ns.pdf`](docs/diagramas/diagramas-ns.pdf) e [índice de diagramas](docs/diagramas/markdown/README.md): diagramas NS, diseñados por los miembros del equipo.
 - [`docs/nota-tecnica/nota-tecnica-ia-p1.md`](docs/nota-tecnica/nota-tecnica-ia-p1.md): asistentes de IA del P1 (Cursor y Claude Code), tokens y costo en colones
